@@ -12,7 +12,15 @@ import java.util.List;
  *
  * @author michaelxu
  */
-public record Hand(long betSize, List<Card> cards) {
+public class Hand {
+
+    private long betSize;
+    private final List<Card> cards;
+
+    Hand(long betSize, List<Card> cards){
+        this.betSize = betSize;
+        this.cards = cards;
+    }
 
     enum Type{
         SOFT,
@@ -22,26 +30,43 @@ public record Hand(long betSize, List<Card> cards) {
     public record Value(int sum, Type type){}
 
     public static Hand startingHand(long betSize, Card card1, Card card2){
-        return new Hand(betSize, List.of(card1, card2));
+        List<Card> cards = new ArrayList<>();
+        cards.add(card1);
+        cards.add(card2);
+        return new Hand(betSize, cards);
     }
 
-    private List<Card> getCardsPlusNew(Card card) {
-        List<Card> currentCards = new ArrayList<>();
-        for (var inProgressCard: cards){
-            currentCards.add(inProgressCard);
+    public boolean takeAction(Action action, Deck deck){
+        if (action == Action.STAND){
+            return stand();
+        } 
+        if (action == Action.DOUBLE){
+            return doubleDown(deck.pullCard());
+        } 
+        if (action == Action.HIT){
+            return hit(deck.pullCard());
         }
-        currentCards.add(card);
-        return currentCards;
+        //TODO:
+        return false;
     }
 
-    public Hand hit(Card card){ 
-        List<Card> currentCards = getCardsPlusNew(card);
-        return new Hand(betSize, currentCards);
+    public boolean stand(){
+        return true;
     }
 
-    public Hand doubleDown(Card card){ 
-        List<Card> currentCards = getCardsPlusNew(card);
-        return new Hand(betSize * 2, currentCards);
+    public boolean hit(Card card){ 
+        cards.add(card);
+        return busted();
+    }
+
+    public boolean doubleDown(Card card){ 
+        cards.add(card);
+        betSize *= 2;
+        return true;
+    }
+
+    long betSize(){
+        return betSize;
     }
 
     public Value value(){
@@ -72,7 +97,6 @@ public record Hand(long betSize, List<Card> cards) {
     }
 
     public boolean isBlackJack(){
-        //TODO: Test
         return cards.size() == 2 && value().sum == 21;
     }
 

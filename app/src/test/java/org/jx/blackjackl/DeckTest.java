@@ -1,6 +1,8 @@
 package org.jx.blackjackl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -20,11 +22,12 @@ public class DeckTest {
 
     @Test
     void canDealToRightPenetration(){
-        for (var i = 0; i < 217; i++){
-            newDeck.dealCard();
+        for (var i = 0; i < 218; i++){
+            newDeck.pullCard();
         }
-        assertEquals(false, newDeck.dealCard().exhausted());
-        assertEquals(true, newDeck.dealCard().exhausted());
+        assertFalse(newDeck.isExhausted());
+        newDeck.pullCard();
+        assertTrue(newDeck.isExhausted());
     }
     
 }

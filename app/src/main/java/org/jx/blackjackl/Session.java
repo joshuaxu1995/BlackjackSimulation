@@ -25,7 +25,7 @@ public class Session {
     void playRound(){
         Map<String, List<Hand>> playerHands = new HashMap<>();
         for (var player: players){
-            var hand = Hand.startingHand(player.getBetAmount(), deck.dealCard().card(), deck.dealCard().card());
+            var hand = Hand.startingHand(player.getBetAmount(), deck.pullCard(), deck.pullCard());
             playerHands.put(player.name(), new ArrayList<>(List.of(hand)));
         }
         for (var player: players){

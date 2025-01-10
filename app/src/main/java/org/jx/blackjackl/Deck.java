@@ -29,13 +29,14 @@ public class Deck {
         this.deckPenetration = deckPenetration;
     }
 
-    public record CardAndDeckStatus(Card card, boolean exhausted) {}
-
-    public CardAndDeckStatus dealCard(){
-        var card = allCards.pop();
+    public boolean isExhausted(){
         var expectedCardCount = originalSize * (1 - deckPenetration);
-        var exhausted = allCards.size() <= expectedCardCount;
-        return new CardAndDeckStatus(card, exhausted); 
+        return allCards.size() <= expectedCardCount;
+    }
+
+    public Card pullCard(){
+        var card = allCards.pop();
+        return card;
     }
 
     Stack<Card> allCards(){
