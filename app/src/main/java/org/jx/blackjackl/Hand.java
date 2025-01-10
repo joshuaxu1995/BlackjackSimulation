@@ -67,6 +67,10 @@ public record Hand(long betSize, List<Card> cards) {
         return value().sum > 21;
     }
 
+    public boolean isBlackJack(){
+        //TODO: Test
+        return cards.size() == 2 && value().sum == 21;
+    }
 
     public boolean canSplit(){
         return cards.size() == 2 && cards.getFirst().rank() == cards.getLast().rank();

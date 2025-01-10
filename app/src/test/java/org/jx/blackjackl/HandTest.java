@@ -8,8 +8,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.jx.blackjackl.Hand.Type;
+import static org.jx.blackjackl.shared.card;
 
-public class BlackjackHandTest {
+public class HandTest {
 
     @Test
     void canReturnHandSum(){
@@ -93,6 +94,24 @@ public class BlackjackHandTest {
         assertFalse(hand.busted());
     }
 
+
+    @Test
+    void twoCardSumming21IsBlackJack(){
+        var card1= card(Rank.TEN);
+        var card2 = card(Rank.ACE);
+        var hand = new Hand(5, List.of(card1, card2));
+        assertTrue(hand.isBlackJack());
+    }
+
+    @Test
+    void threeCardsSumming21IsNotBlackJack(){
+        var card1= card(Rank.TEN);
+        var card2 = card(Rank.TEN);
+        var card3 = card(Rank.ACE);
+        var hand = new Hand(5, List.of(card1, card2, card3));
+        assertFalse(hand.isBlackJack());
+    }
+
     @org.junit.jupiter.api.Nested
     class Hit{
 
@@ -140,10 +159,6 @@ public class BlackjackHandTest {
         void doubleOriginalBet(){
             assertEquals(10, newHand.betSize());
         }
-    }
-
-    Card card(Rank rank){
-        return new Card(rank, Suit.DIAMOND);
     }
     
 }
