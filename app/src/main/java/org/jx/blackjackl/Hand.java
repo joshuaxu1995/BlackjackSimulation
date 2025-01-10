@@ -21,6 +21,10 @@ public record Hand(long betSize, List<Card> cards) {
 
     public record Value(int sum, Type type){}
 
+    public static Hand startingHand(long betSize, Card card1, Card card2){
+        return new Hand(betSize, List.of(card1, card2));
+    }
+
     private List<Card> getCardsPlusNew(Card card) {
         List<Card> currentCards = new ArrayList<>();
         for (var inProgressCard: cards){

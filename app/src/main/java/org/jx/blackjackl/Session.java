@@ -1,6 +1,9 @@
 package org.jx.blackjackl;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class Session {
 
@@ -18,6 +21,20 @@ public class Session {
         PUSH,
         DEALER_WIN
     }
+
+    void playRound(){
+        Map<String, List<Hand>> playerHands = new HashMap<>();
+        for (var player: players){
+            var hand = Hand.startingHand(player.getBetAmount(), deck.dealCard().card(), deck.dealCard().card());
+            playerHands.put(player.name(), new ArrayList<>(List.of(hand)));
+        }
+        for (var player: players){
+            for (var hand: playerHands.get(player)){
+                var action = player.getAction(hand);
+            }
+        }
+    }
+
 
     static Outcome compare(Hand dealerHand, Hand playerHand){
         if (playerHand.isBlackJack() || dealerHand.isBlackJack()){
