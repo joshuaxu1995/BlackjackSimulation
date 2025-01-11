@@ -3,7 +3,7 @@ package org.jx.blackjackl;
 import java.util.Collections;
 import java.util.Stack;
 
-public class Deck {
+public class Deck implements DeckRevealer{
 
     private int originalSize;
     private Stack<Card> allCards;
@@ -34,6 +34,7 @@ public class Deck {
         return allCards.size() <= expectedCardCount;
     }
 
+    @Override
     public Card pullCard(){
         var card = allCards.pop();
         return card;

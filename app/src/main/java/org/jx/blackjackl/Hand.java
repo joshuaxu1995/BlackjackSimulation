@@ -36,7 +36,13 @@ public class Hand {
         return new Hand(betSize, cards);
     }
 
-    public boolean takeAction(Action action, Deck deck){
+    public static Hand dealerStarthand(Card card1, Card card2){
+        return startingHand(-1, card1, card2);
+    }
+
+    public record Result(boolean endedTurn, Hand secondHand) {}
+
+    public Result takeAction(Action action, DeckRevealer deck){
         if (action == Action.STAND){
             return stand();
         } 
@@ -46,23 +52,33 @@ public class Hand {
         if (action == Action.HIT){
             return hit(deck.pullCard());
         }
-        //TODO:
-        return false;
+        if (action == Action.SPLIT){
+            return split(deck.pullCard(), deck.pullCard());
+        }
+        throw new IllegalArgumentException("Should use switch case");
     }
 
-    public boolean stand(){
-        return true;
+    private Result split(Card card1, Card card2){
+        var secondOriginalCard = cards.get(1);
+        cards.remove(1);
+        var secondHand = Hand.startingHand(betSize, secondOriginalCard, card2);
+        cards.add(card1);
+        return new Result(false, secondHand);
     }
 
-    public boolean hit(Card card){ 
+    public Result stand(){
+        return new Result(true, null);
+    }
+
+    public Result hit(Card card){ 
         cards.add(card);
-        return busted();
+        return new Result(busted(), null);
     }
 
-    public boolean doubleDown(Card card){ 
+    public Result doubleDown(Card card){ 
         cards.add(card);
         betSize *= 2;
-        return true;
+        return new Result(true, null);
     }
 
     long betSize(){
@@ -102,5 +118,15 @@ public class Hand {
 
     public boolean canSplit(){
         return cards.size() == 2 && cards.getFirst().rank() == cards.getLast().rank();
+    }
+
+    public List<Rank> ranks(){
+        return cards.stream().map(Card::rank).toList();
+    }
+
+    //TODO: Test
+    @Override 
+    public String toString(){
+        return String.join(" ", cards.toString());
     }
 }
