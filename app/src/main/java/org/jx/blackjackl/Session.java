@@ -1,5 +1,6 @@
 package org.jx.blackjackl;
 
+import java.lang.module.Configuration;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -11,12 +12,18 @@ public class Session {
     private List<Player> players;
     private Dealer dealer;
     Map<Outcome, Long> outcomes;
+    private ConfigurationRules configurationRules;
 
     public Session(List<Player> players, DeckRevealer deck){
+        this(players, deck, ConfigurationRules.defaultRules());
+    }
+    
+    public Session(List<Player> players, DeckRevealer deck, ConfigurationRules configurationRules){
         this.deck = deck;
         this.players = players;
-        this.dealer = new Dealer();
+        this.dealer = new Dealer(configurationRules.dealerHitsSoftSeventeen());
         this.outcomes = new HashMap<>();
+        this.configurationRules = configurationRules;
     }
 
     public static void main(String[] args){
@@ -24,7 +31,8 @@ public class Session {
         var deckPenetration = 0.8;
         int startingPayroll = 1_000_000;
         var player1 = new Player("Jimmy", startingPayroll, new BasicPlayerStrategy());
-        var session = new Session(List.of(player1), Deck.initializeDeck(deckCount, deckPenetration));
+        var session = new Session(List.of(player1), Deck.initializeDeck(deckCount, deckPenetration),
+            new ConfigurationRules(1.5, false));
         int numberRounds = 3_000_000;
         session.playRounds(numberRounds);
         System.out.println(player1.getPayroll() + " " + player1.handsPlayed + " " + player1.actionCounts
@@ -33,8 +41,9 @@ public class Session {
         System.out.println("Win percentage: " + session.winPercentage(startingPayroll, player1.getPayroll(), player1.getBetAmount(), numberRounds));
     }
 
-    private double winPercentage(double start, double end, double roundSize, double totalRounds){
-        var difference = (end - start) / 5;
+    double winPercentage(double start, double end, double roundSize, double totalRounds){
+        //TODO: Test
+        var difference = (end - start) / roundSize;
         var evenAmount = (totalRounds - Math.abs(difference)) / 2;
         var wins = evenAmount;
         if (difference > 0){
@@ -86,7 +95,7 @@ public class Session {
                 switch (compare) {
                     case DEALER_WIN -> player.subtractFromPayroll(hand.betSize());
                     case PLAYER_WIN -> player.addToPayroll(hand.betSize());
-                    case PLAYER_BLACKJACK -> player.addToPayroll((long) (hand.betSize() * 1.5));
+                    case PLAYER_BLACKJACK -> player.addToPayroll((long) (hand.betSize() * configurationRules.blackjackPayout()));
                     case PUSH -> {}
                 }
                 outcomes.put(compare, outcomes.getOrDefault(compare, 0L) + 1);

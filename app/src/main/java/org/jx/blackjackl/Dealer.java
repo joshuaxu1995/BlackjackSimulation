@@ -2,7 +2,16 @@ package org.jx.blackjackl;
 
 import java.util.List;
 
+import org.jx.blackjackl.Hand.Type;
+import org.jx.blackjackl.Hand.Value;
+
 public class Dealer implements HandPlayer{
+
+    private boolean dealerHitsSoftSeventeen;
+    
+    public Dealer(boolean dealerHitsSoftSeventeen){
+        this.dealerHitsSoftSeventeen = dealerHitsSoftSeventeen;
+    }
 
     private Hand hand;
 
@@ -16,8 +25,18 @@ public class Dealer implements HandPlayer{
     }
 
     private Action getAction(){
-        var sum = hand.value().sum();
-        if (sum >= 17){
+        var value = hand.value();
+        var sum = value.sum();
+        if (sum > 17){
+            return Action.STAND;
+        }
+        if (sum == 17){
+            if (value.type() == Type.SOFT){
+                if (dealerHitsSoftSeventeen){
+                    return Action.HIT;
+                }
+                return Action.STAND;
+            }
             return Action.STAND;
         } else{
             return Action.HIT;
