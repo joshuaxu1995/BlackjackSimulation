@@ -22,12 +22,25 @@ public class Session {
     public static void main(String[] args){
         var deckCount = 6;
         var deckPenetration = 0.8;
-        var player1 = new Player("Jimmy", 1_000_000, new BasicPlayerStrategy());
+        int startingPayroll = 1_000_000;
+        var player1 = new Player("Jimmy", startingPayroll, new BasicPlayerStrategy());
         var session = new Session(List.of(player1), Deck.initializeDeck(deckCount, deckPenetration));
-        session.playRounds(3_000_000);
+        int numberRounds = 3_000_000;
+        session.playRounds(numberRounds);
         System.out.println(player1.getPayroll() + " " + player1.handsPlayed + " " + player1.actionCounts
         );
         System.out.println(session.outcomes);
+        System.out.println("Win percentage: " + session.winPercentage(startingPayroll, player1.getPayroll(), player1.getBetAmount(), numberRounds));
+    }
+
+    private double winPercentage(double start, double end, double roundSize, double totalRounds){
+        var difference = (end - start) / 5;
+        var evenAmount = (totalRounds - Math.abs(difference)) / 2;
+        var wins = evenAmount;
+        if (difference > 0){
+            wins += difference;
+        }
+        return wins/ totalRounds;
     }
 
     void playRounds(long numberRounds){

@@ -10,7 +10,7 @@ import java.util.Queue;
 public class Player implements HandPlayer {
 
     private final String name;
-    private long payroll;
+    private double payroll;
     private List<Hand> hands;
     private PlayerStrategy playerStrategy;
 
@@ -20,7 +20,7 @@ public class Player implements HandPlayer {
     long bustedHandCount;
     Map<Action, Long> actionCounts;
             
-    public Player(String name, long startingPayroll, PlayerStrategy playerStrategy){
+    public Player(String name, double startingPayroll, PlayerStrategy playerStrategy){
         this.name = name;
         this.payroll = startingPayroll;
         this.playerStrategy = playerStrategy;
@@ -84,19 +84,19 @@ public class Player implements HandPlayer {
     }
 
     @Override
-    public long getBetAmount(){
+    public double getBetAmount(){
         return 5;
     }
 
-    public long getPayroll(){
+    public double getPayroll(){
         return payroll;
     }
 
-    public void addToPayroll(long amount){
+    public void addToPayroll(double amount){
         payroll += amount;
     }
 
-    public void subtractFromPayroll(long amount){
+    public void subtractFromPayroll(double amount){
         addToPayroll(-amount);
     }
 }

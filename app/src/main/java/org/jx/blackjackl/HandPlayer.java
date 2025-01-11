@@ -6,7 +6,7 @@ public interface HandPlayer {
 
     void replaceHand(Hand hand);
 
-    long getBetAmount();
+    double getBetAmount();
 
     void playHand(DeckRevealer deck, int dealerNum);
 

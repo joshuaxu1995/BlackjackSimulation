@@ -41,7 +41,7 @@ public class Dealer implements HandPlayer{
     }
 
     @Override
-    public long getBetAmount() {
+    public double getBetAmount() {
         return -1L;
     }
 }

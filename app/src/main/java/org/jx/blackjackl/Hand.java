@@ -15,11 +15,11 @@ import java.util.Optional;
  */
 public class Hand {
 
-    private long betSize;
+    private double betSize;
     private final List<Card> cards;
     private boolean turnEnded;
 
-    Hand(long betSize, List<Card> cards){
+    Hand(double betSize, List<Card> cards){
         this.betSize = betSize;
         this.cards = new ArrayList<>(cards);
         this.turnEnded = false;
@@ -32,7 +32,7 @@ public class Hand {
 
     public record Value(int sum, Type type){}
 
-    public static Hand firstCardToHand(long betSize, Card card1){
+    public static Hand firstCardToHand(double betSize, Card card1){
         List<Card> cards = new ArrayList<>();
         cards.add(card1);
         return new Hand(betSize, cards);
@@ -94,7 +94,7 @@ public class Hand {
         return turnEnded;
     }
 
-    long betSize(){
+    double betSize(){
         return betSize;
     }
 

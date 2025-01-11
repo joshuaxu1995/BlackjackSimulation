@@ -15,9 +15,13 @@ public class BasicPlayerStrategy implements PlayerStrategy{
             }
             var value = hand.value();
             if (value.type() == Type.SOFT){
-                var firstCard = hand.ranks().getFirst().value;
-                var secondCard = hand.ranks().getLast().value;
-                return new AcesPair(Math.min(firstCard, secondCard), dealer).action();
+                if (hand.ranks().size() == 2){
+                    var firstCard = hand.ranks().getFirst().value;
+                    var secondCard = hand.ranks().getLast().value;
+                    return new InitialAcesPair(Math.min(firstCard, secondCard), dealer).action();
+                } else{
+                    return new AceTripletHand(value.sum(), dealer).action();
+                }
             } 
             return new HardPair(value.sum(), dealer).action();
         }
@@ -47,7 +51,7 @@ public class BasicPlayerStrategy implements PlayerStrategy{
                 return Action.HIT;
             }
             if (playerSum == 12){
-                if (dealer >= 3 && dealer <= 6){
+                if (dealer >= 4 && dealer <= 6){
                     return Action.STAND;
                 }
                 return Action.HIT;
@@ -66,7 +70,7 @@ public class BasicPlayerStrategy implements PlayerStrategy{
         }
     }
     
-    record AcesPair(int playerNum, int dealerNum) {
+    record InitialAcesPair(int playerNum, int dealerNum) {
         private Action action(){
             if (playerNum == 2 || playerNum == 3){
                 if (dealerNum >= 5 && dealerNum <= 6){
@@ -81,7 +85,7 @@ public class BasicPlayerStrategy implements PlayerStrategy{
                 return Action.HIT;
             }
             if (playerNum == 6 || playerNum == 7){
-                if (dealerNum >= 5 && dealerNum <= 6){
+                if (dealerNum >= 3 && dealerNum <= 6){
                     return Action.DOUBLE;
                 }
                 if (dealerNum >= 7 && dealerNum <= 8){
@@ -93,6 +97,24 @@ public class BasicPlayerStrategy implements PlayerStrategy{
                 return Action.STAND;
             }
             System.out.println("Illegal card: " + playerNum);
+            throw new IllegalArgumentException();
+        }
+    }
+
+    record AceTripletHand(int sum, int dealerNum){
+        Action action(){
+            if (sum <= 17){
+                return Action.HIT;
+            }
+            if (sum == 18){
+                if (dealerNum >= 9){
+                    return Action.HIT;
+                }
+                return Action.STAND;
+            }
+            if (sum >= 19){
+                return Action.STAND;
+            }
             throw new IllegalArgumentException();
         }
     }

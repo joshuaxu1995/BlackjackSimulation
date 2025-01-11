@@ -20,4 +20,16 @@ public enum Rank{
     Rank(int value){
         this.value = value;
     }
+
+    public static Rank fromInt(int value){
+        if (value == 10){
+            throw new IllegalArgumentException("Invalid rank value: " + value);
+        }
+        for (Rank rank: Rank.values()){
+            if (rank.value == value){
+                return rank;
+            }
+        }
+        throw new IllegalArgumentException("Invalid rank value: " + value);
+    }
 }
