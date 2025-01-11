@@ -17,9 +17,19 @@ public class Session {
     }
 
     enum Outcome{
+        PLAYER_BLACKJACK,
         PLAYER_WIN,
         PUSH,
         DEALER_WIN
+    }
+
+    public static void main(String[] args){
+        var deckCount = 6;
+        var deckPenetration = 0.8;
+        var player1 = new Player("Jimmy", 1_000_000, new BasicPlayerStrategy());
+        var session = new Session(List.of(player1), Deck.initializeDeck(deckCount, deckPenetration));
+        session.playRounds(150);
+        System.out.println(player1.getPayroll());
     }
 
     void playRounds(long numberRounds){
@@ -52,22 +62,34 @@ public class Session {
     private void determineOutcome(Hand dealerHand) {
         for (var player: players){
             for (var hand: player.hands()){
-                if (compare(dealerHand, hand) == Outcome.DEALER_WIN){
+                Outcome compare = compare(dealerHand, hand);
+                if (compare == Outcome.DEALER_WIN){
+                    // System.out.println("Dealer win: " + dealerHand + " and player: " + hand);
                     player.subtractFromPayroll(hand.betSize());
                 }
-                else if (compare(dealerHand, hand) == Outcome.DEALER_WIN){
+                else if (compare == Outcome.PLAYER_WIN){
+                    // System.out.println("Player win: " + dealerHand + " and player: " + hand);
                     player.addToPayroll(hand.betSize());
+                }
+                else if (compare == Outcome.PLAYER_BLACKJACK){
+                    // System.out.println("Player win: " + dealerHand + " and player: " + hand);
+                    player.addToPayroll((long) (hand.betSize() * 1.5));
                 }
             }
         }
     }
 
     static Outcome compare(Hand dealerHand, Hand playerHand){
+        // System.out.println("Dealer: " + dealerHand + " and player: " + playerHand);
+        if (dealerHand.busted()){
+            //TODO: Test this line.
+            return Outcome.PLAYER_WIN;
+        }
         if (playerHand.isBlackJack() || dealerHand.isBlackJack()){
             if (playerHand.isBlackJack() && dealerHand.isBlackJack()){
                 return Outcome.PUSH;
             } else if (playerHand.isBlackJack()){
-                return Outcome.PLAYER_WIN;
+                return Outcome.PLAYER_BLACKJACK;
             } else{
                 return Outcome.DEALER_WIN;
             }

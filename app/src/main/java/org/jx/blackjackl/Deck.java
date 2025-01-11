@@ -5,10 +5,10 @@ import java.util.Stack;
 
 public class Deck implements DeckRevealer{
 
-    private int originalSize;
+    private final int originalSize;
     private Stack<Card> allCards;
     private final double deckPenetration;
-    private int deckCount;
+    private final int deckCount;
         
     public static Deck initializeDeck(int numDecks, double deckPenetration){
         Stack<Card> cards = getCleanDeck(numDecks);
