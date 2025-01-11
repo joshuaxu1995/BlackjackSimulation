@@ -7,12 +7,12 @@ import java.util.Map;
 
 public class Session {
 
-    private Deck deck;
+    private DeckRevealer deck;
     private List<Player> players;
     private Dealer dealer;
-    private Map<Outcome, Long> outcomes;
+    Map<Outcome, Long> outcomes;
 
-    public Session(List<Player> players, Deck deck){
+    public Session(List<Player> players, DeckRevealer deck){
         this.deck = deck;
         this.players = players;
         this.dealer = new Dealer();
@@ -39,13 +39,14 @@ public class Session {
     void playRound(){
         initializeTable();
         var dealerShouldTakeAction = false;
-        for (HandPlayer player: players){
-            dealerShouldTakeAction |= player.playHand(deck, dealer.showingCard());
+        for (var player: players){
+            player.playHand(deck, dealer.showingCard());
+            dealerShouldTakeAction |= !player.playableHands().isEmpty();
         }
         if (dealerShouldTakeAction){
             dealer.playHand(deck, -1);
-            determineOutcome(dealer.hands().get(0));
         }
+        determineOutcome(dealer.initialHand());
         deck.replaceIfNecessary();
     }
 
@@ -55,7 +56,9 @@ public class Session {
         for (var player: handPlayers){
             var hand = Hand.firstCardToHand(player.getBetAmount(), deck.pullCard());
             player.replaceHand(hand);
-            hand.addSecondHardToHand(deck.pullCard());
+        }
+        for (var player: handPlayers){
+            player.initialHand().addSecondHardToHand(deck.pullCard());
         }
     }
 
@@ -65,7 +68,7 @@ public class Session {
                 outcomes.put(Outcome.DEALER_WIN, outcomes.getOrDefault(Outcome.DEALER_WIN, 0L) + 1);
                 player.subtractFromPayroll(hand.betSize());
             }
-            for (var hand: player.hands()){
+            for (var hand: player.comparableHands()){
                 Outcome compare = OutcomeComparison.compare(dealerHand, hand);
                 switch (compare) {
                     case DEALER_WIN -> player.subtractFromPayroll(hand.betSize());

@@ -41,6 +41,7 @@ public class Deck implements DeckRevealer{
         return allCards.size() <= expectedCardCount;
     }
 
+    @Override
     public void replaceIfNecessary(){
         if (isExhausted()){
             this.allCards = getCleanDeck(deckCount);

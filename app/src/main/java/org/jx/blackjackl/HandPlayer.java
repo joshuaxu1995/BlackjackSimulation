@@ -8,7 +8,7 @@ public interface HandPlayer {
 
     long getBetAmount();
 
-    boolean playHand(DeckRevealer deck, int dealerNum);
+    void playHand(DeckRevealer deck, int dealerNum);
 
-    public List<Hand> hands();
+    public Hand initialHand();
 }

@@ -25,22 +25,19 @@ public class Dealer implements HandPlayer{
     }
 
     @Override
-    public boolean playHand(DeckRevealer deck, int dealerNum) {
+    public void playHand(DeckRevealer deck, int dealerNum) {
         while (true) { 
-            //TODO: Account for blackjack.
             var action = getAction();
             hand.takeAction(action, deck);
             if (hand.turnEnded()){
                 break;
             }   
         }
-        //TODO: Change signature?
-        return false;
     }
 
     @Override
-    public List<Hand> hands() {
-        return List.of(hand);
+    public Hand initialHand() {
+        return hand;
     }
 
     @Override
