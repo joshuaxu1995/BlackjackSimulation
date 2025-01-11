@@ -1,9 +1,6 @@
 package org.jx.blackjackl;
 
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import org.jx.blackjackl.Session.Outcome;
 
@@ -25,57 +22,45 @@ public class Session {
         DEALER_WIN
     }
 
+    void playRounds(long numberRounds){
+        for (int i = 0; i < numberRounds; i++){
+            playRound();
+        }
+    }
+
     void playRound(){
+        initializeTable();
+        var dealerShouldTakeAction = false;
+        for (var player: players){
+            dealerShouldTakeAction |= player.playHand(deck);
+        }
+        if (dealerShouldTakeAction){
+            var dealerHand = dealer.playHand(deck);
+            determineOutcome(dealerHand);
+        }
+        deck.replaceIfNecessary();
+    }
+
+    private void initializeTable() {
         for (var player: players){
             var hand = Hand.startingHand(player.getBetAmount(), deck.pullCard(), deck.pullCard());
             player.replaceHand(hand);
         }
         dealer.replaceHand(Hand.dealerStarthand(deck.pullCard(), deck.pullCard()));
-        Map<String, List<Hand>> survivingPlayerHands = playerMakeDecisions();
-        if (survivingPlayerHands.isEmpty()){
-            var dealerHand = dealer.playHand(deck);
-            determineOutcome(survivingPlayerHands, dealerHand);
-        }
     }
 
-    private Map<String, List<Hand>> playerMakeDecisions() {
-        Map<String, List<Hand>> survivingPlayerHands = new HashMap<>();
+    private void determineOutcome(Hand dealerHand) {
         for (var player: players){
-            var completedHands = player.playHand(deck);
-            for (var completedHand: completedHands){
-                if (!completedHand.busted()){
-                    survivingPlayerHands.putIfAbsent(player.name(), new ArrayList<>());
-                    survivingPlayerHands.get(player.name()).add(completedHand);
-                } else{
-                    player.subtractFromPayroll(completedHand.betSize());
-                }
-            }
-        }
-        return survivingPlayerHands;
-    }
-
-    private void determineOutcome(Map<String, List<Hand>> survivingPlayerHands, Hand dealerHand) {
-        for (var name: survivingPlayerHands.keySet()){
-            for (var hand: survivingPlayerHands.get(name)){
+            for (var hand: player.hands()){
                 if (compare(dealerHand, hand) == Outcome.DEALER_WIN){
-                    getPlayerFromName(name).subtractFromPayroll(hand.betSize());
+                    player.subtractFromPayroll(hand.betSize());
                 }
                 else if (compare(dealerHand, hand) == Outcome.DEALER_WIN){
-                    getPlayerFromName(name).addToPayroll(hand.betSize());
+                    player.addToPayroll(hand.betSize());
                 }
             }
         }
     }
-
-    private Player getPlayerFromName(String name){
-        for (var player: players){
-            if (player.name().equals(name)){
-                return player;
-            }
-        }
-        throw new IllegalArgumentException();
-    }
-
 
     static Outcome compare(Hand dealerHand, Hand playerHand){
         if (playerHand.isBlackJack() || dealerHand.isBlackJack()){

@@ -19,12 +19,23 @@ public class PlayerTest {
     }
 
     @Test
-    void canPlayOutHandInvolvingStandAndBust(){
+    void canPlayOutHandInvolvingStand(){
         var cards = List.of(shared.card(Rank.THREE), shared.card(Rank.JACK));
         Queue<Card> cardQueue = new LinkedList<>(cards);
-        var result = player.playHand(() -> cardQueue.poll());    
+        player.playHand(() -> cardQueue.poll());    
+        var result = player.hands();
         assertEquals(1, result.size());
         assertEquals(List.of(Rank.FIVE, Rank.NINE, Rank.THREE), result.getFirst().ranks());
+    }
+
+    @Test
+    void canPlayOutHandInvolvingBust(){
+        var cards = List.of(shared.card(Rank.JACK));
+        Queue<Card> cardQueue = new LinkedList<>(cards);
+        player.playHand(() -> cardQueue.poll());    
+        var result = player.hands();
+        assertEquals(0, result.size());
+        assertEquals(3, player.getPayroll());
     }
 
     @Test
@@ -32,7 +43,8 @@ public class PlayerTest {
         player.replaceHand(Hand.startingHand(2, shared.card(Rank.EIGHT),  shared.card(Rank.EIGHT)));
         var cards = List.of(shared.card(Rank.THREE), shared.card(Rank.JACK), shared.card(Rank.SEVEN));
         Queue<Card> cardQueue = new LinkedList<>(cards);
-        var result = player.playHand(() -> cardQueue.poll());    
+        player.playHand(() -> cardQueue.poll());    
+        var result = player.hands();
         assertEquals(2, result.size());
         assertEquals(List.of(Rank.EIGHT, Rank.THREE, Rank.SEVEN), result.getFirst().ranks());
         assertEquals(List.of(Rank.EIGHT, Rank.JACK), result.getLast().ranks());

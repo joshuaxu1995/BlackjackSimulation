@@ -7,6 +7,7 @@ package org.jx.blackjackl;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 /**
  *
@@ -16,10 +17,12 @@ public class Hand {
 
     private long betSize;
     private final List<Card> cards;
+    private boolean turnEnded;
 
     Hand(long betSize, List<Card> cards){
         this.betSize = betSize;
         this.cards = cards;
+        this.turnEnded = false;
     }
 
     enum Type{
@@ -40,9 +43,7 @@ public class Hand {
         return startingHand(-1, card1, card2);
     }
 
-    public record Result(boolean endedTurn, Hand secondHand) {}
-
-    public Result takeAction(Action action, DeckRevealer deck){
+    public Optional<Hand> takeAction(Action action, DeckRevealer deck){
         if (action == Action.STAND){
             return stand();
         } 
@@ -58,27 +59,35 @@ public class Hand {
         throw new IllegalArgumentException("Should use switch case");
     }
 
-    private Result split(Card card1, Card card2){
+    private Optional<Hand> split(Card card1, Card card2){
         var secondOriginalCard = cards.get(1);
         cards.remove(1);
         var secondHand = Hand.startingHand(betSize, secondOriginalCard, card2);
         cards.add(card1);
-        return new Result(false, secondHand);
+        turnEnded = false;
+        return Optional.of(secondHand);
     }
 
-    public Result stand(){
-        return new Result(true, null);
+    public Optional<Hand> stand(){
+        turnEnded = true;
+        return Optional.empty();
     }
 
-    public Result hit(Card card){ 
+    public Optional<Hand> hit(Card card){ 
         cards.add(card);
-        return new Result(busted(), null);
+        turnEnded = busted();
+        return Optional.empty();
     }
 
-    public Result doubleDown(Card card){ 
+    public Optional<Hand> doubleDown(Card card){ 
         cards.add(card);
         betSize *= 2;
-        return new Result(true, null);
+        turnEnded = true;
+        return Optional.empty();
+    }
+
+    boolean turnEnded(){
+        return turnEnded;
     }
 
     long betSize(){

@@ -9,7 +9,7 @@ public class Player {
 
     private final String name;
     private long payroll;
-    private Hand hand;
+    private List<Hand> hands;
     private PlayerStrategy playerStrategy;
             
     public Player(String name, long startingPayroll, PlayerStrategy playerStrategy){
@@ -23,30 +23,44 @@ public class Player {
     }
 
     public void replaceHand(Hand hand){
-        this.hand = hand;
+        this.hands = new ArrayList<>();
+        hands.add(hand);
     }
 
-    public List<Hand> playHand(DeckRevealer deck){
+    public List<Hand> hands(){
+        return this.hands;
+    }
+
+    public boolean playHand(DeckRevealer deck){
         List<Hand> completedHands = new ArrayList<>();
         Queue<Hand> remainingHands = new LinkedList<>();
-        remainingHands.add(this.hand);
+        remainingHands.add(this.hands.getFirst());
         while (!remainingHands.isEmpty()) { 
             var currentHand = remainingHands.peek();
             //TODO: Account for blackjack.
             var action = playerStrategy.getAction(currentHand);
-            var result =  currentHand.takeAction(action, deck);
-            if (result.secondHand() != null){
-                remainingHands.add(result.secondHand());
+            var result = currentHand.takeAction(action, deck);
+            if (result.isPresent()){
+                remainingHands.add(result.get());
             }
-            if (result.endedTurn()){
+            if (currentHand.busted()){
+                remainingHands.poll();
+                subtractFromPayroll(currentHand.betSize());
+            }
+            else if (currentHand.turnEnded()){
                 completedHands.add(remainingHands.poll());
             }
         }
-        return completedHands;
+        hands = completedHands;
+        return !hands.isEmpty();
     }
 
     public long getBetAmount(){
         return 5;
+    }
+
+    public long getPayroll(){
+        return payroll;
     }
 
     public void addToPayroll(long amount){
@@ -54,6 +68,6 @@ public class Player {
     }
 
     public void subtractFromPayroll(long amount){
-        payroll += amount;
+        addToPayroll(-amount);
     }
 }

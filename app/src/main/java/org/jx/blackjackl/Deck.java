@@ -8,8 +8,14 @@ public class Deck implements DeckRevealer{
     private int originalSize;
     private Stack<Card> allCards;
     private final double deckPenetration;
-    
+    private int deckCount;
+        
     public static Deck initializeDeck(int numDecks, double deckPenetration){
+        Stack<Card> cards = getCleanDeck(numDecks);
+        return new Deck(numDecks, cards, deckPenetration);
+    }
+
+    private static Stack<Card> getCleanDeck(int numDecks) {
         Stack<Card> cards = new Stack<>();
         for (int i = 0; i < numDecks; i++){
             for (var rank: Rank.values()){
@@ -20,18 +26,25 @@ public class Deck implements DeckRevealer{
             }
         }
         Collections.shuffle(cards);
-        return new Deck(cards, deckPenetration);
+        return cards;
     }
-
-    private Deck(Stack<Card> cards, double deckPenetration){
-        this.originalSize = cards.size();
+    
+    private Deck(int deckCount, Stack<Card> cards, double deckPenetration){
+        this.deckCount = deckCount;
+        this.originalSize = deckCount * 52;
         this.allCards = cards;
         this.deckPenetration = deckPenetration;
     }
 
-    public boolean isExhausted(){
+    boolean isExhausted(){
         var expectedCardCount = originalSize * (1 - deckPenetration);
         return allCards.size() <= expectedCardCount;
+    }
+
+    public void replaceIfNecessary(){
+        if (isExhausted()){
+            this.allCards = getCleanDeck(deckCount);
+        }
     }
 
     @Override

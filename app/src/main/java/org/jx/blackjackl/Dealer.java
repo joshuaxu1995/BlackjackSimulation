@@ -21,8 +21,8 @@ public class Dealer {
         while (true) { 
             //TODO: Account for blackjack.
             var action = getAction();
-            var playable =  hand.takeAction(action, deck);
-            if (!playable.endedTurn()){
+            hand.takeAction(action, deck);
+            if (hand.turnEnded()){
                 break;
             }   
         }
