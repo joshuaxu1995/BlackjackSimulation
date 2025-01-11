@@ -21,7 +21,7 @@ public class Hand {
 
     Hand(long betSize, List<Card> cards){
         this.betSize = betSize;
-        this.cards = cards;
+        this.cards = new ArrayList<>(cards);
         this.turnEnded = false;
     }
 
@@ -32,15 +32,18 @@ public class Hand {
 
     public record Value(int sum, Type type){}
 
-    public static Hand startingHand(long betSize, Card card1, Card card2){
+    public static Hand firstCardToHand(long betSize, Card card1){
         List<Card> cards = new ArrayList<>();
         cards.add(card1);
-        cards.add(card2);
         return new Hand(betSize, cards);
     }
 
-    public static Hand dealerStarthand(Card card1, Card card2){
-        return startingHand(-1, card1, card2);
+    public void addSecondHardToHand(Card card2){
+        cards.add(card2);
+    }
+
+    public static Hand dealerStarthand(Card card1){
+        return firstCardToHand(-1, card1);
     }
 
     public Optional<Hand> takeAction(Action action, DeckRevealer deck){
@@ -62,8 +65,9 @@ public class Hand {
     private Optional<Hand> split(Card card1, Card card2){
         var secondOriginalCard = cards.get(1);
         cards.remove(1);
-        var secondHand = Hand.startingHand(betSize, secondOriginalCard, card2);
-        cards.add(card1);
+        var secondHand = Hand.firstCardToHand(betSize, secondOriginalCard);
+        this.addSecondHardToHand(card1);
+        secondHand.addSecondHardToHand(card2);
         turnEnded = false;
         return Optional.of(secondHand);
     }

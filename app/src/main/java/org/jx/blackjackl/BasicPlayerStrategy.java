@@ -4,18 +4,10 @@ import org.jx.blackjackl.Hand.Type;
 
 public class BasicPlayerStrategy implements PlayerStrategy{
     @Override
-    public Action getAction(Hand hand){
-        var ranks = hand.ranks();
-        if (ranks.size() == 2 && ranks.getFirst() == ranks.getLast()){
-            return Action.SPLIT;
-        }
-        var sum = hand.value().sum();
-        if (sum >= 17){
-            return Action.STAND;
-        } else{
-            return Action.HIT;
-        }
+    public Action getAction(Hand hand, int dealerNum){
+        return new Pair(hand, dealerNum).toAction();
     }
+
     record Pair(Hand hand, int dealer){
         Action toAction(){
             if (hand.canSplit()){
@@ -37,7 +29,7 @@ public class BasicPlayerStrategy implements PlayerStrategy{
                 return Action.HIT;
             }
             if (playerSum == 9){
-                if (3 <= dealer && dealer <= 6){
+                if (dealer >= 3 && dealer <= 6){
                     return Action.DOUBLE;
                 }
                 return Action.HIT;
@@ -55,20 +47,21 @@ public class BasicPlayerStrategy implements PlayerStrategy{
                 return Action.HIT;
             }
             if (playerSum == 12){
-                if (3 <= dealer && dealer <= 6){
+                if (dealer >= 3 && dealer <= 6){
                     return Action.STAND;
                 }
                 return Action.HIT;
             }
-            if (playerSum <= 13 && playerSum <= 16){
-                if (2 <= dealer && dealer <= 6){
+            if (playerSum >= 13 && playerSum <= 16){
+                if (dealer >= 2 && dealer <= 6){
                     return Action.STAND;
                 }
                 return Action.HIT;
             }
-            if (playerSum <= 17 && playerSum <= 21){
+            if (playerSum >= 17 && playerSum <= 21){
                 return Action.STAND;
             }
+            System.out.println("Player sum: " + playerSum);
             throw new IllegalArgumentException();
         }
     }
@@ -76,29 +69,30 @@ public class BasicPlayerStrategy implements PlayerStrategy{
     record AcesPair(int playerNum, int dealerNum) {
         private Action action(){
             if (playerNum == 2 || playerNum == 3){
-                if (dealerNum <= 5 && dealerNum <= 6){
+                if (dealerNum >= 5 && dealerNum <= 6){
                     return Action.DOUBLE;
                 }
                 return Action.HIT;
             }
             if (playerNum == 4 || playerNum == 5){
-                if (dealerNum <= 4 && dealerNum <= 6){
+                if (dealerNum >= 4 && dealerNum <= 6){
                     return Action.DOUBLE;
                 }
                 return Action.HIT;
             }
             if (playerNum == 6 || playerNum == 7){
-                if (dealerNum <= 5 && dealerNum <= 6){
+                if (dealerNum >= 5 && dealerNum <= 6){
                     return Action.DOUBLE;
                 }
-                if (dealerNum <= 7 && dealerNum <= 8){
+                if (dealerNum >= 7 && dealerNum <= 8){
                     return Action.STAND;
                 }
                 return Action.HIT;
             }
-            if (playerNum <= 8 && playerNum <= 11){
+            if (playerNum >= 8 && playerNum <= 11){
                 return Action.STAND;
             }
+            System.out.println("Illegal card: " + playerNum);
             throw new IllegalArgumentException();
         }
     }
@@ -125,7 +119,7 @@ public class BasicPlayerStrategy implements PlayerStrategy{
                 return Action.HIT;
             }
             if (playerNum == 4) {
-                if (dealerNum <= 5 && dealerNum != 6){
+                if (dealerNum >= 5 && dealerNum <= 6){
                     return Action.SPLIT;
                 }
                 return Action.HIT;
@@ -137,7 +131,7 @@ public class BasicPlayerStrategy implements PlayerStrategy{
                 return Action.STAND;
             }
             if (playerNum == 5) {
-                if (dealerNum <= 2 && dealerNum != 9){
+                if (dealerNum >= 2 && dealerNum <= 9){
                     return Action.DOUBLE;
                 }
                 return Action.HIT;

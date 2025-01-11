@@ -1,60 +1,74 @@
 package org.jx.blackjackl;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 import java.util.Queue;
 
-public class Player {
+public class Player implements HandPlayer {
 
     private final String name;
     private long payroll;
     private List<Hand> hands;
     private PlayerStrategy playerStrategy;
+
+    List<Hand> bustedHands;
+    long handsPlayed;
+    long bustedHandCount;
+    Map<Action, Long> actionCounts;
             
     public Player(String name, long startingPayroll, PlayerStrategy playerStrategy){
         this.name = name;
         this.payroll = startingPayroll;
         this.playerStrategy = playerStrategy;
+        actionCounts = new HashMap<>();
     }
 
     public String name(){
         return name;
     }
 
+    @Override
     public void replaceHand(Hand hand){
         this.hands = new ArrayList<>();
+        this.bustedHands = new ArrayList<>();
         hands.add(hand);
     }
 
+    @Override
     public List<Hand> hands(){
         return this.hands;
     }
 
-    public boolean playHand(DeckRevealer deck){
+    @Override
+    public boolean playHand(DeckRevealer deck, int dealerNum){
         List<Hand> completedHands = new ArrayList<>();
         Queue<Hand> remainingHands = new LinkedList<>();
         remainingHands.add(this.hands.getFirst());
         while (!remainingHands.isEmpty()) { 
             var currentHand = remainingHands.peek();
-            //TODO: Account for blackjack.
-            var action = playerStrategy.getAction(currentHand);
+            var action = playerStrategy.getAction(currentHand, dealerNum);
             var result = currentHand.takeAction(action, deck);
+            actionCounts.put(action, actionCounts.getOrDefault(action, 0L) + 1);
             if (result.isPresent()){
                 remainingHands.add(result.get());
             }
             if (currentHand.busted()){
-                remainingHands.poll();
-                subtractFromPayroll(currentHand.betSize());
+                bustedHandCount++;
+                bustedHands.add(remainingHands.poll());
             }
             else if (currentHand.turnEnded()){
                 completedHands.add(remainingHands.poll());
             }
         }
         hands = completedHands;
+        handsPlayed++;
         return !hands.isEmpty();
     }
 
+    @Override
     public long getBetAmount(){
         return 5;
     }

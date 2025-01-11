@@ -1,14 +1,21 @@
 package org.jx.blackjackl;
 
-public class Dealer {
+import java.util.List;
+
+public class Dealer implements HandPlayer{
 
     private Hand hand;
 
+    @Override
     public void replaceHand(Hand hand){
         this.hand = hand;
     }
 
-    public Action getAction(){
+    public int showingCard(){
+        return hand.ranks().getFirst().value;
+    }
+
+    private Action getAction(){
         var sum = hand.value().sum();
         if (sum >= 17){
             return Action.STAND;
@@ -16,8 +23,9 @@ public class Dealer {
             return Action.HIT;
         }
     }
-    
-    public Hand playHand(Deck deck){
+
+    @Override
+    public boolean playHand(DeckRevealer deck, int dealerNum) {
         while (true) { 
             //TODO: Account for blackjack.
             var action = getAction();
@@ -26,6 +34,17 @@ public class Dealer {
                 break;
             }   
         }
-        return hand;
+        //TODO: Change signature?
+        return false;
+    }
+
+    @Override
+    public List<Hand> hands() {
+        return List.of(hand);
+    }
+
+    @Override
+    public long getBetAmount() {
+        return -1L;
     }
 }

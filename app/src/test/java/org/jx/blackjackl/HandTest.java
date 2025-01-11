@@ -27,7 +27,7 @@ public class HandTest {
     void canIndicateSoftHand(){
         var card1= card(Rank.ACE);
         var card2 = card(Rank.ACE);
-        var hand = Hand.startingHand(5, card1, card2);
+        var hand = new Hand(5, List.of(card1, card2));
         var value = hand.value();
         assertEquals(Type.SOFT, value.type());
         assertEquals(12, value.sum());
@@ -37,7 +37,7 @@ public class HandTest {
     void canIndicateSplittableHand(){
         var card1= card(Rank.EIGHT);
         var card2 = card(Rank.EIGHT);
-        var hand = Hand.startingHand(5, card1, card2);
+        var hand = new Hand(5, List.of(card1, card2));
         assertTrue(hand.canSplit());
     }
     
@@ -45,7 +45,7 @@ public class HandTest {
     void differentValuesCannotBeSplit(){
         var card1= card(Rank.THREE);
         var card2 = card(Rank.JACK);
-        var hand = Hand.startingHand(5, card1, card2);
+        var hand = new Hand(5, List.of(card1, card2));
         assertFalse(hand.canSplit());
     }
 
@@ -62,7 +62,7 @@ public class HandTest {
     void canDoubleTwoCards(){
         var card1= card(Rank.THREE);
         var card2 = card(Rank.NINE);
-        var hand = Hand.startingHand(5, card1, card2);
+        var hand = new Hand(5, List.of(card1, card2));
         assertTrue(hand.canDouble());
     }
 
@@ -99,7 +99,7 @@ public class HandTest {
     void twoCardSumming21IsBlackJack(){
         var card1= card(Rank.TEN);
         var card2 = card(Rank.ACE);
-        var hand = Hand.startingHand(5, card1, card2);
+        var hand = new Hand(5, List.of(card1, card2));
         assertTrue(hand.isBlackJack());
     }
 
@@ -121,7 +121,7 @@ public class HandTest {
         void beforeEach(){
             var card1= card(Rank.TEN);
             var card2 = card(Rank.FOUR);
-            hand = Hand.startingHand(5, card1, card2);
+            hand = new Hand(5, List.of(card1, card2));
             hand.hit(card(Rank.EIGHT));
         }
 
@@ -146,7 +146,7 @@ public class HandTest {
         void beforeEach(){
             var card1= card(Rank.TEN);
             var card2 = card(Rank.FOUR);
-            hand = Hand.startingHand(5, card1, card2);
+            hand = new Hand(5, List.of(card1, card2));
             hand.doubleDown(card(Rank.EIGHT));
         }
 

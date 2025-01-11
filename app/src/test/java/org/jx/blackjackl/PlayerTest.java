@@ -2,11 +2,18 @@ package org.jx.blackjackl;
 
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 import java.util.Queue;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import static org.jx.blackjackl.Action.HIT;
+import static org.jx.blackjackl.Action.STAND;
+import static org.jx.blackjackl.Rank.FIVE;
+import static org.jx.blackjackl.Rank.JACK;
+import static org.jx.blackjackl.Rank.NINE;
 
 public class PlayerTest {
     
@@ -15,35 +22,59 @@ public class PlayerTest {
     @BeforeEach
     void beforeEach(){
         player = new Player("bob", 5, new DumbPlayerStrategy());
-        player.replaceHand(Hand.startingHand(2, shared.card(Rank.FIVE),  shared.card(Rank.NINE)));
+        player.replaceHand(new Hand(2, List.of(shared.card(Rank.FIVE),  shared.card(Rank.NINE))));
     }
 
-    @Test
-    void canPlayOutHandInvolvingStand(){
-        var cards = List.of(shared.card(Rank.THREE), shared.card(Rank.JACK));
-        Queue<Card> cardQueue = new LinkedList<>(cards);
-        player.playHand(() -> cardQueue.poll());    
-        var result = player.hands();
-        assertEquals(1, result.size());
-        assertEquals(List.of(Rank.FIVE, Rank.NINE, Rank.THREE), result.getFirst().ranks());
+    @Nested
+    class SimpleHand{
+
+        private List<Hand> result;
+        
+        @BeforeEach
+        void beforeEach(){
+            var cards = List.of(shared.card(Rank.THREE), shared.card(Rank.JACK));
+            Queue<Card> cardQueue = new LinkedList<>(cards);
+            player.playHand(() -> cardQueue.poll(), 8);    
+            result = player.hands();
+        }
+
+        @Test
+        void canPlayOutHand(){
+            assertEquals(1, result.size());
+            assertEquals(List.of(Rank.FIVE, Rank.NINE, Rank.THREE), result.getFirst().ranks());
+        }
+
+        @Test
+        void shouldIncrementHands(){
+            assertEquals(1, player.handsPlayed);
+        }
+
+        @Test
+        void shouldIncrementActionsMetric(){
+            assertEquals(2, player.actionCounts.size());
+            assertEquals(1, player.actionCounts.get(STAND));
+            assertEquals(1, player.actionCounts.get(HIT));
+        }
     }
 
     @Test
     void canPlayOutHandInvolvingBust(){
         var cards = List.of(shared.card(Rank.JACK));
         Queue<Card> cardQueue = new LinkedList<>(cards);
-        player.playHand(() -> cardQueue.poll());    
+        player.playHand(() -> cardQueue.poll(), 8);    
         var result = player.hands();
         assertEquals(0, result.size());
-        assertEquals(3, player.getPayroll());
+        assertEquals(1, player.bustedHandCount);
+        assertEquals(1, player.bustedHands.size());
+        assertEquals(List.of(FIVE, NINE, JACK), player.bustedHands.getFirst().ranks());
     }
 
     @Test
     void canPlayOutHandInvolvingSplit(){
-        player.replaceHand(Hand.startingHand(2, shared.card(Rank.EIGHT),  shared.card(Rank.EIGHT)));
+        player.replaceHand(new Hand(2, List.of(shared.card(Rank.EIGHT),  shared.card(Rank.EIGHT))));
         var cards = List.of(shared.card(Rank.THREE), shared.card(Rank.JACK), shared.card(Rank.SEVEN));
         Queue<Card> cardQueue = new LinkedList<>(cards);
-        player.playHand(() -> cardQueue.poll());    
+        player.playHand(() -> cardQueue.poll(), 8);    
         var result = player.hands();
         assertEquals(2, result.size());
         assertEquals(List.of(Rank.EIGHT, Rank.THREE, Rank.SEVEN), result.getFirst().ranks());

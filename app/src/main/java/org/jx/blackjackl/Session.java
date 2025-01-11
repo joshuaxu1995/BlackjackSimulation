@@ -1,6 +1,9 @@
 package org.jx.blackjackl;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.jx.blackjackl.Session.Outcome;
 
@@ -9,11 +12,13 @@ public class Session {
     private Deck deck;
     private List<Player> players;
     private Dealer dealer;
+    private Map<Outcome, Long> outcomes;
 
     public Session(List<Player> players, Deck deck){
         this.deck = deck;
         this.players = players;
         this.dealer = new Dealer();
+        this.outcomes = new HashMap<>();
     }
 
     enum Outcome{
@@ -28,8 +33,10 @@ public class Session {
         var deckPenetration = 0.8;
         var player1 = new Player("Jimmy", 1_000_000, new BasicPlayerStrategy());
         var session = new Session(List.of(player1), Deck.initializeDeck(deckCount, deckPenetration));
-        session.playRounds(150);
-        System.out.println(player1.getPayroll());
+        session.playRounds(3_000_000);
+        System.out.println(player1.getPayroll() + " " + player1.handsPlayed + " " + player1.actionCounts
+        );
+        System.out.println(session.outcomes);
     }
 
     void playRounds(long numberRounds){
@@ -41,40 +48,41 @@ public class Session {
     void playRound(){
         initializeTable();
         var dealerShouldTakeAction = false;
-        for (var player: players){
-            dealerShouldTakeAction |= player.playHand(deck);
+        for (HandPlayer player: players){
+            dealerShouldTakeAction |= player.playHand(deck, dealer.showingCard());
         }
         if (dealerShouldTakeAction){
-            var dealerHand = dealer.playHand(deck);
-            determineOutcome(dealerHand);
+            dealer.playHand(deck, -1);
+            determineOutcome(dealer.hands().get(0));
         }
         deck.replaceIfNecessary();
     }
 
     private void initializeTable() {
-        for (var player: players){
-            var hand = Hand.startingHand(player.getBetAmount(), deck.pullCard(), deck.pullCard());
+        List<HandPlayer> handPlayers = new ArrayList<>(players);
+        handPlayers.add(dealer);
+        for (var player: handPlayers){
+            var hand = Hand.firstCardToHand(player.getBetAmount(), deck.pullCard());
             player.replaceHand(hand);
+            hand.addSecondHardToHand(deck.pullCard());
         }
-        dealer.replaceHand(Hand.dealerStarthand(deck.pullCard(), deck.pullCard()));
     }
 
     private void determineOutcome(Hand dealerHand) {
         for (var player: players){
+            for (var hand: player.bustedHands){
+                outcomes.put(Outcome.DEALER_WIN, outcomes.getOrDefault(Outcome.DEALER_WIN, 0L) + 1);
+                player.subtractFromPayroll(hand.betSize());
+            }
             for (var hand: player.hands()){
                 Outcome compare = compare(dealerHand, hand);
-                if (compare == Outcome.DEALER_WIN){
-                    // System.out.println("Dealer win: " + dealerHand + " and player: " + hand);
-                    player.subtractFromPayroll(hand.betSize());
+                switch (compare) {
+                    case DEALER_WIN -> player.subtractFromPayroll(hand.betSize());
+                    case PLAYER_WIN -> player.addToPayroll(hand.betSize());
+                    case PLAYER_BLACKJACK -> player.addToPayroll((long) (hand.betSize() * 1.5));
+                    case PUSH -> {}
                 }
-                else if (compare == Outcome.PLAYER_WIN){
-                    // System.out.println("Player win: " + dealerHand + " and player: " + hand);
-                    player.addToPayroll(hand.betSize());
-                }
-                else if (compare == Outcome.PLAYER_BLACKJACK){
-                    // System.out.println("Player win: " + dealerHand + " and player: " + hand);
-                    player.addToPayroll((long) (hand.betSize() * 1.5));
-                }
+                outcomes.put(compare, outcomes.getOrDefault(compare, 0L) + 1);
             }
         }
     }
@@ -82,7 +90,6 @@ public class Session {
     static Outcome compare(Hand dealerHand, Hand playerHand){
         // System.out.println("Dealer: " + dealerHand + " and player: " + playerHand);
         if (dealerHand.busted()){
-            //TODO: Test this line.
             return Outcome.PLAYER_WIN;
         }
         if (playerHand.isBlackJack() || dealerHand.isBlackJack()){

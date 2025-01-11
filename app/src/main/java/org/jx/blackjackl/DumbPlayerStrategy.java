@@ -2,7 +2,7 @@ package org.jx.blackjackl;
 
 public class DumbPlayerStrategy implements PlayerStrategy{
     @Override
-    public Action getAction(Hand hand){
+    public Action getAction(Hand hand, int dealerNum){
         var ranks = hand.ranks();
         if (ranks.size() == 2 && ranks.getFirst() == ranks.getLast()){
             return Action.SPLIT;
