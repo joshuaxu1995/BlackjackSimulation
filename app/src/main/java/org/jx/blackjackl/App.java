@@ -14,8 +14,8 @@ public class App {
         var configurationRules = new ConfigurationRules(1.5, true, 0.67, 6, true);
         int startingPayroll = 1_000_000;
         var player1 = new Player("Jimmy", startingPayroll, new BasicCardStrategy(configurationRules.canSurrender()), new FlatBettingStrategy(5));
-        var session = new Session(List.of(player1), 
-            configurationRules);
+        var cardCounter = new PlusMinusOneCardCounter(configurationRules.numberDecks());
+        var session = new Session(List.of(player1), configurationRules, Deck.initializeDeck(startingPayroll, startingPayroll, cardCounter));
         int numberRounds = 3_000_000;
         session.playRounds(numberRounds);
         System.out.println(player1.getPayroll() + " " + player1.handsPlayed + " " + player1.actionCounts

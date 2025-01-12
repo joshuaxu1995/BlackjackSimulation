@@ -22,9 +22,6 @@ public class Session {
         this.configurationRules = configurationRules;
     }
     
-    public Session(List<Player> players,ConfigurationRules configurationRules){
-        this(players, configurationRules, Deck.initializeDeck(configurationRules.numberDecks(),configurationRules.deckPenetration(), new PlusMinusOneCardCounter(configurationRules.numberDecks())));
-    }
 
     double winPercentage(double start, double end, double roundSize, double totalRounds){
         //TODO: Test
