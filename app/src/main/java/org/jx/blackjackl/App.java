@@ -11,7 +11,7 @@ public class App {
     }
 
     public static void main(String[] args){
-        var configurationRules = new ConfigurationRules(1.5, true, 0.67, 6, true);
+        var configurationRules = new ConfigurationRules(1.5, true, 0.75, 6, true);
         int startingPayroll = 1_000_000;
         var cardCounter = new PlusMinusOneCardCounter(configurationRules.numberDecks());
         var player1 = new Player("Jimmy", startingPayroll, new BasicCardStrategy(configurationRules.canSurrender()), new ConservativeCardCountingBettingStrategy(5, cardCounter));

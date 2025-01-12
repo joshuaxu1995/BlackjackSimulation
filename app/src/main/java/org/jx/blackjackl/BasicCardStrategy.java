@@ -11,6 +11,11 @@ public class BasicCardStrategy implements CardStrategy{
     }
 
     @Override
+    public boolean shouldTakeInsurance(){
+        return false;
+    }
+
+    @Override
     public Action getAction(Hand hand, int dealerNum){
         return new Pair(hand, dealerNum, surrenderAllowed).toAction();
     }

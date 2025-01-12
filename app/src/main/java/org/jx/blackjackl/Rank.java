@@ -15,7 +15,7 @@ public enum Rank{
     QUEEN(10),
     KING(10);
 
-    int value;
+    public int value;
 
     Rank(int value){
         this.value = value;

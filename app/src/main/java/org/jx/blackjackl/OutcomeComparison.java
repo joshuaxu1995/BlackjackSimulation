@@ -2,7 +2,7 @@ package org.jx.blackjackl;
 
 public class OutcomeComparison{
 
-    public static Outcome compare(Hand dealerHand, Hand playerHand){
+    public static Outcome noBjCompare(Hand dealerHand, Hand playerHand){
         if (dealerHand.busted()){
             return Outcome.PLAYER_WIN;
         }
@@ -23,6 +23,19 @@ public class OutcomeComparison{
             return Outcome.DEALER_WIN;
         }
         return Outcome.PUSH;
+    }
+
+    public static BlackjackComparisonStatus bjComparison(Hand dealerHand, Hand playerHand){
+        if (playerHand.isBlackJack() || dealerHand.isBlackJack()){
+            if (playerHand.isBlackJack() && dealerHand.isBlackJack()){
+                return BlackjackComparisonStatus.BOTH_BLACKJACK;
+            } else if (playerHand.isBlackJack()){
+                return BlackjackComparisonStatus.PLAYER_BLACKJACK;
+            } else{
+                return BlackjackComparisonStatus.DEALER_BLACKJACK;
+            }
+        }
+        return BlackjackComparisonStatus.NO_BLACKJACK;
     }
     
 }

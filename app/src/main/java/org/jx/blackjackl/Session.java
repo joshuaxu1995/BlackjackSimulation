@@ -6,6 +6,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import static org.jx.blackjackl.Rank.ACE;
+
 public class Session {
 
     private DeckRevealer deck;
@@ -42,16 +44,53 @@ public class Session {
 
     void playRound(){
         initializeTable();
-        var dealerShouldTakeAction = false;
-        for (var player: players){
-            player.playHand(deck, dealer.showingCard());
-            dealerShouldTakeAction |= !player.playableHands().isEmpty();
-        }
+        var dealerShouldTakeAction = playersTakeAction();
         if (dealerShouldTakeAction){
             dealer.playHand(deck, -1);
         }
         determineOutcome(dealer.initialHand());
         deck.replaceIfNecessary();
+    }
+
+
+    private boolean playersTakeAction() {
+        var dealerShouldTakeAction = false;
+        for (var player: players){
+            player.playHand(deck, dealer.showingCard());
+            dealerShouldTakeAction |= !player.playableHands().isEmpty();
+        }
+        return dealerShouldTakeAction;
+    }
+
+    private boolean checkForBlackjack(){
+        if (dealer.showingCard() == ACE.value){
+            for (var player: players){
+                var playerChoseInsurance = player.chooseTakeInsurance();
+                var dealerHasBlackjack = dealer.initialHand().isBlackJack();
+                var insuranceAmount = player.initialHand().betSize()/ 2;
+                if (playerChoseInsurance){
+                    if (dealerHasBlackjack){
+                        player.addToPayroll(insuranceAmount);
+                    } else{
+                        player.subtractFromPayroll(insuranceAmount);
+                    }
+                }
+            }
+        }
+        var playOutHand = false;
+        for (var player: players){
+            var status = OutcomeComparison.bjComparison(dealer.initialHand(), player.initialHand());
+            if (status == BlackjackComparisonStatus.BOTH_BLACKJACK){
+                player.addToPayroll((long) (player.initialHand().betSize() * configurationRules.blackjackPayout()));
+            }
+            if (status == BlackjackComparisonStatus.DEALER_BLACKJACK){
+                player.subtractFromPayroll(player.initialHand().betSize());
+            }
+            if (status == BlackjackComparisonStatus.NO_BLACKJACK){
+                playOutHand = true;
+            }
+        }
+        return playOutHand;
     }
 
     private void initializeTable() {
@@ -77,7 +116,7 @@ public class Session {
                 player.subtractFromPayroll(hand.betSize() / 2);
             }
             for (var hand: player.comparableHands()){
-                Outcome compare = OutcomeComparison.compare(dealerHand, hand);
+                Outcome compare = OutcomeComparison.noBjCompare(dealerHand, hand);
                 switch (compare) {
                     case DEALER_WIN -> player.subtractFromPayroll(hand.betSize());
                     case PLAYER_WIN -> player.addToPayroll(hand.betSize());

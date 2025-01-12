@@ -59,6 +59,10 @@ public class Player implements HandPlayer {
         return this.hands;
     }
 
+    public boolean chooseTakeInsurance(){
+        return playerStrategy.shouldTakeInsurance();
+    }
+
     @Override
     public void playHand(DeckRevealer deck, int dealerNum){
         List<Hand> completedHands = new ArrayList<>();

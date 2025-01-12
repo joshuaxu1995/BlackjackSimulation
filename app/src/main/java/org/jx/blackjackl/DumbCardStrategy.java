@@ -14,4 +14,9 @@ public class DumbCardStrategy implements CardStrategy{
             return Action.HIT;
         }
     }
+
+    @Override
+    public boolean shouldTakeInsurance() {
+        return false;
+    }
 }

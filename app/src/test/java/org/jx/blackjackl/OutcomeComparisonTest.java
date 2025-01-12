@@ -13,22 +13,26 @@ public class OutcomeComparisonTest {
     void blackJacksWinOrPush(){
         var playerHand = blackJackhand();
         var dealerHand = blackJackhand();
-        assertEquals(Outcome.PUSH, OutcomeComparison.compare(dealerHand, playerHand));
+        assertEquals(BlackjackComparisonStatus.BOTH_BLACKJACK, OutcomeComparison.bjComparison(dealerHand, playerHand));
 
         var nonBlackJackhand = new Hand(5, List.of(card(Rank.TEN), card(Rank.THREE)));
         dealerHand = nonBlackJackhand;
-        assertEquals(Outcome.PLAYER_BLACKJACK, OutcomeComparison.compare(dealerHand, playerHand));
+        assertEquals(BlackjackComparisonStatus.PLAYER_BLACKJACK, OutcomeComparison.bjComparison(dealerHand, playerHand));
 
         dealerHand = blackJackhand();
         playerHand = nonBlackJackhand;
-        assertEquals(Outcome.DEALER_WIN, OutcomeComparison.compare(dealerHand, playerHand));
+        assertEquals(BlackjackComparisonStatus.DEALER_BLACKJACK, OutcomeComparison.bjComparison(dealerHand, playerHand));
+
+        dealerHand = nonBlackJackhand;
+        playerHand = nonBlackJackhand;
+        assertEquals(BlackjackComparisonStatus.NO_BLACKJACK, OutcomeComparison.bjComparison(dealerHand, playerHand));
     }
 
     @Test
     void bustedDealerHandIsPlayerWin(){
         var dealerHand = new Hand(5, List.of(card(Rank.TEN), card(Rank.THREE), card(Rank.TEN)));
         var playerHand = new Hand(5, List.of(card(Rank.TEN), card(Rank.THREE)));
-        assertEquals(Outcome.PLAYER_WIN, OutcomeComparison.compare(dealerHand, playerHand));
+        assertEquals(Outcome.PLAYER_WIN, OutcomeComparison.noBjCompare(dealerHand, playerHand));
     }
 
 
@@ -37,14 +41,14 @@ public class OutcomeComparisonTest {
         var thirteen = new Hand(5, List.of(card(Rank.TEN), card(Rank.THREE)));
         var playerHand = thirteen;
         var dealerHand = thirteen;
-        assertEquals(Outcome.PUSH, OutcomeComparison.compare(dealerHand, playerHand));
+        assertEquals(Outcome.PUSH, OutcomeComparison.noBjCompare(dealerHand, playerHand));
 
         var twelve = new Hand(5, List.of(card(Rank.TEN), card(Rank.TWO)));
         dealerHand = twelve;
-        assertEquals(Outcome.PLAYER_WIN, OutcomeComparison.compare(dealerHand, playerHand));
+        assertEquals(Outcome.PLAYER_WIN, OutcomeComparison.noBjCompare(dealerHand, playerHand));
 
         var fourteen = new Hand(5, List.of(card(Rank.TEN), card(Rank.FOUR)));
         dealerHand = fourteen;
-        assertEquals(Outcome.DEALER_WIN, OutcomeComparison.compare(dealerHand, playerHand));
+        assertEquals(Outcome.DEALER_WIN, OutcomeComparison.noBjCompare(dealerHand, playerHand));
     }
 }
