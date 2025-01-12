@@ -8,28 +8,28 @@ import static org.jx.blackjackl.shared.card;
 
 public class AggressiveCardCountingBettingStrategyTest{
     AggressiveCardCountingBettingStrategy cardCountingBettingStrategy;
-    private DumbCardCounter cardCounter;
+    private SettableCardCounter cardCounter;
 
     @BeforeEach
     void beforeEach(){
-        cardCounter = new DumbCardCounter();
+        cardCounter = new SettableCardCounter();
         cardCountingBettingStrategy = new AggressiveCardCountingBettingStrategy(1, cardCounter);
     }
 
     @Test
     void shouldBetBaseAmountIfCountIsLessThanOne(){
         assertEquals(1, cardCountingBettingStrategy.getBetAmount());
-        cardCounter.updateCount(card(Rank.TEN));
+        cardCounter.count = -1;
         assertEquals(1, cardCountingBettingStrategy.getBetAmount());
     }
 
     @Test
     void shouldMultiplyBaseAmountByCountMinusOneIfCountIsGreaterThanOne(){
-        cardCounter.updateCount(card(Rank.TWO));
+        cardCounter.count = 1;
         assertEquals(1, cardCountingBettingStrategy.getBetAmount());
-        cardCounter.updateCount(card(Rank.TWO));
+        cardCounter.count = 2;
         assertEquals(10, cardCountingBettingStrategy.getBetAmount());
-        cardCounter.updateCount(card(Rank.TWO));
+        cardCounter.count = 3;
         assertEquals(10, cardCountingBettingStrategy.getBetAmount());
     }
 }

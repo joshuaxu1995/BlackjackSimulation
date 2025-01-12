@@ -8,27 +8,26 @@ import static org.jx.blackjackl.shared.card;
 
 public class ConservativeCardCountingBettingStrategyTest {
     ConservativeCardCountingBettingStrategy cardCountingBettingStrategy;
-    private DumbCardCounter cardCounter;
+    private SettableCardCounter cardCounter;
 
     @BeforeEach
     void beforeEach(){
-        cardCounter = new DumbCardCounter();
+        cardCounter = new SettableCardCounter();
         cardCountingBettingStrategy = new ConservativeCardCountingBettingStrategy(1, cardCounter);
     }
 
     @Test
     void shouldBetBaseAmountIfCountIsLessThanOne(){
         assertEquals(1, cardCountingBettingStrategy.getBetAmount());
-        cardCounter.updateCount(card(Rank.TEN));
+        cardCounter.count = -1;
         assertEquals(1, cardCountingBettingStrategy.getBetAmount());
     }
 
     @Test
     void shouldMultiplyBaseAmountByCountMinusOneIfCountIsGreaterThanOne(){
-        cardCounter.updateCount(card(Rank.TWO));
-        cardCounter.updateCount(card(Rank.TWO));
+        cardCounter.count = 2;
         assertEquals(3, cardCountingBettingStrategy.getBetAmount());
-        cardCounter.updateCount(card(Rank.TWO));
+        cardCounter.count = 3;
         assertEquals(4, cardCountingBettingStrategy.getBetAmount());
     }
 }

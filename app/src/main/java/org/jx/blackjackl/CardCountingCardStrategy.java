@@ -3,7 +3,7 @@ package org.jx.blackjackl;
 public class CardCountingCardStrategy implements CardStrategy{
 
     private final boolean surrenderAllowed;
-    private CardCounter cardCounter;
+    private final CardCounter cardCounter;
         
     public CardCountingCardStrategy(boolean surrenderAllowed, CardCounter cardCounter){
         this.surrenderAllowed = surrenderAllowed;
