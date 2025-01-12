@@ -1,9 +1,4 @@
 package org.jx.blackjackl;
-
-import org.jx.blackjackl.BasicCardStrategy.AceTripletHand;
-import org.jx.blackjackl.BasicCardStrategy.HardPair;
-import org.jx.blackjackl.BasicCardStrategy.InitialAcesPair;
-import org.jx.blackjackl.BasicCardStrategy.SplitPair;
 import org.jx.blackjackl.Hand.Type;
 
 record Pair(Hand hand, int dealer, boolean surrenderAllowed){

@@ -6,15 +6,6 @@ public class OutcomeComparison{
         if (dealerHand.busted()){
             return Outcome.PLAYER_WIN;
         }
-        if (playerHand.isBlackJack() || dealerHand.isBlackJack()){
-            if (playerHand.isBlackJack() && dealerHand.isBlackJack()){
-                return Outcome.PUSH;
-            } else if (playerHand.isBlackJack()){
-                return Outcome.PLAYER_BLACKJACK;
-            } else{
-                return Outcome.DEALER_WIN;
-            }
-        }
         var playerValue = playerHand.value().sum();
         var dealerValue = dealerHand.value().sum();
         if (playerValue > dealerValue){
