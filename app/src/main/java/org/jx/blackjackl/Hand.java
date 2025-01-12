@@ -48,22 +48,13 @@ public class Hand {
     }
 
     public Optional<Hand> takeAction(Action action, DeckRevealer deck){
-        if (action == Action.STAND){
-            return stand();
-        } 
-        if (action == Action.DOUBLE){
-            return doubleDown(deck.pullCard());
-        } 
-        if (action == Action.HIT){
-            return hit(deck.pullCard());
-        }
-        if (action == Action.SPLIT){
-            return split(deck.pullCard(), deck.pullCard());
-        }
-        if (action == Action.SURRENDER){
-            return surrender();
-        }
-        throw new IllegalArgumentException("Should use switch case");
+        return switch (action){
+            case STAND -> stand();
+            case DOUBLE -> doubleDown(deck.pullCard());
+            case HIT -> hit(deck.pullCard());
+            case SPLIT -> split(deck.pullCard(), deck.pullCard());
+            case SURRENDER ->surrender();
+        };
     }
 
     private Optional<Hand> split(Card card1, Card card2){
@@ -76,25 +67,25 @@ public class Hand {
         return Optional.of(secondHand);
     }
 
-    public Optional<Hand> stand(){
+    private Optional<Hand> stand(){
         turnEnded = true;
         return Optional.empty();
     }
 
-    public Optional<Hand> hit(Card card){ 
+    private Optional<Hand> hit(Card card){ 
         cards.add(card);
         turnEnded = busted();
         return Optional.empty();
     }
 
-    public Optional<Hand> doubleDown(Card card){ 
+    private Optional<Hand> doubleDown(Card card){ 
         cards.add(card);
         betSize *= 2;
         turnEnded = true;
         return Optional.empty();
     }
 
-    public Optional<Hand> surrender(){
+    private Optional<Hand> surrender(){
         turnEnded = true;
         surrendered = true;
         return Optional.empty();
@@ -127,12 +118,17 @@ public class Hand {
         return new Value(total, type);
     }
 
-    public boolean canDouble(){
-        return cards.size() == 2;
-    }
-
-    public boolean canSurrender(){
-        return cards.size() == 2;
+    public boolean canAction(Action action){
+        if (turnEnded){
+            return false;
+        }
+        return switch (action){
+            case STAND -> true;
+            case HIT -> true;
+            case DOUBLE -> cards.size() == 2;
+            case SPLIT -> cards.size() == 2 && cards.getFirst().rank() == cards.getLast().rank();
+            case SURRENDER -> cards.size() == 2;
+        };
     }
 
     public boolean busted(){
@@ -141,10 +137,6 @@ public class Hand {
 
     public boolean isBlackJack(){
         return cards.size() == 2 && value().sum == 21;
-    }
-
-    public boolean canSplit(){
-        return cards.size() == 2 && cards.getFirst().rank() == cards.getLast().rank();
     }
 
     public List<Rank> ranks(){

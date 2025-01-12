@@ -38,7 +38,7 @@ public class HandTest {
         var card1= card(Rank.EIGHT);
         var card2 = card(Rank.EIGHT);
         var hand = new Hand(5, List.of(card1, card2));
-        assertTrue(hand.canSplit());
+        assertTrue(hand.canAction(Action.SPLIT));
     }
     
     @Test
@@ -46,7 +46,7 @@ public class HandTest {
         var card1= card(Rank.THREE);
         var card2 = card(Rank.JACK);
         var hand = new Hand(5, List.of(card1, card2));
-        assertFalse(hand.canSplit());
+        assertFalse(hand.canAction(Action.SPLIT));
     }
 
     @Test
@@ -55,7 +55,7 @@ public class HandTest {
         var card2 = card(Rank.THREE);
         var card3 = card(Rank.FOUR);
         var hand = new Hand(5, List.of(card1, card2, card3));
-        assertFalse(hand.canSplit());
+        assertFalse(hand.canAction(Action.SPLIT));
     }
 
     @Test
@@ -63,7 +63,7 @@ public class HandTest {
         var card1= card(Rank.THREE);
         var card2 = card(Rank.NINE);
         var hand = new Hand(5, List.of(card1, card2));
-        assertTrue(hand.canDouble());
+        assertTrue(hand.canAction(Action.DOUBLE));
     }
 
     @Test
@@ -72,7 +72,7 @@ public class HandTest {
         var card2 = card(Rank.FOUR);
         var card3 = card(Rank.FIVE);
         var hand = new Hand(5, List.of(card1, card2, card3));
-        assertFalse(hand.canDouble());
+        assertFalse(hand.canAction(Action.DOUBLE));
     }
 
     @Test
@@ -80,7 +80,7 @@ public class HandTest {
         var card1= card(Rank.THREE);
         var card2 = card(Rank.NINE);
         var hand = new Hand(5, List.of(card1, card2));
-        assertTrue(hand.canSurrender());
+        assertTrue(hand.canAction(Action.SURRENDER));
     }
 
     @Test
@@ -89,7 +89,7 @@ public class HandTest {
         var card2 = card(Rank.FOUR);
         var card3 = card(Rank.FIVE);
         var hand = new Hand(5, List.of(card1, card2, card3));
-        assertFalse(hand.canSurrender());
+        assertFalse(hand.canAction(Action.SURRENDER));
     }
 
 
@@ -205,7 +205,7 @@ public class HandTest {
             var card1= card(Rank.TEN);
             var card2 = card(Rank.FOUR);
             hand = new Hand(5, List.of(card1, card2));
-            hand.surrender();
+            hand.takeAction(Action.SURRENDER, new TestDeckRevealer(List.of()));
         }
 
         @Test

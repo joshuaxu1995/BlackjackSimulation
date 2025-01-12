@@ -3,7 +3,7 @@ import org.jx.blackjackl.Hand.Type;
 
 record Pair(Hand hand, int dealer, boolean surrenderAllowed){
     Action toAction(){
-        if (hand.canSplit()){
+        if (hand.canAction(Action.SPLIT)){
             return new SplitPair(hand.ranks().getFirst().value, dealer).action();
         }
         var value = hand.value();

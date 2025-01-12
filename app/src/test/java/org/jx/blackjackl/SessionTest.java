@@ -130,6 +130,7 @@ public class SessionTest {
         var session = getSession(players, new TestDeckRevealer(deck));
         session.playRound();
         assertEquals(492.5, players.getFirst().getPayroll());
+        assertEquals(1, session.outcomes.get(Outcome.DEALER_WIN));
     }
 
     @Test
@@ -140,5 +141,6 @@ public class SessionTest {
         var session = getSession(players, new TestDeckRevealer(deck));
         session.playRound();
         assertEquals(495, players.getFirst().getPayroll());
+        assertEquals(1, session.outcomes.get(Outcome.DEALER_WIN));
     }
 }
