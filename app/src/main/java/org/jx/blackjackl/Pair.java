@@ -1,0 +1,169 @@
+package org.jx.blackjackl;
+
+import org.jx.blackjackl.BasicCardStrategy.AceTripletHand;
+import org.jx.blackjackl.BasicCardStrategy.HardPair;
+import org.jx.blackjackl.BasicCardStrategy.InitialAcesPair;
+import org.jx.blackjackl.BasicCardStrategy.SplitPair;
+import org.jx.blackjackl.Hand.Type;
+
+record Pair(Hand hand, int dealer, boolean surrenderAllowed){
+    Action toAction(){
+        if (hand.canSplit()){
+            return new SplitPair(hand.ranks().getFirst().value, dealer).action();
+        }
+        var value = hand.value();
+        if (value.type() == Type.SOFT){
+            if (hand.ranks().size() == 2){
+                var firstCard = hand.ranks().getFirst().value;
+                var secondCard = hand.ranks().getLast().value;
+                return new InitialAcesPair(Math.min(firstCard, secondCard), dealer).action();
+            } else{
+                return new AceTripletHand(value.sum(), dealer).action();
+            }
+        } 
+        return new HardPair(value.sum(), dealer, surrenderAllowed).action();
+    }
+
+    record HardPair(int playerSum, int dealer, boolean surrenderAllowed){
+        Action action(){
+            if (playerSum <= 8){
+                return Action.HIT;
+            }
+            if (playerSum == 9){
+                if (dealer >= 3 && dealer <= 6){
+                    return Action.DOUBLE;
+                }
+                return Action.HIT;
+            }
+            if (playerSum == 10){
+                if (dealer <= 9){
+                    return Action.DOUBLE;
+                }
+                return Action.HIT;
+            }
+            if (playerSum == 11){
+                if (dealer <= 10){
+                    return Action.DOUBLE;
+                }
+                return Action.HIT;
+            }
+            if (playerSum == 12){
+                if (dealer >= 4 && dealer <= 6){
+                    return Action.STAND;
+                }
+                return Action.HIT;
+            }
+            if (playerSum >= 13 && playerSum <= 16){
+                if (dealer >= 2 && dealer <= 6){
+                    return Action.STAND;
+                }
+                if (this.surrenderAllowed){
+                    if (playerSum == 16 && dealer >= 9 && dealer <= 11){
+                        return Action.SURRENDER;
+                    }
+                    if (playerSum == 15 && dealer == 10){
+                        return Action.SURRENDER;
+                    }
+                }
+                return Action.HIT;
+            }
+            if (playerSum >= 17 && playerSum <= 21){
+                return Action.STAND;
+            }
+            System.out.println("Player sum: " + playerSum);
+            throw new IllegalArgumentException();
+        }
+    }
+    
+    record InitialAcesPair(int playerNum, int dealerNum) {
+        Action action(){
+            if (playerNum == 2 || playerNum == 3){
+                if (dealerNum >= 5 && dealerNum <= 6){
+                    return Action.DOUBLE;
+                }
+                return Action.HIT;
+            }
+            if (playerNum == 4 || playerNum == 5){
+                if (dealerNum >= 4 && dealerNum <= 6){
+                    return Action.DOUBLE;
+                }
+                return Action.HIT;
+            }
+            if (playerNum == 6 || playerNum == 7){
+                if (dealerNum >= 3 && dealerNum <= 6){
+                    return Action.DOUBLE;
+                }
+                if (dealerNum >= 7 && dealerNum <= 8){
+                    return Action.STAND;
+                }
+                return Action.HIT;
+            }
+            if (playerNum >= 8 && playerNum <= 11){
+                return Action.STAND;
+            }
+            System.out.println("Illegal card: " + playerNum);
+            throw new IllegalArgumentException();
+        }
+    }
+
+    record AceTripletHand(int sum, int dealerNum){
+        Action action(){
+            if (sum <= 17){
+                return Action.HIT;
+            }
+            if (sum == 18){
+                if (dealerNum >= 9){
+                    return Action.HIT;
+                }
+                return Action.STAND;
+            }
+            if (sum >= 19){
+                return Action.STAND;
+            }
+            throw new IllegalArgumentException();
+        }
+    }
+    
+
+    record SplitPair(int playerNum, int dealerNum){
+        Action action(){
+            if (playerNum == 11 || playerNum == 8){
+                return Action.SPLIT;
+            }
+            if (playerNum == 10){
+                return Action.STAND;
+            }
+            if (playerNum == 2 || playerNum == 3 || playerNum == 7){
+                if (dealerNum <= 7){
+                    return Action.SPLIT;
+                }
+                return Action.HIT;
+            }
+            if (playerNum == 6) {
+                if (dealerNum <= 6){
+                    return Action.SPLIT;
+                }
+                return Action.HIT;
+            }
+            if (playerNum == 4) {
+                if (dealerNum >= 5 && dealerNum <= 6){
+                    return Action.SPLIT;
+                }
+                return Action.HIT;
+            }
+            if (playerNum == 9) {
+                if (dealerNum <= 9 && dealerNum != 7){
+                    return Action.SPLIT;
+                }
+                return Action.STAND;
+            }
+            if (playerNum == 5) {
+                if (dealerNum >= 2 && dealerNum <= 9){
+                    return Action.DOUBLE;
+                }
+                return Action.HIT;
+            }
+            throw new IllegalArgumentException();
+        }
+    }
+}

@@ -74,7 +74,8 @@ public class Session {
                 var insuranceAmount = player.initialHand().betSize()/ 2;
                 if (playerChoseInsurance){
                     if (dealerHasBlackjack){
-                        player.addToPayroll(insuranceAmount);
+                        player.subtractFromPayroll(insuranceAmount);
+                        return false;
                     } else{
                         player.subtractFromPayroll(insuranceAmount);
                     }
@@ -127,8 +128,8 @@ public class Session {
                 switch (compare) {
                     case DEALER_WIN -> player.subtractFromPayroll(hand.betSize());
                     case PLAYER_WIN -> player.addToPayroll(hand.betSize());
-                    case PLAYER_BLACKJACK -> player.addToPayroll((long) (hand.betSize() * configurationRules.blackjackPayout()));
                     case PUSH -> {}
+                    case PLAYER_BLACKJACK -> throw new IllegalStateException("Should not be possible");
                 }
                 outcomes.put(compare, outcomes.getOrDefault(compare, 0L) + 1);
             }
