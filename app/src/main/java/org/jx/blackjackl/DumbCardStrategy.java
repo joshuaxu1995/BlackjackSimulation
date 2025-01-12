@@ -17,6 +17,6 @@ public class DumbCardStrategy implements CardStrategy{
 
     @Override
     public boolean shouldTakeInsurance() {
-        return false;
+        return true;
     }
 }

@@ -98,6 +98,27 @@ public class SessionTest {
         var session = getSession(players, testDeckRevealer);
         session.playRound();
         assertEquals(507, players.getFirst().getPayroll());
-        assertEquals(1, session.outcomes.get(Outcome.PLAYER_BLACKJACK));
+    }
+
+    @Test
+    void dealerShowingTenBlackjackNoFurtherAction(){
+        players = List.of(new Player("player1", 500, new DumbCardStrategy(), new FlatBettingStrategy(5)));
+        var deck = List.of(
+            shared.card(Rank.TWO), shared.card(Rank.TEN), shared.card(Rank.TWO), shared.card(Rank.ACE));
+        var testDeckRevealer = new TestDeckRevealer(deck);
+        var session = getSession(players, testDeckRevealer);
+        session.playRound();
+        assertEquals(495, players.getFirst().getPayroll());
+    }
+
+    @Test
+    void insuranceShouldPayOutHalfBet(){
+        players = List.of(new Player("player1", 500, new DumbCardStrategy(), new FlatBettingStrategy(5)));
+        var deck = List.of(
+            shared.card(Rank.TWO), shared.card(Rank.ACE), shared.card(Rank.TWO), shared.card(Rank.TEN));
+        var testDeckRevealer = new TestDeckRevealer(deck);
+        var session = getSession(players, testDeckRevealer);
+        session.playRound();
+        assertEquals(497.5, players.getFirst().getPayroll());
     }
 }

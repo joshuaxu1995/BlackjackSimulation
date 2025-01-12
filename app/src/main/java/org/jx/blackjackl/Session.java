@@ -44,11 +44,14 @@ public class Session {
 
     void playRound(){
         initializeTable();
-        var dealerShouldTakeAction = playersTakeAction();
-        if (dealerShouldTakeAction){
-            dealer.playHand(deck, -1);
+        var playOutHand = checkForBlackjack();
+        if (playOutHand){
+            var dealerShouldTakeAction = playersTakeAction();
+            if (dealerShouldTakeAction){
+                dealer.playHand(deck, -1);
+            }
+            determineOutcome(dealer.initialHand());
         }
-        determineOutcome(dealer.initialHand());
         deck.replaceIfNecessary();
     }
 
@@ -80,7 +83,7 @@ public class Session {
         var playOutHand = false;
         for (var player: players){
             var status = OutcomeComparison.bjComparison(dealer.initialHand(), player.initialHand());
-            if (status == BlackjackComparisonStatus.BOTH_BLACKJACK){
+            if (status == BlackjackComparisonStatus.PLAYER_BLACKJACK){
                 player.addToPayroll((long) (player.initialHand().betSize() * configurationRules.blackjackPayout()));
             }
             if (status == BlackjackComparisonStatus.DEALER_BLACKJACK){
