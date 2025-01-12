@@ -1,0 +1,20 @@
+package org.jx.blackjackl;
+
+public class Statistics {
+
+    static double winRatio(double start, double end, double roundSize, double totalRounds){
+        var difference = (end - start) / roundSize;
+        var evenAmount = (totalRounds - Math.abs(difference)) / 2;
+        var wins = evenAmount;
+        if (difference > 0){
+            wins += difference;
+        }
+        return wins/ totalRounds;
+    }
+
+    static double houseEdge(double start, double end, double roundSize, double totalRounds){
+        var difference = (end - start) / roundSize;
+        return difference / (roundSize * totalRounds);
+    }
+    
+}

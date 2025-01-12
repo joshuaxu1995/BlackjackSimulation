@@ -21,6 +21,7 @@ public class App {
         System.out.println(player1.getPayroll() + " " + player1.handsPlayed + " " + player1.actionCounts
         );
         System.out.println(session.outcomes);
-        System.out.println("Win percentage: " + WinPercentage.compute(startingPayroll, player1.getPayroll(), player1.getBetAmount(), numberRounds));
+        System.out.println("Win ratio: " + Statistics.winRatio(startingPayroll, player1.getPayroll(), player1.getBetAmount(), numberRounds));
+        System.out.println("House edge: " + Statistics.houseEdge(startingPayroll, player1.getPayroll(), player1.getBetAmount(), numberRounds));
     }
 }
