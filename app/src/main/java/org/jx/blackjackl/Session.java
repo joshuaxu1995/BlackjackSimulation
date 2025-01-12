@@ -89,6 +89,10 @@ public class Session {
                 outcomes.put(Outcome.DEALER_WIN, outcomes.getOrDefault(Outcome.DEALER_WIN, 0L) + 1);
                 player.subtractFromPayroll(hand.betSize());
             }
+            for (var hand: player.surrenderedHands){
+                outcomes.put(Outcome.DEALER_WIN, outcomes.getOrDefault(Outcome.DEALER_WIN, 0L) + 1);
+                player.subtractFromPayroll(hand.betSize() / 2);
+            }
             for (var hand: player.comparableHands()){
                 Outcome compare = OutcomeComparison.compare(dealerHand, hand);
                 switch (compare) {

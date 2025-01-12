@@ -15,7 +15,7 @@ public class SessionTest {
 
     @BeforeEach
     void beforeEach(){
-        players = List.of(new Player("player1", 500, new BasicCardStrategy(false), new FlatBettingStrategy(5)));
+        players = List.of(new Player("player1", 500, new BasicCardStrategy(true), new FlatBettingStrategy(5)));
     }
 
     @Test
@@ -47,7 +47,7 @@ public class SessionTest {
     @Test
     void playerBusted(){
         var deck = List.of(
-            shared.card(Rank.TEN), shared.card(Rank.TEN), shared.card(Rank.SIX), shared.card(Rank.TEN), shared.card(JACK));
+            shared.card(Rank.TEN), shared.card(Rank.TEN), shared.card(Rank.FOUR), shared.card(Rank.TEN), shared.card(JACK));
         var testDeckRevealer = new TestDeckRevealer(deck);
         var session = getSession(players, testDeckRevealer);
         session.playRound();
@@ -55,6 +55,16 @@ public class SessionTest {
         assertEquals(1, session.outcomes.get(Outcome.DEALER_WIN));
     }
 
+    @Test
+    void playerSurrender(){
+        var deck = List.of(
+            shared.card(Rank.TEN), shared.card(Rank.TEN), shared.card(Rank.SIX), shared.card(Rank.TEN), shared.card(JACK));
+        var testDeckRevealer = new TestDeckRevealer(deck);
+        var session = getSession(players, testDeckRevealer);
+        session.playRound();
+        assertEquals(497.5, players.getFirst().getPayroll());
+        assertEquals(1, session.outcomes.get(Outcome.DEALER_WIN));
+    }
 
     @Test
     void playerCrazySplitDoubleLoss(){

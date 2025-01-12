@@ -95,7 +95,6 @@ public class Hand {
     }
 
     public Optional<Hand> surrender(){
-        betSize /= 2;
         turnEnded = true;
         surrendered = true;
         return Optional.empty();

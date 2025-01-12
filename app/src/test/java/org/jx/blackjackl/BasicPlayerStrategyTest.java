@@ -11,80 +11,12 @@ import org.jx.blackjackl.Rank;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.jx.blackjackl.Rank.ACE;
 import static org.jx.blackjackl.Rank.TWO;
-import static org.jx.blackjackl.shared.card;
+import static org.jx.blackjackl.shared.*;
 
 public class BasicPlayerStrategyTest {
 
 
     private BasicCardStrategy strategy;
-    
-    private static Hand fiveHand(){
-        return new Hand(5, List.of(card(Rank.TWO), card(Rank.THREE)));
-    }
-
-    private static Hand sixHand(){
-        return new Hand(5, List.of(card(Rank.TWO), card(Rank.FOUR)));
-    }
-
-    private static Hand sevenHand(){
-        return new Hand(5, List.of(card(Rank.TWO), card(Rank.FIVE)));
-    }
-
-    private static Hand eightHand(){
-        return new Hand(5, List.of(card(Rank.THREE), card(Rank.FIVE)));
-    }
-
-    private static Hand nineHand(){
-        return new Hand(5, List.of(card(Rank.THREE), card(Rank.SIX)));
-    }
-
-    private static Hand tenHand(){
-        return new Hand(5, List.of(card(Rank.THREE), card(Rank.SEVEN)));
-    }
-
-    private static Hand elevenHand(){
-        return new Hand(5, List.of(card(Rank.THREE), card(Rank.EIGHT)));
-    }
-
-    private static Hand twelveHand(){
-        return new Hand(5, List.of(card(Rank.FOUR), card(Rank.EIGHT)));
-    }
-
-    private static Hand thirteenHand(){
-        return new Hand(5, List.of(card(Rank.FIVE), card(Rank.EIGHT)));
-    }
-
-    private static Hand fourteenHand(){
-        return new Hand(5, List.of(card(Rank.FIVE), card(Rank.NINE)));
-    }
-
-    private static Hand fifteenHand(){
-        return new Hand(5, List.of(card(Rank.SIX), card(Rank.NINE)));
-    }
-
-    private static Hand sixteenHand(){
-        return new Hand(5, List.of(card(Rank.SIX), card(Rank.TEN)));
-    }
-
-    private static Hand seventeenHand(){
-        return new Hand(5, List.of(card(Rank.SEVEN), card(Rank.TEN)));
-    }
-
-    private static Hand eighteenHand(){
-        return new Hand(5, List.of(card(Rank.EIGHT), card(Rank.TEN)));
-    }
-
-    private static Hand nineteenHand(){
-        return new Hand(5, List.of(card(Rank.NINE), card(Rank.TEN)));
-    }
-
-    private static Hand twentyHand(){
-        return new Hand(5, List.of(card(Rank.JACK), card(Rank.TEN)));
-    }
-
-    private static Hand twentyOneHand(){
-        return new Hand(5, List.of(card(Rank.SEVEN), card(Rank.TEN), card(Rank.FOUR)));
-    }
 
     private static Hand splitHand(Rank rank){
         return new Hand(5, List.of(card(rank), card(rank)));
@@ -112,49 +44,49 @@ public class BasicPlayerStrategyTest {
 
     @Test
     void canHandleSingleDigitSums(){
-        assertEquals(Action.HIT, strategy.getAction(fiveHand(), 2));
-        assertEquals(Action.HIT, strategy.getAction(fiveHand(), 3));
-        assertEquals(Action.HIT, strategy.getAction(fiveHand(), 4));
-        assertEquals(Action.HIT, strategy.getAction(fiveHand(),5));
-        assertEquals(Action.HIT, strategy.getAction(fiveHand(), 6));
-        assertEquals(Action.HIT, strategy.getAction(fiveHand(), 7));
-        assertEquals(Action.HIT, strategy.getAction(fiveHand(), 8));
-        assertEquals(Action.HIT, strategy.getAction(fiveHand(), 9));
-        assertEquals(Action.HIT, strategy.getAction(fiveHand(), 10));
-        assertEquals(Action.HIT, strategy.getAction(fiveHand(), 11));
+        assertEquals(Action.HIT, strategy.getAction(shared.fiveHand(), 2));
+        assertEquals(Action.HIT, strategy.getAction(shared.fiveHand(), 3));
+        assertEquals(Action.HIT, strategy.getAction(shared.fiveHand(), 4));
+        assertEquals(Action.HIT, strategy.getAction(shared.fiveHand(),5));
+        assertEquals(Action.HIT, strategy.getAction(shared.fiveHand(), 6));
+        assertEquals(Action.HIT, strategy.getAction(shared.fiveHand(), 7));
+        assertEquals(Action.HIT, strategy.getAction(shared.fiveHand(), 8));
+        assertEquals(Action.HIT, strategy.getAction(shared.fiveHand(), 9));
+        assertEquals(Action.HIT, strategy.getAction(shared.fiveHand(), 10));
+        assertEquals(Action.HIT, strategy.getAction(shared.fiveHand(), 11));
 
-        assertEquals(Action.HIT, strategy.getAction(sixHand(), 2));
-        assertEquals(Action.HIT, strategy.getAction(sixHand(), 3));
-        assertEquals(Action.HIT, strategy.getAction(sixHand(), 4));
-        assertEquals(Action.HIT, strategy.getAction(sixHand(),5));
-        assertEquals(Action.HIT, strategy.getAction(sixHand(), 6));
-        assertEquals(Action.HIT, strategy.getAction(sixHand(), 7));
-        assertEquals(Action.HIT, strategy.getAction(sixHand(), 8));
-        assertEquals(Action.HIT, strategy.getAction(sixHand(), 9));
-        assertEquals(Action.HIT, strategy.getAction(sixHand(), 10));
-        assertEquals(Action.HIT, strategy.getAction(sixHand(), 11));
+        assertEquals(Action.HIT, strategy.getAction(shared.sixHand(), 2));
+        assertEquals(Action.HIT, strategy.getAction(shared.sixHand(), 3));
+        assertEquals(Action.HIT, strategy.getAction(shared.sixHand(), 4));
+        assertEquals(Action.HIT, strategy.getAction(shared.sixHand(),5));
+        assertEquals(Action.HIT, strategy.getAction(shared.sixHand(), 6));
+        assertEquals(Action.HIT, strategy.getAction(shared.sixHand(), 7));
+        assertEquals(Action.HIT, strategy.getAction(shared.sixHand(), 8));
+        assertEquals(Action.HIT, strategy.getAction(shared.sixHand(), 9));
+        assertEquals(Action.HIT, strategy.getAction(shared.sixHand(), 10));
+        assertEquals(Action.HIT, strategy.getAction(shared.sixHand(), 11));
 
-        assertEquals(Action.HIT, strategy.getAction(sevenHand(), 2));
-        assertEquals(Action.HIT, strategy.getAction(sevenHand(), 3));
-        assertEquals(Action.HIT, strategy.getAction(sevenHand(), 4));
-        assertEquals(Action.HIT, strategy.getAction(sevenHand(),5));
-        assertEquals(Action.HIT, strategy.getAction(sevenHand(), 6));
-        assertEquals(Action.HIT, strategy.getAction(sevenHand(), 7));
-        assertEquals(Action.HIT, strategy.getAction(sevenHand(), 8));
-        assertEquals(Action.HIT, strategy.getAction(sevenHand(), 9));
-        assertEquals(Action.HIT, strategy.getAction(sevenHand(), 10));
-        assertEquals(Action.HIT, strategy.getAction(sevenHand(), 11));
+        assertEquals(Action.HIT, strategy.getAction(shared.sevenHand(), 2));
+        assertEquals(Action.HIT, strategy.getAction(shared.sevenHand(), 3));
+        assertEquals(Action.HIT, strategy.getAction(shared.sevenHand(), 4));
+        assertEquals(Action.HIT, strategy.getAction(shared.sevenHand(),5));
+        assertEquals(Action.HIT, strategy.getAction(shared.sevenHand(), 6));
+        assertEquals(Action.HIT, strategy.getAction(shared.sevenHand(), 7));
+        assertEquals(Action.HIT, strategy.getAction(shared.sevenHand(), 8));
+        assertEquals(Action.HIT, strategy.getAction(shared.sevenHand(), 9));
+        assertEquals(Action.HIT, strategy.getAction(shared.sevenHand(), 10));
+        assertEquals(Action.HIT, strategy.getAction(shared.sevenHand(), 11));
 
-        assertEquals(Action.HIT, strategy.getAction(eightHand(), 2));
-        assertEquals(Action.HIT, strategy.getAction(eightHand(), 3));
-        assertEquals(Action.HIT, strategy.getAction(eightHand(), 4));
-        assertEquals(Action.HIT, strategy.getAction(eightHand(),5));
-        assertEquals(Action.HIT, strategy.getAction(eightHand(), 6));
-        assertEquals(Action.HIT, strategy.getAction(eightHand(), 7));
-        assertEquals(Action.HIT, strategy.getAction(eightHand(), 8));
-        assertEquals(Action.HIT, strategy.getAction(eightHand(), 9));
-        assertEquals(Action.HIT, strategy.getAction(eightHand(), 10));
-        assertEquals(Action.HIT, strategy.getAction(eightHand(), 11));
+        assertEquals(Action.HIT, strategy.getAction(shared.eightHand(), 2));
+        assertEquals(Action.HIT, strategy.getAction(shared.eightHand(), 3));
+        assertEquals(Action.HIT, strategy.getAction(shared.eightHand(), 4));
+        assertEquals(Action.HIT, strategy.getAction(shared.eightHand(),5));
+        assertEquals(Action.HIT, strategy.getAction(shared.eightHand(), 6));
+        assertEquals(Action.HIT, strategy.getAction(shared.eightHand(), 7));
+        assertEquals(Action.HIT, strategy.getAction(shared.eightHand(), 8));
+        assertEquals(Action.HIT, strategy.getAction(shared.eightHand(), 9));
+        assertEquals(Action.HIT, strategy.getAction(shared.eightHand(), 10));
+        assertEquals(Action.HIT, strategy.getAction(shared.eightHand(), 11));
     }
 
     @Test

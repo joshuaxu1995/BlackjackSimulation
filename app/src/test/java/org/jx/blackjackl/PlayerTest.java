@@ -15,6 +15,7 @@ import static org.jx.blackjackl.Rank.ACE;
 import static org.jx.blackjackl.Rank.FIVE;
 import static org.jx.blackjackl.Rank.JACK;
 import static org.jx.blackjackl.Rank.NINE;
+import static org.jx.blackjackl.Rank.SIX;
 import static org.jx.blackjackl.Rank.TEN;
 
 public class PlayerTest {
@@ -23,7 +24,7 @@ public class PlayerTest {
     
     @BeforeEach
     void beforeEach(){
-        player = new Player("bob", 5, new DumbCardStrategy(), new FlatBettingStrategy(5));
+        player = new Player("bob", 5, new BasicCardStrategy(true), new FlatBettingStrategy(5));
         player.replaceHand(new Hand(2, List.of(shared.card(Rank.FIVE),  shared.card(Rank.NINE))));
     }
 
@@ -60,13 +61,11 @@ public class PlayerTest {
 
     @Test
     void canSurrenderHand(){
+        player.replaceHand(shared.sixteenHand());
         var revealer = new TestDeckRevealer(List.of(shared.card(Rank.JACK)));
-        player.playHand(revealer, 8);    
-        var result = player.playableHands();
-        assertEquals(0, result.size());
-        assertEquals(1, player.bustedHandCount);
-        assertEquals(1, player.bustedHands.size());
-        assertEquals(List.of(FIVE, NINE, JACK), player.bustedHands.getFirst().ranks());
+        player.playHand(revealer, 10);    
+        assertEquals(1, player.surrenderedHands.size());
+        assertEquals(List.of(SIX, TEN), player.surrenderedHands.getFirst().ranks());
     }
 
     @Test

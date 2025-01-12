@@ -214,11 +214,6 @@ public class HandTest {
         }
 
         @Test
-        void halfOriginalBet(){
-            assertEquals(2.5, hand.betSize());
-        }
-
-        @Test
         void turnEnded(){
            assertTrue(hand.turnEnded());
         }

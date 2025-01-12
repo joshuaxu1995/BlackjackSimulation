@@ -4,5 +4,5 @@ enum Outcome{
     PLAYER_BLACKJACK,
     PLAYER_WIN,
     PUSH,
-    DEALER_WIN
+    DEALER_WIN,
 }
