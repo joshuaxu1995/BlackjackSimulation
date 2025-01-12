@@ -48,6 +48,10 @@ public class Hand {
     }
 
     public Optional<Hand> takeAction(Action action, DeckRevealer deck){
+        if (!canAction(action)){
+            //TODO: Untested.
+            throw new IllegalArgumentException("Cannot take action: " + action + " on hand: " + this);
+        }
         return switch (action){
             case STAND -> stand();
             case DOUBLE -> doubleDown(deck.pullCard());
@@ -139,12 +143,12 @@ public class Hand {
         return cards.size() == 2 && value().sum == 21;
     }
 
-    public List<Rank> ranks(){
-        return cards.stream().map(Card::rank).toList();
-    }
-
     public boolean surrendered(){
         return surrendered;
+    }
+
+    public List<Rank> ranks(){
+        return cards.stream().map(Card::rank).toList();
     }
 
     //TODO: Test

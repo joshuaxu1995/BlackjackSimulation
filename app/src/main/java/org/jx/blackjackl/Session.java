@@ -26,17 +26,6 @@ public class Session {
     }
     
 
-    double winPercentage(double start, double end, double roundSize, double totalRounds){
-        //TODO: Test
-        var difference = (end - start) / roundSize;
-        var evenAmount = (totalRounds - Math.abs(difference)) / 2;
-        var wins = evenAmount;
-        if (difference > 0){
-            wins += difference;
-        }
-        return wins/ totalRounds;
-    }
-
     void playRounds(long numberRounds){
         for (int i = 0; i < numberRounds; i++){
             playRound();
