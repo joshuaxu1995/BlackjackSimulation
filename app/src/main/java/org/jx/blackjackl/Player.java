@@ -12,18 +12,21 @@ public class Player implements HandPlayer {
     private final String name;
     private double payroll;
     private List<Hand> hands;
-    private PlayerStrategy playerStrategy;
+    private CardStrategy playerStrategy;
 
     List<Hand> blackjackHands;
     List<Hand> bustedHands;
+    List<Hand> surrenderedHands;
     long handsPlayed;
     long bustedHandCount;
     Map<Action, Long> actionCounts;
-            
-    public Player(String name, double startingPayroll, PlayerStrategy playerStrategy){
+    private BettingStrategy bettingStrategy;
+                
+    public Player(String name, double startingPayroll, CardStrategy playerStrategy, BettingStrategy bettingStrategy){
         this.name = name;
         this.payroll = startingPayroll;
         this.playerStrategy = playerStrategy;
+        this.bettingStrategy = bettingStrategy;
         actionCounts = new HashMap<>();
     }
 
@@ -36,6 +39,7 @@ public class Player implements HandPlayer {
         this.hands = new ArrayList<>();
         this.bustedHands = new ArrayList<>();
         this.blackjackHands = new ArrayList<>();
+        this.surrenderedHands = new ArrayList<>();
         hands.add(hand);
     }
 
@@ -68,7 +72,10 @@ public class Player implements HandPlayer {
             if (result.isPresent()){
                 remainingHands.add(result.get());
             }
-            if (currentHand.busted()){
+            if (currentHand.surrendered()){
+                surrenderedHands.add(remainingHands.poll());
+            }
+            else if (currentHand.busted()){
                 bustedHandCount++;
                 bustedHands.add(remainingHands.poll());
             }
@@ -85,7 +92,7 @@ public class Player implements HandPlayer {
 
     @Override
     public double getBetAmount(){
-        return 5;
+        return bettingStrategy.getBetAmount();
     }
 
     public double getPayroll(){

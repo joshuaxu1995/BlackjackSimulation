@@ -1,6 +1,6 @@
 package org.jx.blackjackl;
 
-public class DumbPlayerStrategy implements PlayerStrategy{
+public class DumbCardStrategy implements CardStrategy{
     @Override
     public Action getAction(Hand hand, int dealerNum){
         var ranks = hand.ranks();

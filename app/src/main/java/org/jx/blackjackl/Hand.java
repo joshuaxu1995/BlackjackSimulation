@@ -18,6 +18,7 @@ public class Hand {
     private double betSize;
     private final List<Card> cards;
     private boolean turnEnded;
+    private boolean surrendered;
 
     Hand(double betSize, List<Card> cards){
         this.betSize = betSize;
@@ -59,6 +60,9 @@ public class Hand {
         if (action == Action.SPLIT){
             return split(deck.pullCard(), deck.pullCard());
         }
+        if (action == Action.SURRENDER){
+            return surrender();
+        }
         throw new IllegalArgumentException("Should use switch case");
     }
 
@@ -87,6 +91,13 @@ public class Hand {
         cards.add(card);
         betSize *= 2;
         turnEnded = true;
+        return Optional.empty();
+    }
+
+    public Optional<Hand> surrender(){
+        betSize /= 2;
+        turnEnded = true;
+        surrendered = true;
         return Optional.empty();
     }
 
@@ -121,6 +132,10 @@ public class Hand {
         return cards.size() == 2;
     }
 
+    public boolean canSurrender(){
+        return cards.size() == 2;
+    }
+
     public boolean busted(){
         return value().sum > 21;
     }
@@ -135,6 +150,10 @@ public class Hand {
 
     public List<Rank> ranks(){
         return cards.stream().map(Card::rank).toList();
+    }
+
+    public boolean surrendered(){
+        return surrendered;
     }
 
     //TODO: Test

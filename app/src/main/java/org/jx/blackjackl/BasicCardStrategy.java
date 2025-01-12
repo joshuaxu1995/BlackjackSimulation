@@ -2,13 +2,21 @@ package org.jx.blackjackl;
 
 import org.jx.blackjackl.Hand.Type;
 
-public class BasicPlayerStrategy implements PlayerStrategy{
-    @Override
-    public Action getAction(Hand hand, int dealerNum){
-        return new Pair(hand, dealerNum).toAction();
+public class BasicCardStrategy implements CardStrategy{
+
+    private boolean surrenderAllowed;
+    
+    
+    public BasicCardStrategy(boolean surrenderAllowed){
+        this.surrenderAllowed = surrenderAllowed;
     }
 
-    record Pair(Hand hand, int dealer){
+    @Override
+    public Action getAction(Hand hand, int dealerNum){
+        return new Pair(hand, dealerNum, surrenderAllowed).toAction();
+    }
+
+    record Pair(Hand hand, int dealer, boolean surrenderAllowed){
         Action toAction(){
             if (hand.canSplit()){
                 return new SplitPair(hand.ranks().getFirst().value, dealer).action();
@@ -23,11 +31,11 @@ public class BasicPlayerStrategy implements PlayerStrategy{
                     return new AceTripletHand(value.sum(), dealer).action();
                 }
             } 
-            return new HardPair(value.sum(), dealer).action();
+            return new HardPair(value.sum(), dealer, surrenderAllowed).action();
         }
     }
 
-    record HardPair(int playerSum, int dealer){
+    record HardPair(int playerSum, int dealer, boolean surrenderAllowed){
         Action action(){
             if (playerSum <= 8){
                 return Action.HIT;
@@ -59,6 +67,14 @@ public class BasicPlayerStrategy implements PlayerStrategy{
             if (playerSum >= 13 && playerSum <= 16){
                 if (dealer >= 2 && dealer <= 6){
                     return Action.STAND;
+                }
+                if (this.surrenderAllowed){
+                    if (playerSum == 16 && dealer >= 9 && dealer <= 11){
+                        return Action.SURRENDER;
+                    }
+                    if (playerSum == 15 && dealer == 10){
+                        return Action.SURRENDER;
+                    }
                 }
                 return Action.HIT;
             }

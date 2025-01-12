@@ -23,7 +23,7 @@ public class PlayerTest {
     
     @BeforeEach
     void beforeEach(){
-        player = new Player("bob", 5, new DumbPlayerStrategy());
+        player = new Player("bob", 5, new DumbCardStrategy(), new FlatBettingStrategy(5));
         player.replaceHand(new Hand(2, List.of(shared.card(Rank.FIVE),  shared.card(Rank.NINE))));
     }
 
@@ -56,6 +56,17 @@ public class PlayerTest {
             assertEquals(1, player.actionCounts.get(STAND));
             assertEquals(1, player.actionCounts.get(HIT));
         }
+    }
+
+    @Test
+    void canSurrenderHand(){
+        var revealer = new TestDeckRevealer(List.of(shared.card(Rank.JACK)));
+        player.playHand(revealer, 8);    
+        var result = player.playableHands();
+        assertEquals(0, result.size());
+        assertEquals(1, player.bustedHandCount);
+        assertEquals(1, player.bustedHands.size());
+        assertEquals(List.of(FIVE, NINE, JACK), player.bustedHands.getFirst().ranks());
     }
 
     @Test

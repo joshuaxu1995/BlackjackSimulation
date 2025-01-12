@@ -75,6 +75,23 @@ public class HandTest {
         assertFalse(hand.canDouble());
     }
 
+    @Test
+    void canSurrenderTwoCards(){
+        var card1= card(Rank.THREE);
+        var card2 = card(Rank.NINE);
+        var hand = new Hand(5, List.of(card1, card2));
+        assertTrue(hand.canSurrender());
+    }
+
+    @Test
+    void cannotSurrenderMoreThanTwoCards(){
+        var card1= card(Rank.THREE);
+        var card2 = card(Rank.FOUR);
+        var card3 = card(Rank.FIVE);
+        var hand = new Hand(5, List.of(card1, card2, card3));
+        assertFalse(hand.canSurrender());
+    }
+
 
     @Test
     void greaterThan21SumIsBusted(){
@@ -122,17 +139,29 @@ public class HandTest {
             var card1= card(Rank.TEN);
             var card2 = card(Rank.FOUR);
             hand = new Hand(5, List.of(card1, card2));
-            hand.hit(card(Rank.EIGHT));
         }
 
         @Test
         void resultsInNewHand(){
+            hand.takeAction(Action.HIT, new TestDeckRevealer(List.of(card(Rank.EIGHT))));
             assertEquals(22, hand.value().sum());
         }
 
         @Test
         void maintainSameBet(){
             assertEquals(5, hand.betSize());
+        }
+
+        @Test
+        void turnEndedIfBusted(){
+            hand.takeAction(Action.HIT, new TestDeckRevealer(List.of(card(Rank.EIGHT))));
+            assertTrue(hand.turnEnded());
+        }
+
+        @Test
+        void turnNotEndedIfNoBust(){
+            hand.takeAction(Action.HIT, new TestDeckRevealer(List.of(card(Rank.SIX))));
+            assertFalse(hand.turnEnded());
         }
     }
 
@@ -147,17 +176,56 @@ public class HandTest {
             var card1= card(Rank.TEN);
             var card2 = card(Rank.FOUR);
             hand = new Hand(5, List.of(card1, card2));
-            hand.doubleDown(card(Rank.EIGHT));
+            hand.takeAction(Action.DOUBLE, new TestDeckRevealer(List.of(card(Rank.FOUR))));
         }
 
         @Test
         void resultsInNewHand(){
-            assertEquals(22, hand.value().sum());
+            assertEquals(18, hand.value().sum());
         }
 
         @Test
         void doubleOriginalBet(){
             assertEquals(10, hand.betSize());
+        }
+
+        @Test
+        void turnEnded(){
+           assertTrue(hand.turnEnded());
+        }
+    }
+
+    @org.junit.jupiter.api.Nested
+    class Surrender
+    {
+        private Hand hand;
+
+        @BeforeEach
+        void beforeEach(){
+            var card1= card(Rank.TEN);
+            var card2 = card(Rank.FOUR);
+            hand = new Hand(5, List.of(card1, card2));
+            hand.surrender();
+        }
+
+        @Test
+        void sameHand(){
+            assertEquals(14, hand.value().sum());
+        }
+
+        @Test
+        void halfOriginalBet(){
+            assertEquals(2.5, hand.betSize());
+        }
+
+        @Test
+        void turnEnded(){
+           assertTrue(hand.turnEnded());
+        }
+
+        @Test
+        void surrendered(){
+           assertTrue(hand.surrendered());
         }
     }
     

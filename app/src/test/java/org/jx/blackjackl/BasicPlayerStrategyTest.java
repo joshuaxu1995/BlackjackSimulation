@@ -16,7 +16,7 @@ import static org.jx.blackjackl.shared.card;
 public class BasicPlayerStrategyTest {
 
 
-    private BasicPlayerStrategy strategy;
+    private BasicCardStrategy strategy;
     
     private static Hand fiveHand(){
         return new Hand(5, List.of(card(Rank.TWO), card(Rank.THREE)));
@@ -107,7 +107,7 @@ public class BasicPlayerStrategyTest {
     
     @BeforeEach
     void beforeEach(){
-        strategy = new BasicPlayerStrategy();
+        strategy = new BasicCardStrategy(false);
     }
 
     @Test
@@ -489,5 +489,13 @@ public class BasicPlayerStrategyTest {
 
         assertEquals(Action.STAND, strategy.getAction(aceTripletSum(21), 4));
         assertEquals(Action.STAND, strategy.getAction(aceTripletSum(21), 10));
+    }
+
+    @Test 
+    void canSurrenderOnSpecial16And15Cases(){
+        strategy = new BasicCardStrategy(true);
+        assertEquals(Action.SURRENDER, strategy.getAction(fifteenHand(), 10));
+        assertEquals(Action.SURRENDER, strategy.getAction(sixteenHand(), 9));
+        assertEquals(Action.SURRENDER, strategy.getAction(sixteenHand(), 10));
     }
 }

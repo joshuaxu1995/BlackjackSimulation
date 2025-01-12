@@ -1,5 +1,5 @@
 package org.jx.blackjackl;
 
-public interface PlayerStrategy {
+public interface CardStrategy {
     public Action getAction(Hand hand, int dealerNum);
 }

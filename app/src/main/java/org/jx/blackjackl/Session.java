@@ -14,25 +14,24 @@ public class Session {
     Map<Outcome, Long> outcomes;
     private ConfigurationRules configurationRules;
 
-    public Session(List<Player> players, DeckRevealer deck){
-        this(players, deck, ConfigurationRules.defaultRules());
-    }
-    
-    public Session(List<Player> players, DeckRevealer deck, ConfigurationRules configurationRules){
+    public Session(List<Player> players, ConfigurationRules configurationRules, DeckRevealer deck){
         this.deck = deck;
         this.players = players;
         this.dealer = new Dealer(configurationRules.dealerHitsSoftSeventeen());
         this.outcomes = new HashMap<>();
         this.configurationRules = configurationRules;
     }
+    
+    public Session(List<Player> players,ConfigurationRules configurationRules){
+        this(players, configurationRules, Deck.initializeDeck(configurationRules.numberDecks(),configurationRules.deckPenetration()));
+    }
 
     public static void main(String[] args){
-        var deckCount = 6;
-        var deckPenetration = 0.8;
+        var configurationRules = new ConfigurationRules(1.5, true, 0.67, 6, true);
         int startingPayroll = 1_000_000;
-        var player1 = new Player("Jimmy", startingPayroll, new BasicPlayerStrategy());
-        var session = new Session(List.of(player1), Deck.initializeDeck(deckCount, deckPenetration),
-            new ConfigurationRules(1.5, false));
+        var player1 = new Player("Jimmy", startingPayroll, new BasicCardStrategy(configurationRules.canSurrender()), new FlatBettingStrategy(5));
+        var session = new Session(List.of(player1), 
+            configurationRules);
         int numberRounds = 3_000_000;
         session.playRounds(numberRounds);
         System.out.println(player1.getPayroll() + " " + player1.handsPlayed + " " + player1.actionCounts
