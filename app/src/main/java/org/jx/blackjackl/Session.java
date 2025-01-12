@@ -11,11 +11,11 @@ import static org.jx.blackjackl.Rank.ACE;
 
 public class Session {
 
-    private DeckRevealer deck;
-    private List<Player> players;
-    private Dealer dealer;
+    private final DeckRevealer deck;
+    private final List<Player> players;
+    private final Dealer dealer;
     Map<Outcome, Long> outcomes;
-    private ConfigurationRules configurationRules;
+    private final ConfigurationRules configurationRules;
 
     public Session(List<Player> players, ConfigurationRules configurationRules, DeckRevealer deck){
         this.deck = deck;
@@ -79,10 +79,10 @@ public class Session {
                 if (status == BlackjackComparisonStatus.PLAYER_BLACKJACK){
                     player.addToPayroll((long) (player.initialHand().betSize() * configurationRules.blackjackPayout()));
                 }
-                if (status == BlackjackComparisonStatus.DEALER_BLACKJACK){
+                else if (status == BlackjackComparisonStatus.DEALER_BLACKJACK){
                     player.subtractFromPayroll(player.initialHand().betSize());
                 }
-                outcomes.put(outcomeMaybe.get(), outcomes.getOrDefault(outcomeMaybe.get(), 0L) + 1);
+                incrementOutcome(outcomeMaybe.get());
             } else{
                 playOutHand = true;
             }
@@ -105,11 +105,11 @@ public class Session {
     private void determineOutcome(Hand dealerHand) {
         for (var player: players){
             for (var hand: player.bustedHands){
-                outcomes.put(Outcome.DEALER_WIN, outcomes.getOrDefault(Outcome.DEALER_WIN, 0L) + 1);
+                incrementOutcome(Outcome.DEALER_WIN);
                 player.subtractFromPayroll(hand.betSize());
             }
             for (var hand: player.surrenderedHands){
-                outcomes.put(Outcome.DEALER_WIN, outcomes.getOrDefault(Outcome.DEALER_WIN, 0L) + 1);
+                incrementOutcome(Outcome.DEALER_WIN);
                 player.subtractFromPayroll(hand.betSize() / 2);
             }
             for (var hand: player.comparableHands()){
@@ -120,8 +120,13 @@ public class Session {
                     case PUSH -> {}
                     case PLAYER_BLACKJACK -> throw new IllegalStateException("Should not be possible");
                 }
-                outcomes.put(compare, outcomes.getOrDefault(compare, 0L) + 1);
+                incrementOutcome(compare);
             }
         }
+    }
+
+
+    private void incrementOutcome(Outcome compare) {
+        outcomes.put(compare, outcomes.getOrDefault(compare, 0L) + 1);
     } 
 }

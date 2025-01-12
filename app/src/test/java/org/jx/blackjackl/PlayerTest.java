@@ -80,17 +80,6 @@ public class PlayerTest {
     }
 
     @Test
-    void blackjackHandShouldAddToOtherHand(){
-        player.replaceHand(new Hand(5, List.of(shared.card(Rank.TEN),  shared.card(Rank.ACE))));
-        var revealer = new TestDeckRevealer(List.of());
-        player.playHand(revealer, -1);    
-        var result = player.playableHands();
-        assertEquals(0, result.size());
-        assertEquals(1, player.blackjackHands.size());
-        assertEquals(List.of(TEN, ACE), player.blackjackHands.getFirst().ranks());
-    }
-
-    @Test
     void canPlayOutHandInvolvingSplit(){
         player.replaceHand(new Hand(2, List.of(shared.card(Rank.EIGHT),  shared.card(Rank.EIGHT))));
         var revealer = new TestDeckRevealer(List.of(shared.card(Rank.THREE), shared.card(Rank.JACK), shared.card(Rank.SEVEN)));

@@ -35,7 +35,7 @@ public class DealerTest {
 
 
     @Test
-    void dealerShouldStadOnSoftSeventeenIfConfigured(){
+    void dealerShouldStandOnSoftSeventeenIfConfigured(){
         var deckRevealer = new TestDeckRevealer(List.of(
             shared.card(Rank.TWO),
             shared.card(Rank.THREE)));

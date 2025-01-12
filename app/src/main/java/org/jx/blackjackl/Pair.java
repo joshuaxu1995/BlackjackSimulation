@@ -16,7 +16,12 @@ record Pair(Hand hand, int dealer, boolean surrenderAllowed){
                 return new AceTripletHand(value.sum(), dealer).action();
             }
         } 
-        return new HardPair(value.sum(), dealer, surrenderAllowed).action();
+        if (hand.ranks().size() == 2){
+            return new HardPair(value.sum(), dealer, surrenderAllowed).action();
+        } else{
+            //TODO: Test
+            return new HardMoreThanPair(value.sum(), dealer, surrenderAllowed).action();    
+        }
     }
 
     record HardPair(int playerSum, int dealer, boolean surrenderAllowed){
@@ -66,6 +71,39 @@ record Pair(Hand hand, int dealer, boolean surrenderAllowed){
                 return Action.STAND;
             }
             System.out.println("Player sum: " + playerSum);
+            throw new IllegalArgumentException();
+        }
+    }
+
+    record HardMoreThanPair(int playerSum, int dealer, boolean surrenderAllowed){
+        Action action(){
+            if (playerSum <= 8){
+                return Action.HIT;
+            }
+            if (playerSum == 9){
+                return Action.HIT;
+            }
+            if (playerSum == 10){
+                return Action.HIT;
+            }
+            if (playerSum == 11){
+                return Action.HIT;
+            }
+            if (playerSum == 12){
+                if (dealer >= 4 && dealer <= 6){
+                    return Action.STAND;
+                }
+                return Action.HIT;
+            }
+            if (playerSum >= 13 && playerSum <= 16){
+                if (dealer >= 2 && dealer <= 6){
+                    return Action.STAND;
+                }
+                return Action.HIT;
+            }
+            if (playerSum >= 17 && playerSum <= 21){
+                return Action.STAND;
+            }
             throw new IllegalArgumentException();
         }
     }

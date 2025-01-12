@@ -14,7 +14,6 @@ public class Player implements HandPlayer {
     private List<Hand> hands;
     private CardStrategy playerStrategy;
 
-    List<Hand> blackjackHands;
     List<Hand> bustedHands;
     List<Hand> surrenderedHands;
     long handsPlayed;
@@ -38,7 +37,6 @@ public class Player implements HandPlayer {
     public void replaceHand(Hand hand){
         this.hands = new ArrayList<>();
         this.bustedHands = new ArrayList<>();
-        this.blackjackHands = new ArrayList<>();
         this.surrenderedHands = new ArrayList<>();
         hands.add(hand);
     }
@@ -51,7 +49,6 @@ public class Player implements HandPlayer {
     public List<Hand> comparableHands(){
         List<Hand> hands = new ArrayList<>();
         hands.addAll(this.hands);
-        hands.addAll(this.blackjackHands);
         return hands;
     }
     
@@ -82,9 +79,6 @@ public class Player implements HandPlayer {
             else if (currentHand.busted()){
                 bustedHandCount++;
                 bustedHands.add(remainingHands.poll());
-            }
-            else if (currentHand.isBlackJack()){
-                blackjackHands.add(remainingHands.poll());
             }
             else if (currentHand.turnEnded()){
                 completedHands.add(remainingHands.poll());
