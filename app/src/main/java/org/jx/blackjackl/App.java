@@ -23,5 +23,6 @@ public class App {
         System.out.println(session.outcomes);
         System.out.println("Win ratio: " + Statistics.winRatio(startingPayroll, player1.getPayroll(), player1.getBetAmount(), numberRounds));
         System.out.println("House edge: " + Statistics.houseEdge(startingPayroll, player1.getPayroll(), player1.getBetAmount(), numberRounds));
+        System.out.println("Money won per hour: " + Statistics.moneyWonPerHour(startingPayroll, player1.getPayroll(), player1.getBetAmount(), numberRounds, 100));
     }
 }

@@ -16,5 +16,11 @@ public class Statistics {
         var difference = (end - start) / roundSize;
         return difference / (roundSize * totalRounds);
     }
+
+    static double moneyWonPerHour(double start, double end, double roundSize, double totalRounds, int roundsPerHour){
+        var difference = (end - start) / roundSize;
+        var hoursPlayed = totalRounds / roundsPerHour;
+        return difference / hoursPlayed;
+    }
     
 }

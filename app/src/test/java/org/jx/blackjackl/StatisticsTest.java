@@ -45,4 +45,14 @@ public class StatisticsTest {
         var winPercentage = Statistics.houseEdge(start, end, roundSize, totalRounds);
         assertEquals(winPercentage, 0.4);
     }
+
+    @Test
+    void canComputeMoneyPerHour(){
+        var start = 50;
+        var end = 100;
+        var roundSize = 1.0;
+        var totalRounds = 200;
+        var moneyWonPerHour = Statistics.moneyWonPerHour(start, end, roundSize, totalRounds, 100);
+        assertEquals(moneyWonPerHour, 25);
+    }
 }
