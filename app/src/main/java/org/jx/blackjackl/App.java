@@ -9,7 +9,7 @@ public class App {
     public String getGreeting() {
         return "Hello World!";
     }
-
+ 
     public static void main(String[] args){
         var configurationRules = new ConfigurationRules(1.5, true, 0.75, 6, true);
         int startingPayroll = 1_000_000;
@@ -18,11 +18,12 @@ public class App {
         var session = new Session(List.of(player1), configurationRules, Deck.initializeDeck(configurationRules.numberDecks(), configurationRules.deckPenetration(), cardCounter));
         int numberRounds = 1_000_000;
         session.playRounds(numberRounds);
-        System.out.println(player1.getPayroll() + " " + player1.handsPlayed + " " + player1.actionCounts
+        double finalPayroll = player1.getPayroll();
+        System.out.println(finalPayroll + " " + player1.handsPlayed + " " + player1.actionCounts
         );
         System.out.println(session.outcomes);
-        System.out.println("Win ratio: " + Statistics.winRatio(startingPayroll, player1.getPayroll(), player1.getBetAmount(), numberRounds));
-        System.out.println("House edge: " + Statistics.houseEdge(startingPayroll, player1.getPayroll(), player1.getBetAmount(), numberRounds));
-        System.out.println("Money won per hour: " + Statistics.moneyWonPerHour(startingPayroll, player1.getPayroll(), player1.getBetAmount(), numberRounds, 100));
+        System.out.println("Win ratio: " + Statistics.winRatio(startingPayroll, finalPayroll, player1.getBetAmount(), numberRounds));
+        System.out.println("House edge: " + Statistics.houseEdge(startingPayroll, finalPayroll, player1.getBetAmount(), numberRounds));
+        System.out.println("Money won per hour: " + Statistics.moneyWonPerHour(startingPayroll, finalPayroll, player1.getBetAmount(), numberRounds, 100));
     }
 }

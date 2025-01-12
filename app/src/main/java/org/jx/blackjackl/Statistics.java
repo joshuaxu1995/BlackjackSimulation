@@ -13,12 +13,12 @@ public class Statistics {
     }
 
     static double houseEdge(double start, double end, double roundSize, double totalRounds){
-        var difference = (end - start) / roundSize;
+        var difference = (end - start);
         return difference / (roundSize * totalRounds);
     }
 
     static double moneyWonPerHour(double start, double end, double roundSize, double totalRounds, int roundsPerHour){
-        var difference = (end - start) / roundSize;
+        var difference = (end - start) ;
         var hoursPlayed = totalRounds / roundsPerHour;
         return difference / hoursPlayed;
     }
