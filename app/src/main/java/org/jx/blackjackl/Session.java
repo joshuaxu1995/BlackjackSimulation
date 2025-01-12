@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 import static org.jx.blackjackl.Rank.ACE;
 
@@ -83,13 +84,16 @@ public class Session {
         var playOutHand = false;
         for (var player: players){
             var status = OutcomeComparison.bjComparison(dealer.initialHand(), player.initialHand());
-            if (status == BlackjackComparisonStatus.PLAYER_BLACKJACK){
-                player.addToPayroll((long) (player.initialHand().betSize() * configurationRules.blackjackPayout()));
-            }
-            if (status == BlackjackComparisonStatus.DEALER_BLACKJACK){
-                player.subtractFromPayroll(player.initialHand().betSize());
-            }
-            if (status == BlackjackComparisonStatus.NO_BLACKJACK){
+            Optional<Outcome> outcomeMaybe = status.toOutcome();
+            if (outcomeMaybe.isPresent()){
+                if (status == BlackjackComparisonStatus.PLAYER_BLACKJACK){
+                    player.addToPayroll((long) (player.initialHand().betSize() * configurationRules.blackjackPayout()));
+                }
+                if (status == BlackjackComparisonStatus.DEALER_BLACKJACK){
+                    player.subtractFromPayroll(player.initialHand().betSize());
+                }
+                outcomes.put(outcomeMaybe.get(), outcomes.getOrDefault(outcomeMaybe.get(), 0L) + 1);
+            } else{
                 playOutHand = true;
             }
         }
