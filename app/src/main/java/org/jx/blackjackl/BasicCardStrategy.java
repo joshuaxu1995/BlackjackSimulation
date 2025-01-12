@@ -4,8 +4,7 @@ import org.jx.blackjackl.Hand.Type;
 
 public class BasicCardStrategy implements CardStrategy{
 
-    private boolean surrenderAllowed;
-    
+    private final boolean surrenderAllowed;
     
     public BasicCardStrategy(boolean surrenderAllowed){
         this.surrenderAllowed = surrenderAllowed;

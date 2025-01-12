@@ -9,8 +9,6 @@ public class CardCountingBettingStrategy {
     }
 
     public double getBetAmount(int count){
-
-        
         return betBaseAmount * (count + 1);
     }
 

@@ -7,7 +7,7 @@ import org.jx.blackjackl.Hand.Value;
 
 public class Dealer implements HandPlayer{
 
-    private boolean dealerHitsSoftSeventeen;
+    private final boolean dealerHitsSoftSeventeen;
     
     public Dealer(boolean dealerHitsSoftSeventeen){
         this.dealerHitsSoftSeventeen = dealerHitsSoftSeventeen;

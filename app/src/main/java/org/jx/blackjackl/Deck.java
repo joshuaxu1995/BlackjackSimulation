@@ -9,10 +9,11 @@ public class Deck implements DeckRevealer{
     private Stack<Card> allCards;
     private final double deckPenetration;
     private final int deckCount;
-        
-    public static Deck initializeDeck(int numDecks, double deckPenetration){
+    private CardCounter cardCounter;
+            
+    public static Deck initializeDeck(int numDecks, double deckPenetration, CardCounter cardCounter){
         Stack<Card> cards = getCleanDeck(numDecks);
-        return new Deck(numDecks, cards, deckPenetration);
+        return new Deck(numDecks, cards, deckPenetration, cardCounter);
     }
 
     private static Stack<Card> getCleanDeck(int numDecks) {
@@ -29,14 +30,15 @@ public class Deck implements DeckRevealer{
         return cards;
     }
     
-    private Deck(int deckCount, Stack<Card> cards, double deckPenetration){
+    private Deck(int deckCount, Stack<Card> cards, double deckPenetration, CardCounter cardCounter){
         this.deckCount = deckCount;
         this.originalSize = deckCount * 52;
         this.allCards = cards;
         this.deckPenetration = deckPenetration;
+        this.cardCounter = cardCounter;
     }
 
-    boolean isExhausted(){
+    private boolean isExhausted(){
         var expectedCardCount = originalSize * (1 - deckPenetration);
         return allCards.size() <= expectedCardCount;
     }
@@ -45,12 +47,14 @@ public class Deck implements DeckRevealer{
     public void replaceIfNecessary(){
         if (isExhausted()){
             this.allCards = getCleanDeck(deckCount);
+            cardCounter.resetCount();
         }
     }
 
     @Override
     public Card pullCard(){
         var card = allCards.pop();
+        cardCounter.updateCount(card);
         return card;
     }
 

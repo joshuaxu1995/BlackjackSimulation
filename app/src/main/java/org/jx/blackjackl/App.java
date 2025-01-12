@@ -3,12 +3,24 @@
  */
 package org.jx.blackjackl;
 
+import java.util.List;
+
 public class App {
     public String getGreeting() {
         return "Hello World!";
     }
 
-    public static void main(String[] args) {
-        System.out.println(new App().getGreeting());
+    public static void main(String[] args){
+        var configurationRules = new ConfigurationRules(1.5, true, 0.67, 6, true);
+        int startingPayroll = 1_000_000;
+        var player1 = new Player("Jimmy", startingPayroll, new BasicCardStrategy(configurationRules.canSurrender()), new FlatBettingStrategy(5));
+        var session = new Session(List.of(player1), 
+            configurationRules);
+        int numberRounds = 3_000_000;
+        session.playRounds(numberRounds);
+        System.out.println(player1.getPayroll() + " " + player1.handsPlayed + " " + player1.actionCounts
+        );
+        System.out.println(session.outcomes);
+        System.out.println("Win percentage: " + session.winPercentage(startingPayroll, player1.getPayroll(), player1.getBetAmount(), numberRounds));
     }
 }

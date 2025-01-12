@@ -23,21 +23,7 @@ public class Session {
     }
     
     public Session(List<Player> players,ConfigurationRules configurationRules){
-        this(players, configurationRules, Deck.initializeDeck(configurationRules.numberDecks(),configurationRules.deckPenetration()));
-    }
-
-    public static void main(String[] args){
-        var configurationRules = new ConfigurationRules(1.5, true, 0.67, 6, true);
-        int startingPayroll = 1_000_000;
-        var player1 = new Player("Jimmy", startingPayroll, new BasicCardStrategy(configurationRules.canSurrender()), new FlatBettingStrategy(5));
-        var session = new Session(List.of(player1), 
-            configurationRules);
-        int numberRounds = 3_000_000;
-        session.playRounds(numberRounds);
-        System.out.println(player1.getPayroll() + " " + player1.handsPlayed + " " + player1.actionCounts
-        );
-        System.out.println(session.outcomes);
-        System.out.println("Win percentage: " + session.winPercentage(startingPayroll, player1.getPayroll(), player1.getBetAmount(), numberRounds));
+        this(players, configurationRules, Deck.initializeDeck(configurationRules.numberDecks(),configurationRules.deckPenetration(), new PlusMinusOneCardCounter(configurationRules.numberDecks())));
     }
 
     double winPercentage(double start, double end, double roundSize, double totalRounds){
