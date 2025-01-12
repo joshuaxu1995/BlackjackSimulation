@@ -6,6 +6,7 @@ public class PlusMinusOneCardCounter implements CardCounter{
     
     private int count;
     private final int numDecks;
+    private int cardsSeen;
     
     public PlusMinusOneCardCounter(int numDecks){
         this.numDecks = numDecks;
@@ -22,15 +23,21 @@ public class PlusMinusOneCardCounter implements CardCounter{
     @Override
     public void updateCount(Card card){
         count += cardCount(card);
+        cardsSeen++;
+    }
+
+    private int remainingNumberDecks(){
+        return Math.ceilDiv((numDecks * 52 - cardsSeen), 52);
     }
     
     @Override
     public int getTrueCount(){
-        return Math.floorDiv(count, numDecks);
+        return Math.floorDiv(count, remainingNumberDecks());
     }
     
     @Override
     public void resetCount(){
+        cardsSeen = 0;
         count = 0;
     }
 }
