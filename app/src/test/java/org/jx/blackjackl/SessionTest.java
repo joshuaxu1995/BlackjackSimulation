@@ -67,7 +67,7 @@ public class SessionTest {
     void playerCrazySplitDoubleLoss(){
         var deck = List.of(
             shared.card(Rank.EIGHT), shared.card(Rank.THREE), shared.card(Rank.EIGHT), shared.card(Rank.SIX), shared.card(Rank.EIGHT),
-            shared.card(QUEEN), shared.card(Rank.THREE), shared.card(Rank.TWO), shared.card(Rank.FOUR), shared.card(Rank.FOUR), shared.card(Rank.ACE)); 
+            shared.card(QUEEN), shared.card(Rank.THREE), shared.card(Rank.TWO), shared.card(Rank.FOUR), shared.card(Rank.FOUR), shared.card(Rank.ACE));
         var session = getSession(players, new TestDeckRevealer(deck));
         session.playRound();
         assertEquals(475, players.getFirst().getPayroll());

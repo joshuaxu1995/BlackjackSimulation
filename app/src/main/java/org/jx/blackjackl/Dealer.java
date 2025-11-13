@@ -8,7 +8,7 @@ import org.jx.blackjackl.Hand.Value;
 public class Dealer implements HandPlayer{
 
     private final boolean dealerHitsSoftSeventeen;
-    
+
     public Dealer(boolean dealerHitsSoftSeventeen){
         this.dealerHitsSoftSeventeen = dealerHitsSoftSeventeen;
     }
@@ -45,12 +45,12 @@ public class Dealer implements HandPlayer{
 
     @Override
     public void playHand(DeckRevealer deck, int dealerNum) {
-        while (true) { 
+        while (true) {
             var action = getAction();
             hand.takeAction(action, deck);
             if (hand.turnEnded()){
                 break;
-            }   
+            }
         }
     }
 

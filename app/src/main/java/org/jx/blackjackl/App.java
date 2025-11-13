@@ -9,7 +9,7 @@ public class App {
     public String getGreeting() {
         return "Hello World!";
     }
- 
+
     public static void main(String[] args){
         var configurationRules = new ConfigurationRules(1.5, true, 0.75, 6, true);
         int startingPayroll = 1_000_000;

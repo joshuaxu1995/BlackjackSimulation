@@ -36,7 +36,7 @@ public class BasicPlayerStrategyTest {
         var diff = total - 11 - 2;
         return new Hand(5, List.of(card(ACE), card(TWO), card(Rank.fromInt(diff))));
     }
-    
+
     @BeforeEach
     void beforeEach(){
         strategy = new BasicCardStrategy(false);
@@ -159,7 +159,7 @@ public class BasicPlayerStrategyTest {
         assertEquals(Action.HIT, strategy.getAction(fourteenHand(), 9));
         assertEquals(Action.HIT, strategy.getAction(fourteenHand(), 10));
         assertEquals(Action.HIT, strategy.getAction(fourteenHand(), 11));
-        
+
         assertEquals(Action.STAND, strategy.getAction(fifteenHand(), 2));
         assertEquals(Action.STAND, strategy.getAction(fifteenHand(), 3));
         assertEquals(Action.STAND, strategy.getAction(fifteenHand(), 4));
@@ -423,7 +423,7 @@ public class BasicPlayerStrategyTest {
         assertEquals(Action.STAND, strategy.getAction(aceTripletSum(21), 10));
     }
 
-    @Test 
+    @Test
     void canSurrenderOnSpecial16And15Cases(){
         strategy = new BasicCardStrategy(true);
         assertEquals(Action.SURRENDER, strategy.getAction(fifteenHand(), 10));

@@ -22,5 +22,5 @@ public class Statistics {
         var hoursPlayed = totalRounds / roundsPerHour;
         return difference / hoursPlayed;
     }
-    
+
 }

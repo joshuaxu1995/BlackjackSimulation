@@ -15,11 +15,11 @@ record Pair(Hand hand, int dealer, boolean surrenderAllowed){
             } else{
                 return new AceTripletHand(value.sum(), dealer).action();
             }
-        } 
+        }
         if (hand.ranks().size() == 2){
             return new HardPair(value.sum(), dealer, surrenderAllowed).action();
         } else{
-            return new HardMoreThanPair(value.sum(), dealer).action();    
+            return new HardMoreThanPair(value.sum(), dealer).action();
         }
     }
 
@@ -105,7 +105,7 @@ record Pair(Hand hand, int dealer, boolean surrenderAllowed){
             throw new IllegalArgumentException();
         }
     }
-    
+
     record InitialAcesPair(int playerNum, int dealerNum) {
         Action action(){
             if (playerNum == 2 || playerNum == 3){
@@ -154,7 +154,7 @@ record Pair(Hand hand, int dealer, boolean surrenderAllowed){
             throw new IllegalArgumentException();
         }
     }
-    
+
 
     record SplitPair(int playerNum, int dealerNum){
         Action action(){

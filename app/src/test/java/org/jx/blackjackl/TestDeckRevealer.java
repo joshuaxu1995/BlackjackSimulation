@@ -7,7 +7,7 @@ import java.util.Queue;
 public class TestDeckRevealer implements DeckRevealer{
 
     private Queue<Card> cardQueue;
-    
+
     public TestDeckRevealer(List<Card> cards){
         this.cardQueue = new LinkedList<>(cards);
     }

@@ -10,7 +10,7 @@ public class Deck implements DeckRevealer{
     private final double deckPenetration;
     private final int deckCount;
     private CardCounter cardCounter;
-            
+
     public static Deck initializeDeck(int numDecks, double deckPenetration, CardCounter cardCounter){
         Stack<Card> cards = getCleanDeck(numDecks);
         return new Deck(numDecks, cards, deckPenetration, cardCounter);
@@ -29,7 +29,7 @@ public class Deck implements DeckRevealer{
         Collections.shuffle(cards);
         return cards;
     }
-    
+
     private Deck(int deckCount, Stack<Card> cards, double deckPenetration, CardCounter cardCounter){
         this.deckCount = deckCount;
         this.originalSize = deckCount * 52;

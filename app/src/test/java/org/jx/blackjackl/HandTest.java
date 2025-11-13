@@ -40,7 +40,7 @@ public class HandTest {
         var hand = new Hand(5, List.of(card1, card2));
         assertTrue(hand.canAction(Action.SPLIT));
     }
-    
+
     @Test
     void differentValuesCannotBeSplit(){
         var card1= card(Rank.THREE);
@@ -223,5 +223,5 @@ public class HandTest {
            assertTrue(hand.surrendered());
         }
     }
-    
+
 }

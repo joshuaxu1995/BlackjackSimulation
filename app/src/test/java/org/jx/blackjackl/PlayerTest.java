@@ -19,9 +19,9 @@ import static org.jx.blackjackl.Rank.SIX;
 import static org.jx.blackjackl.Rank.TEN;
 
 public class PlayerTest {
-    
+
     private Player player;
-    
+
     @BeforeEach
     void beforeEach(){
         player = new Player("bob", 5, new BasicCardStrategy(true), new FlatBettingStrategy(5));
@@ -32,11 +32,11 @@ public class PlayerTest {
     class SimpleHand{
 
         private List<Hand> result;
-        
+
         @BeforeEach
         void beforeEach(){
-            DeckRevealer testDeckRevealer = new TestDeckRevealer(List.of(shared.card(Rank.THREE), shared.card(Rank.JACK)));    
-            player.playHand(testDeckRevealer, 8);    
+            DeckRevealer testDeckRevealer = new TestDeckRevealer(List.of(shared.card(Rank.THREE), shared.card(Rank.JACK)));
+            player.playHand(testDeckRevealer, 8);
             result = player.playableHands();
         }
 
@@ -63,7 +63,7 @@ public class PlayerTest {
     void canSurrenderHand(){
         player.replaceHand(shared.sixteenHand());
         var revealer = new TestDeckRevealer(List.of(shared.card(Rank.JACK)));
-        player.playHand(revealer, 10);    
+        player.playHand(revealer, 10);
         assertEquals(1, player.surrenderedHands.size());
         assertEquals(List.of(SIX, TEN), player.surrenderedHands.getFirst().ranks());
     }
@@ -71,7 +71,7 @@ public class PlayerTest {
     @Test
     void canPlayOutHandInvolvingBust(){
         var revealer = new TestDeckRevealer(List.of(shared.card(Rank.JACK)));
-        player.playHand(revealer, 8);    
+        player.playHand(revealer, 8);
         var result = player.playableHands();
         assertEquals(0, result.size());
         assertEquals(1, player.bustedHandCount);
@@ -83,7 +83,7 @@ public class PlayerTest {
     void canPlayOutHandInvolvingSplit(){
         player.replaceHand(new Hand(2, List.of(shared.card(Rank.EIGHT),  shared.card(Rank.EIGHT))));
         var revealer = new TestDeckRevealer(List.of(shared.card(Rank.THREE), shared.card(Rank.JACK), shared.card(Rank.SEVEN)));
-        player.playHand(revealer, 8);    
+        player.playHand(revealer, 8);
         var result = player.playableHands();
         assertEquals(2, result.size());
         assertEquals(List.of(Rank.EIGHT, Rank.THREE, Rank.SEVEN), result.getFirst().ranks());

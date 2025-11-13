@@ -28,5 +28,5 @@ public class OutcomeComparison{
         }
         return BlackjackComparisonStatus.NO_BLACKJACK;
     }
-    
+
 }

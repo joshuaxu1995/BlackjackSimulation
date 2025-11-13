@@ -10,7 +10,7 @@ import static org.jx.blackjackl.shared.card;
 public class PlusMinusOneCardCounterTest {
 
     private PlusMinusOneCardCounter cardCounter;
-    
+
     @BeforeEach
     void beforeEach(){
         cardCounter = new PlusMinusOneCardCounter(1);
@@ -69,5 +69,5 @@ public class PlusMinusOneCardCounterTest {
         cardCounter.updateCount(card);
         assertEquals(expectedCount, cardCounter.getTrueCount());
     }
-    
+
 }
