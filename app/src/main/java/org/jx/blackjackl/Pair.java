@@ -1,26 +1,28 @@
 package org.jx.blackjackl;
+import java.util.Optional;
+
 import org.jx.blackjackl.Hand.Type;
 
 record Pair(Hand hand, int dealer, boolean surrenderAllowed){
     
-    Action toBasicStrategyAction(){
-        if (hand.canAction(Action.SPLIT)){
-            return new SplitPair(hand.ranks().getFirst().value, dealer).action();
+    static Action toBasicStrategyAction(Pair pair){
+        if (pair.hand.canAction(Action.SPLIT)){
+            return new SplitPair(pair.hand.ranks().getFirst().value, pair.dealer).action();
         }
-        var value = hand.value();
+        var value = pair.hand.value();
         if (value.type() == Type.SOFT){
-            if (hand.ranks().size() == 2){
-                var firstCard = hand.ranks().getFirst().value;
-                var secondCard = hand.ranks().getLast().value;
-                return new InitialAcesPair(Math.min(firstCard, secondCard), dealer).action();
+            if (pair.hand.ranks().size() == 2){
+                var firstCard = pair.hand.ranks().getFirst().value;
+                var secondCard = pair.hand.ranks().getLast().value;
+                return new InitialAcesPair(Math.min(firstCard, secondCard), pair.dealer).action();
             } else{
-                return new AceTripletHand(value.sum(), dealer).action();
+                return new AceTripletHand(value.sum(), pair.dealer).action();
             }
         }
-        if (hand.ranks().size() == 2){
-            return new HardPair(value.sum(), dealer, surrenderAllowed).action();
+        if (pair.hand.ranks().size() == 2){
+            return new HardPair(value.sum(), pair.dealer, pair.surrenderAllowed).action();
         } else{
-            return new HardMoreThanPair(value.sum(), dealer).action();
+            return new HardMoreThanPair(value.sum(), pair.dealer).action();
         }
     }
 
