@@ -19,8 +19,7 @@ record Pair(Hand hand, int dealer, boolean surrenderAllowed){
         if (hand.ranks().size() == 2){
             return new HardPair(value.sum(), dealer, surrenderAllowed).action();
         } else{
-            //TODO: Test
-            return new HardMoreThanPair(value.sum(), dealer, surrenderAllowed).action();    
+            return new HardMoreThanPair(value.sum(), dealer).action();    
         }
     }
 
@@ -70,12 +69,11 @@ record Pair(Hand hand, int dealer, boolean surrenderAllowed){
             if (playerSum >= 17 && playerSum <= 21){
                 return Action.STAND;
             }
-            System.out.println("Player sum: " + playerSum);
             throw new IllegalArgumentException();
         }
     }
 
-    record HardMoreThanPair(int playerSum, int dealer, boolean surrenderAllowed){
+    record HardMoreThanPair(int playerSum, int dealer){
         Action action(){
             if (playerSum <= 8){
                 return Action.HIT;
