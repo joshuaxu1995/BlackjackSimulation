@@ -2,7 +2,8 @@ package org.jx.blackjackl;
 import org.jx.blackjackl.Hand.Type;
 
 record Pair(Hand hand, int dealer, boolean surrenderAllowed){
-    Action toAction(){
+    
+    Action toBasicStrategyAction(){
         if (hand.canAction(Action.SPLIT)){
             return new SplitPair(hand.ranks().getFirst().value, dealer).action();
         }
@@ -23,7 +24,7 @@ record Pair(Hand hand, int dealer, boolean surrenderAllowed){
         }
     }
 
-    record HardPair(int playerSum, int dealer, boolean surrenderAllowed){
+    private record HardPair(int playerSum, int dealer, boolean surrenderAllowed){
         Action action(){
             if (playerSum <= 8){
                 return Action.HIT;
@@ -73,7 +74,7 @@ record Pair(Hand hand, int dealer, boolean surrenderAllowed){
         }
     }
 
-    record HardMoreThanPair(int playerSum, int dealer){
+    private record HardMoreThanPair(int playerSum, int dealer){
         Action action(){
             if (playerSum <= 8){
                 return Action.HIT;
@@ -106,7 +107,7 @@ record Pair(Hand hand, int dealer, boolean surrenderAllowed){
         }
     }
 
-    record InitialAcesPair(int playerNum, int dealerNum) {
+    private record InitialAcesPair(int playerNum, int dealerNum) {
         Action action(){
             if (playerNum == 2 || playerNum == 3){
                 if (dealerNum >= 5 && dealerNum <= 6){
@@ -137,7 +138,7 @@ record Pair(Hand hand, int dealer, boolean surrenderAllowed){
         }
     }
 
-    record AceTripletHand(int sum, int dealerNum){
+    private record AceTripletHand(int sum, int dealerNum){
         Action action(){
             if (sum <= 17){
                 return Action.HIT;
@@ -156,7 +157,7 @@ record Pair(Hand hand, int dealer, boolean surrenderAllowed){
     }
 
 
-    record SplitPair(int playerNum, int dealerNum){
+    private record SplitPair(int playerNum, int dealerNum){
         Action action(){
             if (playerNum == 11 || playerNum == 8){
                 return Action.SPLIT;

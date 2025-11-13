@@ -15,6 +15,6 @@ public class BasicCardStrategy implements CardStrategy{
 
     @Override
     public Action getAction(Hand hand, int dealerNum){
-        return new Pair(hand, dealerNum, surrenderAllowed).toAction();
+        return new Pair(hand, dealerNum, surrenderAllowed).toBasicStrategyAction();
     }
 }
