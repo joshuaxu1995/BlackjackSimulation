@@ -8,7 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.jx.blackjackl.shared.card;
 
 public class DealerTest {
-    
+
     @Test
     void dealerShouldHitBelowSeventeenOrStand(){
         var deckRevealer = new TestDeckRevealer(List.of(

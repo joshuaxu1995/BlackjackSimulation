@@ -24,7 +24,7 @@ public class Session {
         this.outcomes = new HashMap<>();
         this.configurationRules = configurationRules;
     }
-    
+
 
     void playRounds(long numberRounds){
         for (int i = 0; i < numberRounds; i++){
@@ -128,5 +128,5 @@ public class Session {
 
     private void incrementOutcome(Outcome compare) {
         outcomes.put(compare, outcomes.getOrDefault(compare, 0L) + 1);
-    } 
+    }
 }

@@ -4,7 +4,7 @@ public class CardCountingCardStrategy implements CardStrategy{
 
     private final boolean surrenderAllowed;
     private final CardCounter cardCounter;
-        
+
     public CardCountingCardStrategy(boolean surrenderAllowed, CardCounter cardCounter){
         this.surrenderAllowed = surrenderAllowed;
         this.cardCounter = cardCounter;

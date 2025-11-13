@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 
 public class CardCountingCardStrategyTest {
-    
+
     @Test
     void canTakeInsuranceIfTrueCountIsAtLeast3(){
         var cardCounter = new SettableCardCounter();

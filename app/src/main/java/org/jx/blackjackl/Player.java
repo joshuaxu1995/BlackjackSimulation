@@ -20,7 +20,7 @@ public class Player implements HandPlayer {
     long bustedHandCount;
     Map<Action, Long> actionCounts;
     private BettingStrategy bettingStrategy;
-                
+
     public Player(String name, double startingPayroll, CardStrategy playerStrategy, BettingStrategy bettingStrategy){
         this.name = name;
         this.payroll = startingPayroll;
@@ -51,7 +51,7 @@ public class Player implements HandPlayer {
         hands.addAll(this.hands);
         return hands;
     }
-    
+
     public List<Hand> playableHands(){
         return this.hands;
     }
@@ -65,7 +65,7 @@ public class Player implements HandPlayer {
         List<Hand> completedHands = new ArrayList<>();
         Queue<Hand> remainingHands = new LinkedList<>();
         remainingHands.add(this.hands.getFirst());
-        while (!remainingHands.isEmpty()) { 
+        while (!remainingHands.isEmpty()) {
             var currentHand = remainingHands.peek();
             var action = playerStrategy.getAction(currentHand, dealerNum);
             var result = currentHand.takeAction(action, deck);

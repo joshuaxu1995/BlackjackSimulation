@@ -76,13 +76,13 @@ public class Hand {
         return Optional.empty();
     }
 
-    private Optional<Hand> hit(Card card){ 
+    private Optional<Hand> hit(Card card){
         cards.add(card);
         turnEnded = busted();
         return Optional.empty();
     }
 
-    private Optional<Hand> doubleDown(Card card){ 
+    private Optional<Hand> doubleDown(Card card){
         cards.add(card);
         betSize *= 2;
         turnEnded = true;
@@ -152,7 +152,7 @@ public class Hand {
     }
 
     //TODO: Test
-    @Override 
+    @Override
     public String toString(){
         return String.join(" ", cards.toString());
     }

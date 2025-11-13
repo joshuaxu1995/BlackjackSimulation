@@ -2,7 +2,7 @@ package org.jx.blackjackl;
 
 class DumbCardCounter implements CardCounter {
     private int count;
-    
+
     @Override
     public void updateCount(Card card) {
         if (card.rank().value == 10){

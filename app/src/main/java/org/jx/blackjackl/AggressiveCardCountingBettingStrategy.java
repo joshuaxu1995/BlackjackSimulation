@@ -1,10 +1,10 @@
 package org.jx.blackjackl;
 
 public class AggressiveCardCountingBettingStrategy implements BettingStrategy{
-    
+
     private final int betBaseAmount;
     private final CardCounter cardCounter;
-        
+
     public AggressiveCardCountingBettingStrategy(int betAmount, CardCounter cardCounter){
         this.cardCounter = cardCounter;
         this.betBaseAmount = betAmount;
@@ -19,4 +19,3 @@ public class AggressiveCardCountingBettingStrategy implements BettingStrategy{
         return betBaseAmount * 10;
     }
 }
-

@@ -11,7 +11,7 @@ public class DeckTest {
 
     private Deck newDeck;
     private DumbCardCounter cardCounter;
-    
+
     @BeforeEach
     void beforeEach(){
         cardCounter = new DumbCardCounter();
@@ -43,5 +43,5 @@ public class DeckTest {
         newDeck.replaceIfNecessary();
         assertEquals(312, newDeck.allCards().size());
     }
-    
+
 }
