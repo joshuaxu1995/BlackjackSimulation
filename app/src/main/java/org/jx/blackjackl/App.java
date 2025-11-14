@@ -26,7 +26,7 @@ public class App {
 
     private static void printPlayerStats(Player player, Map<Outcome, Long> playerOutcomes, int startingPayroll, int numberRounds){
         double finalPayroll = player.getPayroll();
-        System.out.println(finalPayroll + " " + player.handsPlayed + " " + player.actionCounts
+        System.out.println("Final payroll: " + finalPayroll + " and hands played: " + player.handsPlayed + " and action counts: " + player.actionCounts
         );
         System.out.println(playerOutcomes);
         System.out.println("Win ratio: " + Statistics.winRatio(startingPayroll, finalPayroll, player.getBetAmount(), numberRounds));

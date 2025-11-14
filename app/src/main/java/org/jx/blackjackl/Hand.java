@@ -43,10 +43,6 @@ public class Hand {
         cards.add(card2);
     }
 
-    public static Hand dealerStarthand(Card card1){
-        return firstCardToHand(-1, card1);
-    }
-
     public Optional<Hand> takeAction(Action action, DeckRevealer deck){
         if (!canAction(action)){
             //TODO: Untested.

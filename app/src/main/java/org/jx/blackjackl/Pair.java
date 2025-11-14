@@ -243,7 +243,6 @@ record Pair(Hand hand, int dealer, boolean surrenderAllowed){
             if (playerNum >= 8 && playerNum <= 11){
                 return Action.STAND;
             }
-            System.out.println("Illegal card: " + playerNum);
             throw new IllegalArgumentException();
         }
     }

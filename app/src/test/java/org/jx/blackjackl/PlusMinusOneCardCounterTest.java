@@ -36,6 +36,15 @@ public class PlusMinusOneCardCounterTest {
     }
 
     @Test
+    void resetCountShouldUpdateCountToZero(){
+        updateCountAndAssert(card(TWO), 1);
+        cardCounter.resetCount();
+        assertEquals(0, cardCounter.getTrueCount());
+        updateCountAndAssert(card(TWO), 1);
+        assertEquals(1, cardCounter.getTrueCount());
+    }
+
+    @Test
     void shouldDivideCountByNumberOfDecks(){
         cardCounter = new PlusMinusOneCardCounter(6);
         for (int i = 0; i < 52; i++){

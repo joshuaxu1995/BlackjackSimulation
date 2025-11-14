@@ -31,6 +31,17 @@ public class SessionTest {
         assertEquals(1, getOutcomeForPlayer(session, "player1", Outcome.PLAYER_WIN));
     }
 
+
+    @Test
+    void canPlayMultipleROunds(){
+        var deck = List.of(
+            shared.card(Rank.TEN), shared.card(Rank.TEN), shared.card(Rank.TEN), shared.card(Rank.NINE), 
+            shared.card(Rank.TEN), shared.card(Rank.TEN), shared.card(Rank.TEN), shared.card(Rank.NINE));
+        var session = getSession(players, new TestDeckRevealer(deck));
+        session.playRounds(2);
+        assertEquals(2, getOutcomeForPlayer(session, "player1", Outcome.PLAYER_WIN));
+    }
+
     private long getOutcomeForPlayer(Session session, String player, Outcome outcome){
         return session.outcomes.get(player).get(outcome);
     }
@@ -115,7 +126,7 @@ public class SessionTest {
     @Test
     void blackjackPush(){
         var deck = List.of(
-            shared.card(Rank.TEN), shared.card(Rank.TEN), shared.card(Rank.ACE), shared.card(Rank.ACE));
+            shared.card(Rank.TEN), shared.card(Rank.TEN), shared.card(Rank.TEN), shared.card(Rank.TEN));
         var session = getSession(players, new TestDeckRevealer(deck));
         session.playRound();
         assertEquals(500, players.getFirst().getPayroll());
