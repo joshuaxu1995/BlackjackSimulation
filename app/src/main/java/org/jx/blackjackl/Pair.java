@@ -20,7 +20,7 @@ record Pair(Hand hand, int dealer, boolean surrenderAllowed){
             }
         }
         if (pair.hand.ranks().size() == 2){
-            return new HardPair(value.sum(), pair.dealer, pair.surrenderAllowed).action();
+            return new HardPair(value.sum(), pair.dealer, pair.surrenderAllowed, Optional.empty()).action();
         } else{
             return new HardMoreThanPair(value.sum(), pair.dealer).action();
         }
@@ -46,7 +46,7 @@ record Pair(Hand hand, int dealer, boolean surrenderAllowed){
             return deviationAction.get();
         }
         if (pair.hand.ranks().size() == 2){
-            return new HardPair(value.sum(), pair.dealer, pair.surrenderAllowed).action();
+            return new HardPair(value.sum(), pair.dealer, pair.surrenderAllowed, Optional.of(trueCount)).action();
         } else{
             return new HardMoreThanPair(value.sum(), pair.dealer).action();
         }
@@ -54,7 +54,6 @@ record Pair(Hand hand, int dealer, boolean surrenderAllowed){
 
 
     private static Optional<Action> handleDeviationActionsBasedOffSum(int playerSum, int dealer, Optional<Integer> trueCount){
-        //TODO: TEST
         if (playerSum == 16 && dealer == 10){
             if (countIsGreaterThanEqual(trueCount, 0)){
                 return Optional.of(Action.STAND);
@@ -119,13 +118,19 @@ record Pair(Hand hand, int dealer, boolean surrenderAllowed){
 
 
 
-    private record HardPair(int playerSum, int dealer, boolean surrenderAllowed){
+    private record HardPair(int playerSum, int dealer, boolean surrenderAllowed, Optional<Integer> trueCountOptional){
         Action action(){
             if (playerSum <= 8){
                 return Action.HIT;
             }
             if (playerSum == 9){
                 if (dealer >= 3 && dealer <= 6){
+                    return Action.DOUBLE;
+                }
+                if (dealer == 2 && countIsGreaterThanEqual(trueCountOptional, 1)){
+                    return Action.DOUBLE;
+                }
+                if (dealer == 7 && countIsGreaterThanEqual(trueCountOptional, 3)){
                     return Action.DOUBLE;
                 }
                 return Action.HIT;
