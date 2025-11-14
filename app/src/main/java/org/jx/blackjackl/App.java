@@ -4,6 +4,7 @@
 package org.jx.blackjackl;
 
 import java.util.List;
+import java.util.Map;
 
 public class App {
     public String getGreeting() {
@@ -15,15 +16,21 @@ public class App {
         int startingPayroll = 1_000_000;
         var cardCounter = new PlusMinusOneCardCounter(configurationRules.numberDecks());
         var player1 = new Player("Jimmy", startingPayroll, new BasicCardStrategy(configurationRules.canSurrender()), new FlatBettingStrategy(5));
-        var session = new Session(List.of(player1), configurationRules, Deck.initializeDeck(configurationRules.numberDecks(), configurationRules.deckPenetration(), cardCounter));
+        var player2 = new Player("SmartJimmy", startingPayroll, new CardCountingCardStrategy(configurationRules.canSurrender(), cardCounter), new ConservativeCardCountingBettingStrategy(5, cardCounter));
+        var session = new Session(List.of(player1, player2), configurationRules, Deck.initializeDeck(configurationRules.numberDecks(), configurationRules.deckPenetration(), cardCounter));
         int numberRounds = 1_000_000;
         session.playRounds(numberRounds);
-        double finalPayroll = player1.getPayroll();
-        System.out.println(finalPayroll + " " + player1.handsPlayed + " " + player1.actionCounts
+        printPlayerStats(player1, session.outcomes.get(player1.name()), startingPayroll, numberRounds);
+        printPlayerStats(player2, session.outcomes.get(player2.name()), startingPayroll, numberRounds);
+    }
+
+    private static void printPlayerStats(Player player, Map<Outcome, Long> playerOutcomes, int startingPayroll, int numberRounds){
+        double finalPayroll = player.getPayroll();
+        System.out.println(finalPayroll + " " + player.handsPlayed + " " + player.actionCounts
         );
-        System.out.println(session.outcomes);
-        System.out.println("Win ratio: " + Statistics.winRatio(startingPayroll, finalPayroll, player1.getBetAmount(), numberRounds));
-        System.out.println("House edge: " + Statistics.houseEdge(startingPayroll, finalPayroll, player1.getBetAmount(), numberRounds));
-        System.out.println("Money won per hour: " + Statistics.moneyWonPerHour(startingPayroll, finalPayroll, player1.getBetAmount(), numberRounds, 100));
+        System.out.println(playerOutcomes);
+        System.out.println("Win ratio: " + Statistics.winRatio(startingPayroll, finalPayroll, player.getBetAmount(), numberRounds));
+        System.out.println("House edge: " + Statistics.houseEdge(startingPayroll, finalPayroll, player.getBetAmount(), numberRounds));
+        System.out.println("Money won per hour: " + Statistics.moneyWonPerHour(startingPayroll, finalPayroll, player.getBetAmount(), numberRounds, 100));
     }
 }
