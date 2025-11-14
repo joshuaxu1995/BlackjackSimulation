@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.jx.blackjackl.Rank.JACK;
 import static org.jx.blackjackl.Rank.QUEEN;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -16,7 +17,8 @@ public class SessionTest {
 
     @BeforeEach
     void beforeEach(){
-        players = List.of(new Player("player1", 500, new BasicCardStrategy(true), new FlatBettingStrategy(5)));
+        players = new ArrayList<>();
+        players.add(new Player("player1", 500, new BasicCardStrategy(true), new FlatBettingStrategy(5)));
     }
 
     @Test
@@ -26,7 +28,11 @@ public class SessionTest {
         var session = getSession(players, new TestDeckRevealer(deck));
         session.playRound();
         assertEquals(505, players.getFirst().getPayroll());
-        assertEquals(1, session.outcomes.get(Outcome.PLAYER_WIN));
+        assertEquals(1, getOutcomeForPlayer(session, "player1", Outcome.PLAYER_WIN));
+    }
+
+    private long getOutcomeForPlayer(Session session, String player, Outcome outcome){
+        return session.outcomes.get(player).get(outcome);
     }
 
     private Session getSession(List<Player> players, TestDeckRevealer testDeckRevealer) {
@@ -40,7 +46,19 @@ public class SessionTest {
         var session = getSession(players, new TestDeckRevealer(deck));
         session.playRound();
         assertEquals(495, players.getFirst().getPayroll());
-        assertEquals(1, session.outcomes.get(Outcome.DEALER_WIN));
+        assertEquals(1, getOutcomeForPlayer(session, "player1", Outcome.DEALER_WIN));
+    }
+
+    @Test
+    void canPlayMultiplePlayersAndGetOutcomes(){
+        players.add(new Player("player2", 500, new BasicCardStrategy(true), new FlatBettingStrategy(5)));
+        
+        var deck = List.of(
+            shared.card(Rank.TEN), shared.card(Rank.TEN), shared.card(Rank.TEN), shared.card(Rank.TEN), 
+            shared.card(Rank.TEN), shared.card(Rank.NINE));
+        var session = getSession(players, new TestDeckRevealer(deck));
+        session.playRound();
+        assertEquals(List.of("player1", "player2"), new ArrayList<>(session.outcomes.keySet()));
     }
 
     @Test
@@ -50,7 +68,7 @@ public class SessionTest {
         var session = getSession(players, new TestDeckRevealer(deck));
         session.playRound();
         assertEquals(495, players.getFirst().getPayroll());
-        assertEquals(1, session.outcomes.get(Outcome.DEALER_WIN));
+        assertEquals(1, getOutcomeForPlayer(session, "player1", Outcome.DEALER_WIN));
     }
 
     @Test
@@ -60,7 +78,7 @@ public class SessionTest {
         var session = getSession(players, new TestDeckRevealer(deck));
         session.playRound();
         assertEquals(497.5, players.getFirst().getPayroll());
-        assertEquals(1, session.outcomes.get(Outcome.DEALER_WIN));
+        assertEquals(1, getOutcomeForPlayer(session, "player1", Outcome.DEALER_WIN));
     }
 
     @Test
@@ -71,7 +89,7 @@ public class SessionTest {
         var session = getSession(players, new TestDeckRevealer(deck));
         session.playRound();
         assertEquals(475, players.getFirst().getPayroll());
-        assertEquals(3, session.outcomes.get(Outcome.DEALER_WIN));
+        assertEquals(3, getOutcomeForPlayer(session, "player1", Outcome.DEALER_WIN));
     }
 
     @Test
@@ -82,7 +100,7 @@ public class SessionTest {
         var session = getSession(players, new TestDeckRevealer(deck));
         session.playRound();
         assertEquals(510, players.getFirst().getPayroll());
-        assertEquals(1, session.outcomes.get(Outcome.PLAYER_WIN));
+        assertEquals(1, getOutcomeForPlayer(session, "player1", Outcome.PLAYER_WIN));
     }
 
     @Test
@@ -130,7 +148,7 @@ public class SessionTest {
         var session = getSession(players, new TestDeckRevealer(deck));
         session.playRound();
         assertEquals(492.5, players.getFirst().getPayroll());
-        assertEquals(1, session.outcomes.get(Outcome.DEALER_WIN));
+        assertEquals(1, getOutcomeForPlayer(session, "player1", Outcome.DEALER_WIN));
     }
 
     @Test
@@ -141,6 +159,6 @@ public class SessionTest {
         var session = getSession(players, new TestDeckRevealer(deck));
         session.playRound();
         assertEquals(495, players.getFirst().getPayroll());
-        assertEquals(1, session.outcomes.get(Outcome.DEALER_WIN));
+        assertEquals(1, getOutcomeForPlayer(session, "player1", Outcome.DEALER_WIN));
     }
 }

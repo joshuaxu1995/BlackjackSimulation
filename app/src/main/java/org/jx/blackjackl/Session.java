@@ -14,7 +14,7 @@ public class Session {
     private final DeckRevealer deck;
     private final List<Player> players;
     private final Dealer dealer;
-    Map<Outcome, Long> outcomes;
+    Map<String, Map<Outcome, Long>> outcomes;
     private final ConfigurationRules configurationRules;
 
     public Session(List<Player> players, ConfigurationRules configurationRules, DeckRevealer deck){
@@ -82,7 +82,7 @@ public class Session {
                 else if (status == BlackjackComparisonStatus.DEALER_BLACKJACK){
                     player.subtractFromPayroll(player.initialHand().betSize());
                 }
-                incrementOutcome(outcomeMaybe.get());
+                incrementOutcome(outcomeMaybe.get(), player.name());
             } else{
                 playOutHand = true;
             }
@@ -105,11 +105,11 @@ public class Session {
     private void determineOutcome(Hand dealerHand) {
         for (var player: players){
             for (var hand: player.bustedHands){
-                incrementOutcome(Outcome.DEALER_WIN);
+                incrementOutcome(Outcome.DEALER_WIN, player.name());
                 player.subtractFromPayroll(hand.betSize());
             }
             for (var hand: player.surrenderedHands){
-                incrementOutcome(Outcome.DEALER_WIN);
+                incrementOutcome(Outcome.DEALER_WIN, player.name());
                 player.subtractFromPayroll(hand.betSize() / 2);
             }
             for (var hand: player.comparableHands()){
@@ -120,13 +120,15 @@ public class Session {
                     case PUSH -> {}
                     case PLAYER_BLACKJACK -> throw new IllegalStateException("Should not be possible");
                 }
-                incrementOutcome(compare);
+                incrementOutcome(compare, player.name());
             }
         }
     }
 
 
-    private void incrementOutcome(Outcome compare) {
-        outcomes.put(compare, outcomes.getOrDefault(compare, 0L) + 1);
+    private void incrementOutcome(Outcome compare, String playerName) {
+        outcomes.putIfAbsent(playerName, new HashMap<>());
+        var playerOutcomeMap = outcomes.get(playerName);
+        playerOutcomeMap.put(compare, playerOutcomeMap.getOrDefault(compare, 0L) + 1);
     }
 }
