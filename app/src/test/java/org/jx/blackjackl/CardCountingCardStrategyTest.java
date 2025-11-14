@@ -94,6 +94,21 @@ public class CardCountingCardStrategyTest {
         assertHardActionByCount(9, 7, 3, Action.DOUBLE, 2, Action.HIT);
     }
 
+    @Test
+    void canHandleInitial10AgainstDealer10(){
+        assertHardActionByCount(10, 10, 4, Action.DOUBLE, 3, Action.HIT);
+    }
+
+    @Test
+    void canHandleInitial10AgainstDealer11(){
+        assertHardActionByCount(10, 11, 4, Action.DOUBLE, 3, Action.HIT);
+    }
+
+    @Test
+    void canHandleInitial11AgainstDealer11(){
+        assertHardActionByCount(11, 11, 1, Action.DOUBLE, 0, Action.HIT);
+    }
+
     private void assertHardActionByCount(int handTotal, int dealerCard,
                                           int count1, Action expectedAction1, int count2, Action expectedAction2) {
         var cardCounter = new SettableCardCounter();

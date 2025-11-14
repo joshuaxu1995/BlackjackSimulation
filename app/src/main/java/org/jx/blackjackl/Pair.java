@@ -139,10 +139,20 @@ record Pair(Hand hand, int dealer, boolean surrenderAllowed){
                 if (dealer <= 9){
                     return Action.DOUBLE;
                 }
+                //TODO: TEST
+                if (dealer == 10 && countIsGreaterThanEqual(trueCountOptional, 4)){
+                    return Action.DOUBLE;
+                }
+                if (dealer == 11 && countIsGreaterThanEqual(trueCountOptional, 4)){
+                    return Action.DOUBLE;
+                }
                 return Action.HIT;
             }
             if (playerSum == 11){
                 if (dealer <= 10){
+                    return Action.DOUBLE;
+                }
+                if (dealer == 11 && countIsGreaterThanEqual(trueCountOptional, 1)){
                     return Action.DOUBLE;
                 }
                 return Action.HIT;
