@@ -61,6 +61,12 @@ record Pair(Hand hand, int dealer, boolean surrenderAllowed){
             }
             return Optional.of(Action.HIT);
         }
+        if (playerSum == 16 && dealer == 9){
+            if (countIsGreaterThanEqual(trueCount, 5)){
+                return Optional.of(Action.STAND);
+            }
+            return Optional.of(Action.HIT);
+        }
         if (playerSum == 15 && dealer == 10){
             if (countIsGreaterThanEqual(trueCount, 4)){
                 return Optional.of(Action.STAND);

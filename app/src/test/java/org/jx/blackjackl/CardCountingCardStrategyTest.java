@@ -39,6 +39,11 @@ public class CardCountingCardStrategyTest {
     }
 
     @Test
+    void canHandle16AgainstDealer9(){
+        assertHardActionByCount(16, 9, 5, Action.STAND, 4, Action.HIT);
+    }
+
+    @Test
     void canHandle15AgainstDealer10(){
         assertHardActionByCount(15, 10, 4, Action.STAND, 3, Action.HIT);
     }
@@ -47,7 +52,6 @@ public class CardCountingCardStrategyTest {
     void canHandle12AgainstDealer3(){
         assertHardActionByCount(12, 3, 2, Action.STAND, 1, Action.HIT);
     } 
-
 
     @Test
     void canHandle12AgainstDealer2(){
