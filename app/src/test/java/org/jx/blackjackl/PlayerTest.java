@@ -61,7 +61,7 @@ public class PlayerTest {
 
     @Test
     void canSurrenderHand(){
-        player.replaceHand(shared.sixteenHand());
+        player.replaceHand(shared.sixteenHand(2));
         var revealer = new TestDeckRevealer(List.of(shared.card(Rank.JACK)));
         player.playHand(revealer, 10);
         assertEquals(1, player.surrenderedHands.size());

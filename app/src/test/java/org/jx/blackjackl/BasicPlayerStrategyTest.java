@@ -18,10 +18,6 @@ public class BasicPlayerStrategyTest {
 
     private BasicCardStrategy strategy;
 
-    private static Hand splitHand(Rank rank){
-        return new Hand(5, List.of(card(rank), card(rank)));
-    }
-
     private static Hand acePairHand(Rank rank){
         return new Hand(5, List.of(card(ACE), card(rank)));
     }
@@ -199,122 +195,122 @@ public class BasicPlayerStrategyTest {
 
     @Test
     void shouldAlwaysSplitEightsAces(){
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.EIGHT), 2));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.EIGHT), 3));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.EIGHT), 4));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.EIGHT),5));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.EIGHT), 6));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.EIGHT), 7));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.EIGHT), 8));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.EIGHT), 9));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.EIGHT), 10));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.EIGHT), 11));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.EIGHT), 2));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.EIGHT), 3));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.EIGHT), 4));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.EIGHT),5));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.EIGHT), 6));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.EIGHT), 7));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.EIGHT), 8));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.EIGHT), 9));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.EIGHT), 10));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.EIGHT), 11));
 
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.ACE), 2));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.ACE), 3));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.ACE), 4));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.ACE),5));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.ACE), 6));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.ACE), 7));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.ACE), 8));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.ACE), 9));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.ACE), 10));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.ACE), 11));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.ACE), 2));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.ACE), 3));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.ACE), 4));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.ACE),5));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.ACE), 6));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.ACE), 7));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.ACE), 8));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.ACE), 9));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.ACE), 10));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.ACE), 11));
     }
 
     @Test
     void shouldNeverSplitTens(){
-        assertEquals(Action.STAND, strategy.getAction(splitHand(Rank.TEN), 2));
-        assertEquals(Action.STAND, strategy.getAction(splitHand(Rank.TEN), 3));
-        assertEquals(Action.STAND, strategy.getAction(splitHand(Rank.TEN), 4));
-        assertEquals(Action.STAND, strategy.getAction(splitHand(Rank.TEN),5));
-        assertEquals(Action.STAND, strategy.getAction(splitHand(Rank.TEN), 6));
-        assertEquals(Action.STAND, strategy.getAction(splitHand(Rank.TEN), 7));
-        assertEquals(Action.STAND, strategy.getAction(splitHand(Rank.TEN), 8));
-        assertEquals(Action.STAND, strategy.getAction(splitHand(Rank.TEN), 9));
-        assertEquals(Action.STAND, strategy.getAction(splitHand(Rank.TEN), 10));
-        assertEquals(Action.STAND, strategy.getAction(splitHand(Rank.TEN), 11));
+        assertEquals(Action.STAND, strategy.getAction(shared.splitHand(Rank.TEN), 2));
+        assertEquals(Action.STAND, strategy.getAction(shared.splitHand(Rank.TEN), 3));
+        assertEquals(Action.STAND, strategy.getAction(shared.splitHand(Rank.TEN), 4));
+        assertEquals(Action.STAND, strategy.getAction(shared.splitHand(Rank.TEN),5));
+        assertEquals(Action.STAND, strategy.getAction(shared.splitHand(Rank.TEN), 6));
+        assertEquals(Action.STAND, strategy.getAction(shared.splitHand(Rank.TEN), 7));
+        assertEquals(Action.STAND, strategy.getAction(shared.splitHand(Rank.TEN), 8));
+        assertEquals(Action.STAND, strategy.getAction(shared.splitHand(Rank.TEN), 9));
+        assertEquals(Action.STAND, strategy.getAction(shared.splitHand(Rank.TEN), 10));
+        assertEquals(Action.STAND, strategy.getAction(shared.splitHand(Rank.TEN), 11));
     }
 
     @Test
     void canHandleOtherSplits(){
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.TWO), 2));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.TWO), 3));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.TWO), 4));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.TWO),5));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.TWO), 6));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.TWO), 7));
-        assertEquals(Action.HIT, strategy.getAction(splitHand(Rank.TWO), 8));
-        assertEquals(Action.HIT, strategy.getAction(splitHand(Rank.TWO), 9));
-        assertEquals(Action.HIT, strategy.getAction(splitHand(Rank.TWO), 10));
-        assertEquals(Action.HIT, strategy.getAction(splitHand(Rank.TWO), 11));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.TWO), 2));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.TWO), 3));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.TWO), 4));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.TWO),5));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.TWO), 6));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.TWO), 7));
+        assertEquals(Action.HIT, strategy.getAction(shared.splitHand(Rank.TWO), 8));
+        assertEquals(Action.HIT, strategy.getAction(shared.splitHand(Rank.TWO), 9));
+        assertEquals(Action.HIT, strategy.getAction(shared.splitHand(Rank.TWO), 10));
+        assertEquals(Action.HIT, strategy.getAction(shared.splitHand(Rank.TWO), 11));
 
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.THREE), 2));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.THREE), 3));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.THREE), 4));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.THREE),5));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.THREE), 6));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.THREE), 7));
-        assertEquals(Action.HIT, strategy.getAction(splitHand(Rank.THREE), 8));
-        assertEquals(Action.HIT, strategy.getAction(splitHand(Rank.THREE), 9));
-        assertEquals(Action.HIT, strategy.getAction(splitHand(Rank.THREE), 10));
-        assertEquals(Action.HIT, strategy.getAction(splitHand(Rank.THREE), 11));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.THREE), 2));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.THREE), 3));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.THREE), 4));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.THREE),5));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.THREE), 6));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.THREE), 7));
+        assertEquals(Action.HIT, strategy.getAction(shared.splitHand(Rank.THREE), 8));
+        assertEquals(Action.HIT, strategy.getAction(shared.splitHand(Rank.THREE), 9));
+        assertEquals(Action.HIT, strategy.getAction(shared.splitHand(Rank.THREE), 10));
+        assertEquals(Action.HIT, strategy.getAction(shared.splitHand(Rank.THREE), 11));
 
 
-        assertEquals(Action.HIT, strategy.getAction(splitHand(Rank.FOUR), 2));
-        assertEquals(Action.HIT, strategy.getAction(splitHand(Rank.FOUR), 3));
-        assertEquals(Action.HIT, strategy.getAction(splitHand(Rank.FOUR), 4));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.FOUR),5));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.FOUR), 6));
-        assertEquals(Action.HIT, strategy.getAction(splitHand(Rank.FOUR), 7));
-        assertEquals(Action.HIT, strategy.getAction(splitHand(Rank.FOUR), 8));
-        assertEquals(Action.HIT, strategy.getAction(splitHand(Rank.FOUR), 9));
-        assertEquals(Action.HIT, strategy.getAction(splitHand(Rank.FOUR), 10));
-        assertEquals(Action.HIT, strategy.getAction(splitHand(Rank.FOUR), 11));
+        assertEquals(Action.HIT, strategy.getAction(shared.splitHand(Rank.FOUR), 2));
+        assertEquals(Action.HIT, strategy.getAction(shared.splitHand(Rank.FOUR), 3));
+        assertEquals(Action.HIT, strategy.getAction(shared.splitHand(Rank.FOUR), 4));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.FOUR),5));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.FOUR), 6));
+        assertEquals(Action.HIT, strategy.getAction(shared.splitHand(Rank.FOUR), 7));
+        assertEquals(Action.HIT, strategy.getAction(shared.splitHand(Rank.FOUR), 8));
+        assertEquals(Action.HIT, strategy.getAction(shared.splitHand(Rank.FOUR), 9));
+        assertEquals(Action.HIT, strategy.getAction(shared.splitHand(Rank.FOUR), 10));
+        assertEquals(Action.HIT, strategy.getAction(shared.splitHand(Rank.FOUR), 11));
 
-        assertEquals(Action.DOUBLE, strategy.getAction(splitHand(Rank.FIVE), 2));
-        assertEquals(Action.DOUBLE, strategy.getAction(splitHand(Rank.FIVE), 3));
-        assertEquals(Action.DOUBLE, strategy.getAction(splitHand(Rank.FIVE), 4));
-        assertEquals(Action.DOUBLE, strategy.getAction(splitHand(Rank.FIVE),5));
-        assertEquals(Action.DOUBLE, strategy.getAction(splitHand(Rank.FIVE), 6));
-        assertEquals(Action.DOUBLE, strategy.getAction(splitHand(Rank.FIVE), 7));
-        assertEquals(Action.DOUBLE, strategy.getAction(splitHand(Rank.FIVE), 8));
-        assertEquals(Action.DOUBLE, strategy.getAction(splitHand(Rank.FIVE), 9));
-        assertEquals(Action.HIT, strategy.getAction(splitHand(Rank.FIVE), 10));
-        assertEquals(Action.HIT, strategy.getAction(splitHand(Rank.FIVE), 11));
+        assertEquals(Action.DOUBLE, strategy.getAction(shared.splitHand(Rank.FIVE), 2));
+        assertEquals(Action.DOUBLE, strategy.getAction(shared.splitHand(Rank.FIVE), 3));
+        assertEquals(Action.DOUBLE, strategy.getAction(shared.splitHand(Rank.FIVE), 4));
+        assertEquals(Action.DOUBLE, strategy.getAction(shared.splitHand(Rank.FIVE),5));
+        assertEquals(Action.DOUBLE, strategy.getAction(shared.splitHand(Rank.FIVE), 6));
+        assertEquals(Action.DOUBLE, strategy.getAction(shared.splitHand(Rank.FIVE), 7));
+        assertEquals(Action.DOUBLE, strategy.getAction(shared.splitHand(Rank.FIVE), 8));
+        assertEquals(Action.DOUBLE, strategy.getAction(shared.splitHand(Rank.FIVE), 9));
+        assertEquals(Action.HIT, strategy.getAction(shared.splitHand(Rank.FIVE), 10));
+        assertEquals(Action.HIT, strategy.getAction(shared.splitHand(Rank.FIVE), 11));
 
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.SIX), 2));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.SIX), 3));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.SIX), 4));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.SIX),5));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.SIX), 6));
-        assertEquals(Action.HIT, strategy.getAction(splitHand(Rank.SIX), 7));
-        assertEquals(Action.HIT, strategy.getAction(splitHand(Rank.SIX), 8));
-        assertEquals(Action.HIT, strategy.getAction(splitHand(Rank.SIX), 9));
-        assertEquals(Action.HIT, strategy.getAction(splitHand(Rank.SIX), 10));
-        assertEquals(Action.HIT, strategy.getAction(splitHand(Rank.SIX), 11));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.SIX), 2));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.SIX), 3));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.SIX), 4));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.SIX),5));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.SIX), 6));
+        assertEquals(Action.HIT, strategy.getAction(shared.splitHand(Rank.SIX), 7));
+        assertEquals(Action.HIT, strategy.getAction(shared.splitHand(Rank.SIX), 8));
+        assertEquals(Action.HIT, strategy.getAction(shared.splitHand(Rank.SIX), 9));
+        assertEquals(Action.HIT, strategy.getAction(shared.splitHand(Rank.SIX), 10));
+        assertEquals(Action.HIT, strategy.getAction(shared.splitHand(Rank.SIX), 11));
 
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.SEVEN), 2));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.SEVEN), 3));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.SEVEN), 4));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.SEVEN),5));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.SEVEN), 6));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.SEVEN), 7));
-        assertEquals(Action.HIT, strategy.getAction(splitHand(Rank.SEVEN), 8));
-        assertEquals(Action.HIT, strategy.getAction(splitHand(Rank.SEVEN), 9));
-        assertEquals(Action.HIT, strategy.getAction(splitHand(Rank.SEVEN), 10));
-        assertEquals(Action.HIT, strategy.getAction(splitHand(Rank.SEVEN), 11));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.SEVEN), 2));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.SEVEN), 3));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.SEVEN), 4));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.SEVEN),5));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.SEVEN), 6));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.SEVEN), 7));
+        assertEquals(Action.HIT, strategy.getAction(shared.splitHand(Rank.SEVEN), 8));
+        assertEquals(Action.HIT, strategy.getAction(shared.splitHand(Rank.SEVEN), 9));
+        assertEquals(Action.HIT, strategy.getAction(shared.splitHand(Rank.SEVEN), 10));
+        assertEquals(Action.HIT, strategy.getAction(shared.splitHand(Rank.SEVEN), 11));
 
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.NINE), 2));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.NINE), 3));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.NINE), 4));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.NINE),5));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.NINE), 6));
-        assertEquals(Action.STAND, strategy.getAction(splitHand(Rank.NINE), 7));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.NINE), 8));
-        assertEquals(Action.SPLIT, strategy.getAction(splitHand(Rank.NINE), 9));
-        assertEquals(Action.STAND, strategy.getAction(splitHand(Rank.NINE), 10));
-        assertEquals(Action.STAND, strategy.getAction(splitHand(Rank.NINE), 11));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.NINE), 2));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.NINE), 3));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.NINE), 4));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.NINE),5));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.NINE), 6));
+        assertEquals(Action.STAND, strategy.getAction(shared.splitHand(Rank.NINE), 7));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.NINE), 8));
+        assertEquals(Action.SPLIT, strategy.getAction(shared.splitHand(Rank.NINE), 9));
+        assertEquals(Action.STAND, strategy.getAction(shared.splitHand(Rank.NINE), 10));
+        assertEquals(Action.STAND, strategy.getAction(shared.splitHand(Rank.NINE), 11));
     }
 
     @Test

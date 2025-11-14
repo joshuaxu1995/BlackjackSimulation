@@ -1,29 +1,124 @@
 package org.jx.blackjackl;
+import java.util.Optional;
+
 import org.jx.blackjackl.Hand.Type;
 
 record Pair(Hand hand, int dealer, boolean surrenderAllowed){
-    Action toAction(){
-        if (hand.canAction(Action.SPLIT)){
-            return new SplitPair(hand.ranks().getFirst().value, dealer).action();
+    
+    static Action toBasicStrategyAction(Pair pair){
+        if (pair.hand.canAction(Action.SPLIT)){
+            return new SplitPair(pair.hand.ranks().getFirst().value, pair.dealer, Optional.empty()).action();
         }
-        var value = hand.value();
+        var value = pair.hand.value();
         if (value.type() == Type.SOFT){
-            if (hand.ranks().size() == 2){
-                var firstCard = hand.ranks().getFirst().value;
-                var secondCard = hand.ranks().getLast().value;
-                return new InitialAcesPair(Math.min(firstCard, secondCard), dealer).action();
+            if (pair.hand.ranks().size() == 2){
+                var firstCard = pair.hand.ranks().getFirst().value;
+                var secondCard = pair.hand.ranks().getLast().value;
+                return new InitialAcesPair(Math.min(firstCard, secondCard), pair.dealer).action();
             } else{
-                return new AceTripletHand(value.sum(), dealer).action();
+                return new AceTripletHand(value.sum(), pair.dealer).action();
             }
         }
-        if (hand.ranks().size() == 2){
-            return new HardPair(value.sum(), dealer, surrenderAllowed).action();
+        if (pair.hand.ranks().size() == 2){
+            return new HardPair(value.sum(), pair.dealer, pair.surrenderAllowed, Optional.empty()).action();
         } else{
-            return new HardMoreThanPair(value.sum(), dealer).action();
+            return new HardMoreThanPair(value.sum(), pair.dealer).action();
         }
     }
 
-    record HardPair(int playerSum, int dealer, boolean surrenderAllowed){
+
+    static Action cardCountingStrategyAction(Pair pair, int trueCount){
+        if (pair.hand.canAction(Action.SPLIT)){
+            return new SplitPair(pair.hand.ranks().getFirst().value, pair.dealer, Optional.of(trueCount)).action();
+        }
+        var value = pair.hand.value();
+        if (value.type() == Type.SOFT){
+            if (pair.hand.ranks().size() == 2){
+                var firstCard = pair.hand.ranks().getFirst().value;
+                var secondCard = pair.hand.ranks().getLast().value;
+                return new InitialAcesPair(Math.min(firstCard, secondCard), pair.dealer).action();
+            } else{
+                return new AceTripletHand(value.sum(), pair.dealer).action();
+            }
+        }
+        var deviationAction = handleDeviationActionsBasedOffSum(value.sum(), pair.dealer, Optional.of(trueCount));
+        if (deviationAction.isPresent()){
+            return deviationAction.get();
+        }
+        if (pair.hand.ranks().size() == 2){
+            return new HardPair(value.sum(), pair.dealer, pair.surrenderAllowed, Optional.of(trueCount)).action();
+        } else{
+            return new HardMoreThanPair(value.sum(), pair.dealer).action();
+        }
+    }
+
+
+    private static Optional<Action> handleDeviationActionsBasedOffSum(int playerSum, int dealer, Optional<Integer> trueCount){
+        if (playerSum == 16 && dealer == 10){
+            if (countIsGreaterThanEqual(trueCount, 0)){
+                return Optional.of(Action.STAND);
+            }
+            return Optional.of(Action.HIT);
+        }
+        if (playerSum == 16 && dealer == 9){
+            if (countIsGreaterThanEqual(trueCount, 5)){
+                return Optional.of(Action.STAND);
+            }
+            return Optional.of(Action.HIT);
+        }
+        if (playerSum == 15 && dealer == 10){
+            if (countIsGreaterThanEqual(trueCount, 4)){
+                return Optional.of(Action.STAND);
+            }
+            return Optional.of(Action.HIT);
+        }
+        if (playerSum == 12 && dealer == 2){
+            if (countIsGreaterThanEqual(trueCount,3)){
+                return Optional.of(Action.STAND);
+            }
+            return Optional.of(Action.HIT);
+        }
+        if (playerSum == 12 && dealer == 3){
+            if (countIsGreaterThanEqual(trueCount,2)){
+                return Optional.of(Action.STAND);
+            }
+        }
+        if (playerSum == 12 && dealer == 4){
+            if (countIsGreaterThanEqual(trueCount,0)){
+                return Optional.of(Action.STAND);
+            }
+            return Optional.of(Action.HIT);
+        }
+        if (playerSum == 12 && dealer == 5){
+            if (countIsGreaterThanEqual(trueCount,-2)){
+                return Optional.of(Action.STAND);
+            }
+            return Optional.of(Action.HIT);
+        }
+        if (playerSum == 12 && dealer == 6){
+            if (countIsGreaterThanEqual(trueCount,-1)){
+                return Optional.of(Action.STAND);
+            }
+            return Optional.of(Action.HIT);
+        }
+        if (playerSum == 13 && dealer == 2){
+            if (countIsGreaterThanEqual(trueCount,-1)){
+                return Optional.of(Action.STAND);
+            }
+            return Optional.of(Action.HIT);
+        }
+        if (playerSum == 13 && dealer == 3){
+            if (countIsGreaterThanEqual(trueCount,-2)){
+                return Optional.of(Action.STAND);
+            }
+            return Optional.of(Action.HIT);
+        }
+        return Optional.empty();
+    }
+
+
+
+    private record HardPair(int playerSum, int dealer, boolean surrenderAllowed, Optional<Integer> trueCountOptional){
         Action action(){
             if (playerSum <= 8){
                 return Action.HIT;
@@ -32,16 +127,32 @@ record Pair(Hand hand, int dealer, boolean surrenderAllowed){
                 if (dealer >= 3 && dealer <= 6){
                     return Action.DOUBLE;
                 }
+                if (dealer == 2 && countIsGreaterThanEqual(trueCountOptional, 1)){
+                    return Action.DOUBLE;
+                }
+                if (dealer == 7 && countIsGreaterThanEqual(trueCountOptional, 3)){
+                    return Action.DOUBLE;
+                }
                 return Action.HIT;
             }
             if (playerSum == 10){
                 if (dealer <= 9){
                     return Action.DOUBLE;
                 }
+                //TODO: TEST
+                if (dealer == 10 && countIsGreaterThanEqual(trueCountOptional, 4)){
+                    return Action.DOUBLE;
+                }
+                if (dealer == 11 && countIsGreaterThanEqual(trueCountOptional, 4)){
+                    return Action.DOUBLE;
+                }
                 return Action.HIT;
             }
             if (playerSum == 11){
                 if (dealer <= 10){
+                    return Action.DOUBLE;
+                }
+                if (dealer == 11 && countIsGreaterThanEqual(trueCountOptional, 1)){
                     return Action.DOUBLE;
                 }
                 return Action.HIT;
@@ -73,7 +184,7 @@ record Pair(Hand hand, int dealer, boolean surrenderAllowed){
         }
     }
 
-    record HardMoreThanPair(int playerSum, int dealer){
+    private record HardMoreThanPair(int playerSum, int dealer){
         Action action(){
             if (playerSum <= 8){
                 return Action.HIT;
@@ -106,7 +217,7 @@ record Pair(Hand hand, int dealer, boolean surrenderAllowed){
         }
     }
 
-    record InitialAcesPair(int playerNum, int dealerNum) {
+    private record InitialAcesPair(int playerNum, int dealerNum) {
         Action action(){
             if (playerNum == 2 || playerNum == 3){
                 if (dealerNum >= 5 && dealerNum <= 6){
@@ -137,7 +248,7 @@ record Pair(Hand hand, int dealer, boolean surrenderAllowed){
         }
     }
 
-    record AceTripletHand(int sum, int dealerNum){
+    private record AceTripletHand(int sum, int dealerNum){
         Action action(){
             if (sum <= 17){
                 return Action.HIT;
@@ -155,13 +266,29 @@ record Pair(Hand hand, int dealer, boolean surrenderAllowed){
         }
     }
 
+    private static boolean countIsGreaterThanEqual(Optional<Integer> count, int threshold){
+        return count.isPresent() && count.get() >= threshold;
+    }
 
-    record SplitPair(int playerNum, int dealerNum){
+    private static boolean countIsLessThanEqual(Optional<Integer> count, int threshold){
+        return count.isPresent() && count.get() <= threshold;
+    }
+
+    private record SplitPair(int playerNum, int dealerNum, Optional<Integer> cardCount){
         Action action(){
             if (playerNum == 11 || playerNum == 8){
                 return Action.SPLIT;
             }
             if (playerNum == 10){
+                if  (dealerNum == 4 && countIsGreaterThanEqual(cardCount, 6)){   
+                    return Action.SPLIT;
+                }
+                if  (dealerNum == 5 && countIsGreaterThanEqual(cardCount, 5)){       
+                    return Action.SPLIT;
+                }
+                if  (dealerNum == 6 && countIsGreaterThanEqual(cardCount, 4)){   
+                    return Action.SPLIT;
+                }
                 return Action.STAND;
             }
             if (playerNum == 2 || playerNum == 3 || playerNum == 7){

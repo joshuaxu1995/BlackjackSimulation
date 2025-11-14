@@ -59,7 +59,17 @@ public class shared {
     }
 
     static Hand sixteenHand(){
-        return new Hand(5, List.of(card(Rank.SIX), card(Rank.TEN)));
+        return sixteenHand(2);
+    }
+
+    static Hand sixteenHand(int cardCount){
+        if (cardCount == 3){
+            return new Hand(5, List.of(card(Rank.TWO), card(Rank.TWO), card(Rank.TEN)));
+        } else if (cardCount == 2){
+            return new Hand(5, List.of(card(Rank.SIX), card(Rank.TEN)));
+        } else {
+            throw new IllegalArgumentException("Card count must be 2 or 3, got: " + cardCount);
+        }
     }
 
     static Hand seventeenHand(){
@@ -80,5 +90,36 @@ public class shared {
 
     static Hand twentyOneHand(){
         return new Hand(5, List.of(card(Rank.SEVEN), card(Rank.TEN), card(Rank.FOUR)));
+    }
+
+    static Hand handByValue(int value){
+        return handByValue(value, 2);
+    }   
+
+    static Hand handByValue(int value, int cardCount){
+        return switch (value) {
+            case 5 -> fiveHand();
+            case 6 -> sixHand();
+            case 7 -> sevenHand();
+            case 8 -> eightHand();
+            case 9 -> nineHand();
+            case 10 -> tenHand();
+            case 11 -> elevenHand();
+            case 12 -> twelveHand();
+            case 13 -> thirteenHand();
+            case 14 -> fourteenHand();
+            case 15 -> fifteenHand();
+            case 16 -> sixteenHand(cardCount);
+            case 17 -> seventeenHand();
+            case 18 -> eighteenHand();
+            case 19 -> nineteenHand();
+            case 20 -> twentyHand();
+            case 21 -> twentyOneHand();
+            default -> throw new IllegalArgumentException("Hand value must be between 5 and 21, got: " + value);
+        };
+    }
+
+    static Hand splitHand(Rank rank){
+        return new Hand(5, List.of(card(rank), card(rank)));
     }
 }
