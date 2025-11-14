@@ -81,4 +81,8 @@ public class shared {
     static Hand twentyOneHand(){
         return new Hand(5, List.of(card(Rank.SEVEN), card(Rank.TEN), card(Rank.FOUR)));
     }
+
+    static Hand splitHand(Rank rank){
+        return new Hand(5, List.of(card(rank), card(rank)));
+    }
 }

@@ -1,7 +1,9 @@
 package org.jx.blackjackl;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.jx.blackjackl.shared.*;
 
 import org.junit.jupiter.api.Test;
 
@@ -14,5 +16,35 @@ public class CardCountingCardStrategyTest {
         assertFalse(strategy.shouldTakeInsurance());
         cardCounter.count = 3;
         assertTrue(strategy.shouldTakeInsurance());
+    }
+
+    @Test
+    void canHandleSplitsForTensAgainstFours(){
+        assertSplitActionByCount(Rank.TEN, 4, 6, Action.SPLIT, 5, Action.STAND);
+    }
+
+    @Test
+    void canHandleSplitsForTensAgainstFives(){
+        assertSplitActionByCount(Rank.TEN, 5, 5, Action.SPLIT, 4, Action.STAND);
+    }
+
+    @Test
+    void canHandleSplitsForTensAgainstSixes(){
+        assertSplitActionByCount(Rank.TEN, 6, 4, Action.SPLIT, 3, Action.STAND);
+    }
+
+    private void assertSplitActionByCount(Rank rank, int dealerCard,
+                                          int count1, Action expectedAction1,
+                                          int count2, Action expectedAction2) {
+        var cardCounter = new SettableCardCounter();
+        CardCountingCardStrategy strategy = new CardCountingCardStrategy(false, cardCounter);
+
+        cardCounter.count = count1;
+        var action = strategy.getAction(shared.splitHand(rank), dealerCard);
+        assertEquals(expectedAction1, action);
+
+        cardCounter.count = count2;
+        action = strategy.getAction(shared.splitHand(rank), dealerCard);
+        assertEquals(expectedAction2, action);
     }
 }

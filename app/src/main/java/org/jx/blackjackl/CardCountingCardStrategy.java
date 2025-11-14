@@ -18,6 +18,6 @@ public class CardCountingCardStrategy implements CardStrategy{
     @Override
     public Action getAction(Hand hand, int dealerNum){
         var pair = new Pair(hand, dealerNum, surrenderAllowed);
-        return Pair.toBasicStrategyAction(pair);
+        return Pair.cardCountingStrategyAction(pair, cardCounter.getTrueCount());
     }
 }

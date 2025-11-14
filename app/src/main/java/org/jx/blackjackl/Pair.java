@@ -7,7 +7,7 @@ record Pair(Hand hand, int dealer, boolean surrenderAllowed){
     
     static Action toBasicStrategyAction(Pair pair){
         if (pair.hand.canAction(Action.SPLIT)){
-            return new SplitPair(pair.hand.ranks().getFirst().value, pair.dealer).action();
+            return new SplitPair(pair.hand.ranks().getFirst().value, pair.dealer, Optional.empty()).action();
         }
         var value = pair.hand.value();
         if (value.type() == Type.SOFT){
@@ -25,6 +25,29 @@ record Pair(Hand hand, int dealer, boolean surrenderAllowed){
             return new HardMoreThanPair(value.sum(), pair.dealer).action();
         }
     }
+
+
+    static Action cardCountingStrategyAction(Pair pair, int trueCount){
+        if (pair.hand.canAction(Action.SPLIT)){
+            return new SplitPair(pair.hand.ranks().getFirst().value, pair.dealer, Optional.of(trueCount)).action();
+        }
+        var value = pair.hand.value();
+        if (value.type() == Type.SOFT){
+            if (pair.hand.ranks().size() == 2){
+                var firstCard = pair.hand.ranks().getFirst().value;
+                var secondCard = pair.hand.ranks().getLast().value;
+                return new InitialAcesPair(Math.min(firstCard, secondCard), pair.dealer).action();
+            } else{
+                return new AceTripletHand(value.sum(), pair.dealer).action();
+            }
+        }
+        if (pair.hand.ranks().size() == 2){
+            return new HardPair(value.sum(), pair.dealer, pair.surrenderAllowed).action();
+        } else{
+            return new HardMoreThanPair(value.sum(), pair.dealer).action();
+        }
+    }
+
 
     private record HardPair(int playerSum, int dealer, boolean surrenderAllowed){
         Action action(){
@@ -158,13 +181,26 @@ record Pair(Hand hand, int dealer, boolean surrenderAllowed){
         }
     }
 
+    private static boolean countIsGreaterThanEqual(Optional<Integer> count, int threshold){
+        return count.isPresent() && count.get() >= threshold;
+    }
 
-    private record SplitPair(int playerNum, int dealerNum){
+    private record SplitPair(int playerNum, int dealerNum, Optional<Integer> cardCount){
         Action action(){
             if (playerNum == 11 || playerNum == 8){
                 return Action.SPLIT;
             }
             if (playerNum == 10){
+                //TODO: TEST ALL CASES BELOW
+                if  (dealerNum == 4 && countIsGreaterThanEqual(cardCount, 6)){   
+                    return Action.SPLIT;
+                }
+                if  (dealerNum == 5 && countIsGreaterThanEqual(cardCount, 5)){       
+                    return Action.SPLIT;
+                }
+                if  (dealerNum == 6 && countIsGreaterThanEqual(cardCount, 4)){   
+                    return Action.SPLIT;
+                }
                 return Action.STAND;
             }
             if (playerNum == 2 || playerNum == 3 || playerNum == 7){
