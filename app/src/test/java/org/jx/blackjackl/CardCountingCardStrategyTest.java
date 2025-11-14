@@ -34,24 +34,31 @@ public class CardCountingCardStrategyTest {
     }
 
     @Test
-    void canHandleTwoCard16AgainstDealer10(){
-        assertHardActionByCount(16, 10, 2, 0, Action.HIT, -1, Action.STAND);
+    void canHandle16AgainstDealer10(){
+        assertHardActionByCount(16, 10, 0, Action.STAND, -1, Action.HIT);
     }
 
     @Test
-    void canHandleThreeCard16AgainstDealer10(){
-        assertHardActionByCount(16, 10, 3, 0, Action.HIT, -1, Action.STAND);
+    void canHandle15AgainstDealer10(){
+        assertHardActionByCount(15, 10, 4, Action.STAND, 3, Action.HIT);
     }
 
-    private void assertHardActionByCount(int handTotal, int dealerCard, int cardCount,
+    @Test
+    void canHandle12AgainstDealer3(){
+        assertHardActionByCount(12, 3, 2, Action.STAND, 1, Action.HIT);
+    } 
+
+
+
+    private void assertHardActionByCount(int handTotal, int dealerCard,
                                           int count1, Action expectedAction1, int count2, Action expectedAction2) {
         var cardCounter = new SettableCardCounter();
         CardCountingCardStrategy strategy = new CardCountingCardStrategy(false, cardCounter);
         cardCounter.count = count1;
-        var action = strategy.getAction(shared.handByValue(handTotal, cardCount), dealerCard);
+        var action = strategy.getAction(shared.handByValue(handTotal), dealerCard);
         assertEquals(expectedAction1, action);
         cardCounter.count = count2;
-        action = strategy.getAction(shared.handByValue(handTotal, cardCount), dealerCard);
+        action = strategy.getAction(shared.handByValue(handTotal), dealerCard);
         assertEquals(expectedAction2, action);
     }
 
