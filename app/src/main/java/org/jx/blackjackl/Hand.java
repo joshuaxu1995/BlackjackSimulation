@@ -146,10 +146,4 @@ public class Hand {
     public List<Rank> ranks(){
         return cards.stream().map(Card::rank).toList();
     }
-
-    //TODO: Test
-    @Override
-    public String toString(){
-        return String.join(" ", cards.toString());
-    }
 }

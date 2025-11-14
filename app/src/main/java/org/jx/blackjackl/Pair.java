@@ -269,10 +269,6 @@ record Pair(Hand hand, int dealer, boolean surrenderAllowed){
         return count.isPresent() && count.get() >= threshold;
     }
 
-    private static boolean countIsLessThanEqual(Optional<Integer> count, int threshold){
-        return count.isPresent() && count.get() <= threshold;
-    }
-
     private record SplitPair(int playerNum, int dealerNum, Optional<Integer> cardCount){
         Action action(){
             if (playerNum == 11 || playerNum == 8){

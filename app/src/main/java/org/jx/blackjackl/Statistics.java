@@ -2,6 +2,8 @@ package org.jx.blackjackl;
 
 public class Statistics {
 
+    private Statistics() {}
+
     static double winRatio(double start, double end, double roundSize, double totalRounds){
         var difference = (end - start) / roundSize;
         var evenAmount = (totalRounds - Math.abs(difference)) / 2;

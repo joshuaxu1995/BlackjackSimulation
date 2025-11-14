@@ -2,6 +2,8 @@ package org.jx.blackjackl;
 
 public class OutcomeComparison{
 
+    private OutcomeComparison() {}
+
     public static Outcome noBjCompare(Hand dealerHand, Hand playerHand){
         if (dealerHand.busted()){
             return Outcome.PLAYER_WIN;
