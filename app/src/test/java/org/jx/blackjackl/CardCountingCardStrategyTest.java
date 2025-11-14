@@ -49,6 +49,37 @@ public class CardCountingCardStrategyTest {
     } 
 
 
+    @Test
+    void canHandle12AgainstDealer2(){
+        assertHardActionByCount(12, 2, 3, Action.STAND, 2, Action.HIT);
+    } 
+
+    @Test
+    void canHandle12AgainstDealer4(){
+        assertHardActionByCount(12, 4, 0, Action.STAND, -1, Action.HIT);
+    } 
+
+
+    @Test
+    void canHandle12AgainstDealer5(){
+        assertHardActionByCount(12, 5, -2, Action.STAND, -3, Action.HIT);
+    } 
+
+    @Test
+    void canHandle12AgainstDealer6(){
+        assertHardActionByCount(12, 6, -1, Action.STAND, -2, Action.HIT);
+    } 
+
+    @Test
+    void canHandle13AgainstDealer2(){
+        assertHardActionByCount(13, 2, -1, Action.STAND, -2, Action.HIT);
+    } 
+
+    @Test
+    void canHandle13AgainstDealer3(){
+        assertHardActionByCount(13, 3, -2, Action.STAND, -3, Action.HIT);
+    } 
+
 
     private void assertHardActionByCount(int handTotal, int dealerCard,
                                           int count1, Action expectedAction1, int count2, Action expectedAction2) {

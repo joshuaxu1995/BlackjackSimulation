@@ -20,9 +20,9 @@ record Pair(Hand hand, int dealer, boolean surrenderAllowed){
             }
         }
         if (pair.hand.ranks().size() == 2){
-            return new HardPair(value.sum(), pair.dealer, pair.surrenderAllowed, Optional.empty()).action();
+            return new HardPair(value.sum(), pair.dealer, pair.surrenderAllowed).action();
         } else{
-            return new HardMoreThanPair(value.sum(), pair.dealer, Optional.empty()).action();
+            return new HardMoreThanPair(value.sum(), pair.dealer).action();
         }
     }
 
@@ -46,9 +46,9 @@ record Pair(Hand hand, int dealer, boolean surrenderAllowed){
             return deviationAction.get();
         }
         if (pair.hand.ranks().size() == 2){
-            return new HardPair(value.sum(), pair.dealer, pair.surrenderAllowed, Optional.of(trueCount)).action();
+            return new HardPair(value.sum(), pair.dealer, pair.surrenderAllowed).action();
         } else{
-            return new HardMoreThanPair(value.sum(), pair.dealer, Optional.of(trueCount)).action();
+            return new HardMoreThanPair(value.sum(), pair.dealer).action();
         }
     }
 
@@ -113,7 +113,7 @@ record Pair(Hand hand, int dealer, boolean surrenderAllowed){
 
 
 
-    private record HardPair(int playerSum, int dealer, boolean surrenderAllowed, Optional<Integer> trueCount){
+    private record HardPair(int playerSum, int dealer, boolean surrenderAllowed){
         Action action(){
             if (playerSum <= 8){
                 return Action.HIT;
@@ -146,9 +146,6 @@ record Pair(Hand hand, int dealer, boolean surrenderAllowed){
                 if (dealer >= 2 && dealer <= 6){
                     return Action.STAND;
                 }
-                if (dealer == 10 && countIsLessThanEqual(trueCount, -1)){
-                    return Action.STAND;
-                }
                 if (this.surrenderAllowed){
                     if (playerSum == 16 && dealer >= 9 && dealer <= 11){
                         return Action.SURRENDER;
@@ -166,7 +163,7 @@ record Pair(Hand hand, int dealer, boolean surrenderAllowed){
         }
     }
 
-    private record HardMoreThanPair(int playerSum, int dealer, Optional<Integer> trueCount){
+    private record HardMoreThanPair(int playerSum, int dealer){
         Action action(){
             if (playerSum <= 8){
                 return Action.HIT;
@@ -188,9 +185,6 @@ record Pair(Hand hand, int dealer, boolean surrenderAllowed){
             }
             if (playerSum >= 13 && playerSum <= 16){
                 if (dealer >= 2 && dealer <= 6){
-                    return Action.STAND;
-                }
-                if (dealer == 10 && countIsLessThanEqual(trueCount, -1)){
                     return Action.STAND;
                 }
                 return Action.HIT;
