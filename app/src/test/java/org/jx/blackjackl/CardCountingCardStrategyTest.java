@@ -33,6 +33,28 @@ public class CardCountingCardStrategyTest {
         assertSplitActionByCount(Rank.TEN, 6, 4, Action.SPLIT, 3, Action.STAND);
     }
 
+    @Test
+    void canHandleTwoCard16AgainstDealer10(){
+        assertHardActionByCount(16, 10, 2, 0, Action.HIT, -1, Action.STAND);
+    }
+
+    @Test
+    void canHandleThreeCard16AgainstDealer10(){
+        assertHardActionByCount(16, 10, 3, 0, Action.HIT, -1, Action.STAND);
+    }
+
+    private void assertHardActionByCount(int handTotal, int dealerCard, int cardCount,
+                                          int count1, Action expectedAction1, int count2, Action expectedAction2) {
+        var cardCounter = new SettableCardCounter();
+        CardCountingCardStrategy strategy = new CardCountingCardStrategy(false, cardCounter);
+        cardCounter.count = count1;
+        var action = strategy.getAction(shared.handByValue(handTotal, cardCount), dealerCard);
+        assertEquals(expectedAction1, action);
+        cardCounter.count = count2;
+        action = strategy.getAction(shared.handByValue(handTotal, cardCount), dealerCard);
+        assertEquals(expectedAction2, action);
+    }
+
     private void assertSplitActionByCount(Rank rank, int dealerCard,
                                           int count1, Action expectedAction1,
                                           int count2, Action expectedAction2) {
