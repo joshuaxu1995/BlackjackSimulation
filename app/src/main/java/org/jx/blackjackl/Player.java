@@ -68,7 +68,14 @@ public class Player implements HandPlayer {
         while (!remainingHands.isEmpty()) {
             var currentHand = remainingHands.peek();
             var action = playerStrategy.getAction(currentHand, dealerNum);
+            if (action == Action.SPLIT){
+                System.out.println("Throw breakpoint here. TODO: Remove statement later");
+            }
+            System.out.println("Current hand: " + currentHand.ranks() + " and dealer num: " + dealerNum + " and action: " + action);
             var result = currentHand.takeAction(action, deck);
+            //TODO: Remove this line.
+            // if (action == Action.STAND){
+            // }
             actionCounts.put(action, actionCounts.getOrDefault(action, 0L) + 1);
             if (result.isPresent()){
                 remainingHands.add(result.get());

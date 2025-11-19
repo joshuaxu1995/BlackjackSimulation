@@ -15,19 +15,24 @@ public class App {
         var configurationRules = new ConfigurationRules(1.5, true, 0.75, 6, true);
         int startingPayroll = 1_000_000;
         var cardCounter = new PlusMinusOneCardCounter(configurationRules.numberDecks());
-        var player1 = new Player("Jimmy", startingPayroll, new BasicCardStrategy(configurationRules.canSurrender()), new FlatBettingStrategy(5));
+        var player1 = new Player("DumbJimmy", startingPayroll, new BasicCardStrategy(configurationRules.canSurrender()), new FlatBettingStrategy(5));
         var player2 = new Player("SmartJimmy", startingPayroll, new CardCountingCardStrategy(configurationRules.canSurrender(), cardCounter), new ConservativeCardCountingBettingStrategy(5, cardCounter));
-        var session = new Session(List.of(player1, player2), configurationRules, Deck.initializeDeck(configurationRules.numberDecks(), configurationRules.deckPenetration(), cardCounter));
-        int numberRounds = 1_000_000;
+        var player3 = new Player("DeviationTypeJimmy", startingPayroll, new CardCountingCardStrategy(configurationRules.canSurrender(), cardCounter), new FlatBettingStrategy(5));
+        var player4 = new Player("RiskyJimmy", startingPayroll, new BasicCardStrategy(configurationRules.canSurrender()), new ConservativeCardCountingBettingStrategy(5, cardCounter));
+        var session = new Session(List.of(player1), configurationRules, Deck.initializeDeck(configurationRules.numberDecks(), configurationRules.deckPenetration(), cardCounter));
+        int numberRounds = 1_000_0; // TODO: Change back to 1_000_000
         session.playRounds(numberRounds);
         printPlayerStats(player1, session.outcomes.get(player1.name()), startingPayroll, numberRounds);
         printPlayerStats(player2, session.outcomes.get(player2.name()), startingPayroll, numberRounds);
+        printPlayerStats(player3, session.outcomes.get(player3.name()), startingPayroll, numberRounds);
+        printPlayerStats(player4, session.outcomes.get(player4.name()), startingPayroll, numberRounds);
     }
 
     private static void printPlayerStats(Player player, Map<Outcome, Long> playerOutcomes, int startingPayroll, int numberRounds){
         double finalPayroll = player.getPayroll();
+        System.out.println("NEW PLAYER: " + player.name());
         System.out.println("Final payroll: " + finalPayroll + " and hands played: " + player.handsPlayed + " and action counts: " + player.actionCounts
-        );
+    );
         System.out.println(playerOutcomes);
         System.out.println("Win ratio: " + Statistics.winRatio(startingPayroll, finalPayroll, player.getBetAmount(), numberRounds));
         System.out.println("House edge: " + Statistics.houseEdge(startingPayroll, finalPayroll, player.getBetAmount(), numberRounds));
