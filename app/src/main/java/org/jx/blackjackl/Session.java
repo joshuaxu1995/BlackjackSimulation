@@ -22,9 +22,21 @@ public class Session {
     public Session(List<Player> players, ConfigurationRules configurationRules, DeckRevealer deck){
         this.deck = deck;
         this.players = players;
+        ensurePlayersAreUnique(players);
         this.dealer = new Dealer(configurationRules.dealerHitsSoftSeventeen());
         this.outcomes = new HashMap<>();
         this.configurationRules = configurationRules;
+    }
+
+    private void ensurePlayersAreUnique(List<Player> players){
+        Set<String> playerNames = new HashSet<>();
+        for (var player: players){
+            var playerName = player.name();
+            if (playerNames.contains(playerName)){
+                throw new IllegalArgumentException("Players cannot have two players with same name: " + playerName);
+            }
+            playerNames.add(playerName);
+        }
     }
 
 
@@ -42,7 +54,7 @@ public class Session {
             if (dealerShouldTakeAction){
                 dealer.playHand(deck, -1);
             }
-            determineOutcome(dealer.initialHand());
+            playOutRestOfHand(dealer.initialHand());
         }
         deck.replaceIfNecessary();
     }
@@ -69,6 +81,7 @@ public class Session {
                     if (dealerHasBlackjack){
                         player.subtractFromPayroll(insuranceAmount);
                         playersOutOfRunningDueToSuccessfulInsurance.add(player.name());
+                        //TODO: Look into logging something for this?
                     } else{
                         player.subtractFromPayroll(insuranceAmount);
                     }
@@ -111,7 +124,7 @@ public class Session {
         }
     }
 
-    private void determineOutcome(Hand dealerHand) {
+    private void playOutRestOfHand(Hand dealerHand) {
         for (var player: players){
             for (var hand: player.bustedHands){
                 incrementOutcome(Outcome.DEALER_WIN_PLAYER_BUST, player.name());

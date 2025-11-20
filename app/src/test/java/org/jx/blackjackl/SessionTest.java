@@ -1,6 +1,7 @@
 package org.jx.blackjackl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.jx.blackjackl.Rank.JACK;
 import static org.jx.blackjackl.Rank.QUEEN;
 
@@ -19,6 +20,14 @@ public class SessionTest {
     void beforeEach(){
         players = new ArrayList<>();
         players.add(new Player("player1", 500, new BasicCardStrategy(true), new FlatBettingStrategy(5)));
+    }
+
+    @Test
+    void cannotHaveTwoPlayersWithSameName(){
+        List<Card> deck = List.of();
+        players.add(new Player("player1", 500, new BasicCardStrategy(true), new FlatBettingStrategy(5)));
+        var exception = assertThrows(IllegalArgumentException.class, () -> getSession(players, new TestDeckRevealer(deck)));
+        assertEquals("Players cannot have two players with same name: player1", exception.getMessage());
     }
 
     @Test

@@ -12,7 +12,7 @@ enum BlackjackComparisonStatus{
         return switch(this){
             case PLAYER_BLACKJACK -> Optional.of(Outcome.PLAYER_BLACKJACK);
             case DEALER_BLACKJACK -> Optional.of(Outcome.DEALER_WIN_BLACKJACK);
-            case BOTH_BLACKJACK -> Optional.of(Outcome.PUSH);
+            case BOTH_BLACKJACK -> Optional.of(Outcome.BOTH_BLACKJACK_PUSH);
             case NO_BLACKJACK -> Optional.empty();
         };
     }

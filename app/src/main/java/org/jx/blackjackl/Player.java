@@ -71,11 +71,15 @@ public class Player implements HandPlayer {
             // if (action == Action.SPLIT){
             //     System.out.println("Throw breakpoint here. TODO: Remove statement later");
             // }
-            // System.out.println("Current hand: " + currentHand.ranks() + " and dealer num: " + dealerNum + " and action: " + action);
+
+            var toDoRemovePreviousHandRanks = currentHand.ranks();
             var result = currentHand.takeAction(action, deck);
             //TODO: Remove this line.
             // if (action == Action.STAND){
             // }
+            if (name.equals("DumbJimmy")){
+                System.out.println("previous hand: " + toDoRemovePreviousHandRanks + " and current hand: " + currentHand.ranks() + " and dealer num: " + dealerNum + " and action: " + action);
+            }
             actionCounts.put(action, actionCounts.getOrDefault(action, 0L) + 1);
             if (result.isPresent()){
                 remainingHands.add(result.get());

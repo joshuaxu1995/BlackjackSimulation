@@ -5,6 +5,7 @@ package org.jx.blackjackl;
 
 import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
 
 public class App {
     public String getGreeting() {
@@ -17,11 +18,13 @@ public class App {
         var cardCounter = new PlusMinusOneCardCounter(configurationRules.numberDecks());
         var player1 = new Player("DumbJimmy", startingPayroll, new BasicCardStrategy(configurationRules.canSurrender()), new FlatBettingStrategy(5));
         var player2 = new Player("SmartJimmy", startingPayroll, new CardCountingCardStrategy(configurationRules.canSurrender(), cardCounter), new ConservativeCardCountingBettingStrategy(5, cardCounter));
-        var player3 = new Player("DeviationTypeJimmy", startingPayroll, new CardCountingCardStrategy(configurationRules.canSurrender(), cardCounter), new FlatBettingStrategy(5));
-        var player4 = new Player("RiskyJimmy", startingPayroll, new BasicCardStrategy(configurationRules.canSurrender()), new ConservativeCardCountingBettingStrategy(5, cardCounter));
-        int numberRounds = 1_000_000;
-        playGameWithPlayers(configurationRules, List.of(player1, player2, player3, player4), cardCounter, numberRounds);
-        playGameWithPlayers(configurationRules, List.of(player1), cardCounter, numberRounds);
+        // var player3 = new Player("DeviationTypeJimmy", startingPayroll, new CardCountingCardStrategy(configurationRules.canSurrender(), cardCounter), new FlatBettingStrategy(5));
+        // var player4 = new Player("RiskyJimmy", startingPayroll, new BasicCardStrategy(configurationRules.canSurrender()), new ConservativeCardCountingBettingStrategy(5, cardCounter));
+        int numberRounds = 50;
+        playGameWithPlayers(configurationRules, List.of(player1, player2), cardCounter, numberRounds);
+
+        var player5 = new Player("DumbJimmy2", startingPayroll, new BasicCardStrategy(configurationRules.canSurrender()), new FlatBettingStrategy(5));
+        playGameWithPlayers(configurationRules, List.of(player5), cardCounter, numberRounds);
 
         // var session = new Session(List.of(player1, player2), configurationRules, Deck.initializeDeck(configurationRules.numberDecks(), configurationRules.deckPenetration(), cardCounter));
         // int numberRounds = 1_000_000; // TODO: Change back to 1_000_000
@@ -46,6 +49,13 @@ public class App {
         System.out.println("NEW PLAYER: " + player.name());
         System.out.println("Final payroll: " + finalPayroll + " and hands played: " + player.handsPlayed + " and action counts: " + player.actionCounts
     );
+        Map<Outcome, Long> sortedMap = new TreeMap<>(playerOutcomes);
+        System.out.println(sortedMap);
+        long sumStream = sortedMap.values().stream()
+            .filter(value -> value != null) // Filter out any potential null values
+            .mapToLong(Long::longValue)    // Map the Long objects to primitive long values
+            .sum();                        // Calculate the sum
+        System.out.println("Sum of outcomes: " + sumStream);
         System.out.println("Win ratio: " + Statistics.winRatio(startingPayroll, finalPayroll, player.getBetAmount(), numberRounds));
         System.out.println("House edge: " + Statistics.houseEdge(startingPayroll, finalPayroll, player.getBetAmount(), numberRounds));
         System.out.println("Money won per hour: " + Statistics.moneyWonPerHour(startingPayroll, finalPayroll, player.getBetAmount(), numberRounds, 100));
