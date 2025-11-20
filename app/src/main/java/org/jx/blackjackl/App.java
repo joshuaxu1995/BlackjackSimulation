@@ -19,7 +19,7 @@ public class App {
         var player2 = new Player("SmartJimmy", startingPayroll, new CardCountingCardStrategy(configurationRules.canSurrender(), cardCounter), new ConservativeCardCountingBettingStrategy(5, cardCounter));
         var player3 = new Player("DeviationTypeJimmy", startingPayroll, new CardCountingCardStrategy(configurationRules.canSurrender(), cardCounter), new FlatBettingStrategy(5));
         var player4 = new Player("RiskyJimmy", startingPayroll, new BasicCardStrategy(configurationRules.canSurrender()), new ConservativeCardCountingBettingStrategy(5, cardCounter));
-        var session = new Session(List.of(player1), configurationRules, Deck.initializeDeck(configurationRules.numberDecks(), configurationRules.deckPenetration(), cardCounter));
+        var session = new Session(List.of(player1, player2, player3, player4), configurationRules, Deck.initializeDeck(configurationRules.numberDecks(), configurationRules.deckPenetration(), cardCounter));
         int numberRounds = 1_000_0; // TODO: Change back to 1_000_000
         session.playRounds(numberRounds);
         printPlayerStats(player1, session.outcomes.get(player1.name()), startingPayroll, numberRounds);

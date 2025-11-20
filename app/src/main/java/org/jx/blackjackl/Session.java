@@ -105,20 +105,21 @@ public class Session {
     private void determineOutcome(Hand dealerHand) {
         for (var player: players){
             for (var hand: player.bustedHands){
-                incrementOutcome(Outcome.DEALER_WIN, player.name());
+                incrementOutcome(Outcome.DEALER_WIN_PLAYER_BUST, player.name());
                 player.subtractFromPayroll(hand.betSize());
             }
             for (var hand: player.surrenderedHands){
-                incrementOutcome(Outcome.DEALER_WIN, player.name());
+                incrementOutcome(Outcome.DEALER_PARTIAL_WIN_SURRENDER, player.name());
                 player.subtractFromPayroll(hand.betSize() / 2);
             }
             for (var hand: player.comparableHands()){
                 Outcome compare = OutcomeComparison.noBjCompare(dealerHand, hand);
                 switch (compare) {
-                    case DEALER_WIN -> player.subtractFromPayroll(hand.betSize());
-                    case PLAYER_WIN -> player.addToPayroll(hand.betSize());
+                    case DEALER_WIN_FACEOFF -> player.subtractFromPayroll(hand.betSize());
+                    case PLAYER_WIN_FACEOFF -> player.addToPayroll(hand.betSize());
                     case PUSH -> {}
-                    case PLAYER_BLACKJACK -> throw new IllegalStateException("Should not be possible");
+                    case PLAYER_WIN_DEALER_BUST -> player.addToPayroll(hand.betSize());
+                    default -> throw new IllegalStateException("cannot get here with value: " + compare);
                 }
                 incrementOutcome(compare, player.name());
             }

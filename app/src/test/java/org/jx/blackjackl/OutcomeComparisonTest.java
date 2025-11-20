@@ -32,7 +32,7 @@ public class OutcomeComparisonTest {
     void bustedDealerHandIsPlayerWin(){
         var dealerHand = new Hand(5, List.of(card(Rank.TEN), card(Rank.THREE), card(Rank.TEN)));
         var playerHand = new Hand(5, List.of(card(Rank.TEN), card(Rank.THREE)));
-        assertEquals(Outcome.PLAYER_WIN, OutcomeComparison.noBjCompare(dealerHand, playerHand));
+        assertEquals(Outcome.PLAYER_WIN_DEALER_BUST, OutcomeComparison.noBjCompare(dealerHand, playerHand));
     }
 
 
@@ -45,10 +45,10 @@ public class OutcomeComparisonTest {
 
         var twelve = new Hand(5, List.of(card(Rank.TEN), card(Rank.TWO)));
         dealerHand = twelve;
-        assertEquals(Outcome.PLAYER_WIN, OutcomeComparison.noBjCompare(dealerHand, playerHand));
+        assertEquals(Outcome.PLAYER_WIN_FACEOFF, OutcomeComparison.noBjCompare(dealerHand, playerHand));
 
         var fourteen = new Hand(5, List.of(card(Rank.TEN), card(Rank.FOUR)));
         dealerHand = fourteen;
-        assertEquals(Outcome.DEALER_WIN, OutcomeComparison.noBjCompare(dealerHand, playerHand));
+        assertEquals(Outcome.DEALER_WIN_FACEOFF, OutcomeComparison.noBjCompare(dealerHand, playerHand));
     }
 }

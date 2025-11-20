@@ -6,14 +6,14 @@ public class OutcomeComparison{
 
     public static Outcome noBjCompare(Hand dealerHand, Hand playerHand){
         if (dealerHand.busted()){
-            return Outcome.PLAYER_WIN;
+            return Outcome.PLAYER_WIN_DEALER_BUST;
         }
         var playerValue = playerHand.value().sum();
         var dealerValue = dealerHand.value().sum();
         if (playerValue > dealerValue){
-            return Outcome.PLAYER_WIN;
+            return Outcome.PLAYER_WIN_FACEOFF;
         } else if (playerValue < dealerValue){
-            return Outcome.DEALER_WIN;
+            return Outcome.DEALER_WIN_FACEOFF;
         }
         return Outcome.PUSH;
     }
