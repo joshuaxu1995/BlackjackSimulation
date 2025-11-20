@@ -3,9 +3,11 @@ package org.jx.blackjackl;
 import java.lang.module.Configuration;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 import static org.jx.blackjackl.Rank.ACE;
 
@@ -34,9 +36,9 @@ public class Session {
 
     void playRound(){
         initializeTable();
-        var playOutHand = checkForBlackjack();
-        if (playOutHand){
-            var dealerShouldTakeAction = playersTakeAction();
+        var playersToPlayOutHand = checkForBlackjack();
+        if (!playersToPlayOutHand.isEmpty()){
+            var dealerShouldTakeAction = playersTakeAction(playersToPlayOutHand);
             if (dealerShouldTakeAction){
                 dealer.playHand(deck, -1);
             }
@@ -46,33 +48,40 @@ public class Session {
     }
 
 
-    private boolean playersTakeAction() {
+    private boolean playersTakeAction(List<Player> playersToPlay) {
         var dealerShouldTakeAction = false;
-        for (var player: players){
+        for (var player: playersToPlay){
             player.playHand(deck, dealer.showingCard());
             dealerShouldTakeAction |= !player.playableHands().isEmpty();
         }
         return dealerShouldTakeAction;
     }
 
-    private boolean checkForBlackjack(){
+    private List<Player> checkForBlackjack(){
+        //TODO: This needs to be tested.
+        Set<String> playersOutOfRunningDueToSuccessfulInsurance = new HashSet<>();
         if (dealer.showingCard() == ACE.value){
+            var dealerHasBlackjack = dealer.initialHand().isBlackJack();
             for (var player: players){
-                var playerChoseInsurance = player.chooseTakeInsurance();
-                var dealerHasBlackjack = dealer.initialHand().isBlackJack();
+                var playerChoseInsurance = player.chooseIfToTakeInsurance();
                 var insuranceAmount = player.initialHand().betSize()/ 2;
                 if (playerChoseInsurance){
                     if (dealerHasBlackjack){
                         player.subtractFromPayroll(insuranceAmount);
-                        return false;
+                        playersOutOfRunningDueToSuccessfulInsurance.add(player.name());
                     } else{
                         player.subtractFromPayroll(insuranceAmount);
                     }
+                    //TODO: Ensure all players are unique.
                 }
             }
         }
-        var playOutHand = false;
+        // var playOutHand = false;
+        List<Player> playersToPlayOut = new ArrayList<>();
         for (var player: players){
+            if (playersOutOfRunningDueToSuccessfulInsurance.contains(player.name())){
+                continue;
+            }
             var status = OutcomeComparison.bjComparison(dealer.initialHand(), player.initialHand());
             Optional<Outcome> outcomeMaybe = status.toOutcome();
             if (outcomeMaybe.isPresent()){
@@ -84,10 +93,10 @@ public class Session {
                 }
                 incrementOutcome(outcomeMaybe.get(), player.name());
             } else{
-                playOutHand = true;
+                playersToPlayOut.add(player);
             }
         }
-        return playOutHand;
+        return playersToPlayOut;
     }
 
     private void initializeTable() {
