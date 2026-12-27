@@ -105,21 +105,19 @@ public class Hand {
 
     public Value value(){
         var total = 0;
-        Type type = Type.HARD;
+        var hasAce = false;
         for (var card: cards){
-            var rank = card.rank();
-            if (rank != Rank.ACE){
-                total += card.rank().value;
+            if (card.rank() == Rank.ACE){
+                total += 1;
+                hasAce = true;
             } else{
-                total += 11;
-                if (total > 21){
-                    total -= 10;
-                } else{
-                    type = Type.SOFT;
-                }
+                total += card.rank().value;
             }
         }
-        return new Value(total, type);
+        if (hasAce && total + 10 <= 21){
+            return new Value(total + 10, Type.SOFT);
+        }
+        return new Value(total, Type.HARD);
     }
 
     public boolean canAction(Action action){

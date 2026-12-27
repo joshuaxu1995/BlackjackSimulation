@@ -365,13 +365,13 @@ public class BasicPlayerStrategyTest {
         assertEquals(Action.DOUBLE, strategy.getAction(acePairHand(Rank.SIX), 4));
         assertEquals(Action.DOUBLE, strategy.getAction(acePairHand(Rank.SIX),5));
         assertEquals(Action.DOUBLE, strategy.getAction(acePairHand(Rank.SIX), 6));
-        assertEquals(Action.STAND, strategy.getAction(acePairHand(Rank.SIX), 7));
-        assertEquals(Action.STAND, strategy.getAction(acePairHand(Rank.SIX), 8));
+        assertEquals(Action.HIT, strategy.getAction(acePairHand(Rank.SIX), 7));
+        assertEquals(Action.HIT, strategy.getAction(acePairHand(Rank.SIX), 8));
         assertEquals(Action.HIT, strategy.getAction(acePairHand(Rank.SIX), 9));
         assertEquals(Action.HIT, strategy.getAction(acePairHand(Rank.SIX), 10));
         assertEquals(Action.HIT, strategy.getAction(acePairHand(Rank.SIX), 11));
 
-        assertEquals(Action.HIT, strategy.getAction(acePairHand(Rank.SEVEN), 2));
+        assertEquals(Action.STAND, strategy.getAction(acePairHand(Rank.SEVEN), 2));
         assertEquals(Action.DOUBLE, strategy.getAction(acePairHand(Rank.SEVEN), 3));
         assertEquals(Action.DOUBLE, strategy.getAction(acePairHand(Rank.SEVEN), 4));
         assertEquals(Action.DOUBLE, strategy.getAction(acePairHand(Rank.SEVEN),5));
