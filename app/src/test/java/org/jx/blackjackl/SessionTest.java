@@ -91,7 +91,7 @@ public class SessionTest {
             shared.card(Rank.TEN), shared.card(Rank.SIX), shared.card(Rank.ACE), shared.card(Rank.SIX));
         var session = getSession(players, new TestDeckRevealer(deck));
         session.playRound();
-        assertEquals(507, players.getFirst().getPayroll());
+        assertEquals(507.5, players.getFirst().getPayroll());
     }
 
     @Test
@@ -119,7 +119,7 @@ public class SessionTest {
             shared.card(Rank.TWO), shared.card(Rank.ACE), shared.card(Rank.TWO), shared.card(Rank.TEN));
         var session = getSession(players, new TestDeckRevealer(deck));
         session.playRound();
-        assertEquals(497.5, players.getFirst().getPayroll());
+        assertEquals(500, players.getFirst().getPayroll());
     }
 
     @Test
@@ -142,5 +142,13 @@ public class SessionTest {
         session.playRound();
         assertEquals(495, players.getFirst().getPayroll());
         assertEquals(1, session.outcomes.get(Outcome.DEALER_WIN));
+    }
+
+    @Test
+    void aceCountsAsOneWhenALaterCardWouldBust(){
+        var hand = Hand.firstCardToHand(5, shared.card(Rank.ACE));
+        hand.addSecondHardToHand(shared.card(Rank.FIVE));
+        hand.takeAction(Action.HIT, new TestDeckRevealer(List.of(shared.card(Rank.TEN))));
+        assertEquals(16, hand.value().sum());
     }
 }

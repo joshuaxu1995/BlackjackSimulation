@@ -63,8 +63,7 @@ public class Session {
                 var insuranceAmount = player.initialHand().betSize()/ 2;
                 if (playerChoseInsurance){
                     if (dealerHasBlackjack){
-                        player.subtractFromPayroll(insuranceAmount);
-                        return false;
+                        player.addToPayroll(insuranceAmount * 2);
                     } else{
                         player.subtractFromPayroll(insuranceAmount);
                     }
@@ -77,7 +76,7 @@ public class Session {
             Optional<Outcome> outcomeMaybe = status.toOutcome();
             if (outcomeMaybe.isPresent()){
                 if (status == BlackjackComparisonStatus.PLAYER_BLACKJACK){
-                    player.addToPayroll((long) (player.initialHand().betSize() * configurationRules.blackjackPayout()));
+                    player.addToPayroll(player.initialHand().betSize() * configurationRules.blackjackPayout());
                 }
                 else if (status == BlackjackComparisonStatus.DEALER_BLACKJACK){
                     player.subtractFromPayroll(player.initialHand().betSize());

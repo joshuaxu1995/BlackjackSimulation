@@ -14,7 +14,13 @@ public class App {
         var configurationRules = new ConfigurationRules(1.5, true, 0.75, 6, true);
         int startingPayroll = 1_000_000;
         var cardCounter = new PlusMinusOneCardCounter(configurationRules.numberDecks());
-        var player1 = new Player("Jimmy", startingPayroll, new BasicCardStrategy(configurationRules.canSurrender()), new FlatBettingStrategy(5));
+        var bettingStrategy = new AggressiveCardCountingBettingStrategy(5, cardCounter);
+        double[] totalWagered = {0};
+        var player1 = new Player("Jimmy", startingPayroll, new CardCountingCardStrategy(configurationRules.canSurrender(), cardCounter), () -> {
+            double bet = bettingStrategy.getBetAmount();
+            totalWagered[0] += bet;
+            return bet;
+        });
         var session = new Session(List.of(player1), configurationRules, Deck.initializeDeck(configurationRules.numberDecks(), configurationRules.deckPenetration(), cardCounter));
         int numberRounds = 1_000_000;
         session.playRounds(numberRounds);
@@ -22,8 +28,7 @@ public class App {
         System.out.println(finalPayroll + " " + player1.handsPlayed + " " + player1.actionCounts
         );
         System.out.println(session.outcomes);
-        System.out.println("Win ratio: " + Statistics.winRatio(startingPayroll, finalPayroll, player1.getBetAmount(), numberRounds));
-        System.out.println("House edge: " + Statistics.houseEdge(startingPayroll, finalPayroll, player1.getBetAmount(), numberRounds));
+        System.out.println("Player edge: " + (finalPayroll - startingPayroll) / totalWagered[0]);
         System.out.println("Money won per hour: " + Statistics.moneyWonPerHour(startingPayroll, finalPayroll, player1.getBetAmount(), numberRounds, 100));
     }
 }

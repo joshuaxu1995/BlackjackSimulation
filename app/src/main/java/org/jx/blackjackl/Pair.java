@@ -235,7 +235,7 @@ record Pair(Hand hand, int dealer, boolean surrenderAllowed){
                 if (dealerNum >= 3 && dealerNum <= 6){
                     return Action.DOUBLE;
                 }
-                if (dealerNum >= 7 && dealerNum <= 8){
+                if (playerNum == 7 && (dealerNum == 2 || dealerNum == 7 || dealerNum == 8)){
                     return Action.STAND;
                 }
                 return Action.HIT;
